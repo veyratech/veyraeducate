@@ -27,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'school.scope' => SetupSchoolScope::class,
             'subscription.active' => EnsureActiveSubscription::class,
             'https.redirect' => HttpsRedirect::class,
+            'role' => \App\Http\Middleware\EnsureHasRole::class,
         ]);
 
         $middleware->prepend(SetupSchoolScope::class);

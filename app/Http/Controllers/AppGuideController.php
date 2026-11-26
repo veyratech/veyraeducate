@@ -157,7 +157,7 @@ class AppGuideController extends Controller
     /**
      * Preview the specified application guide inline in browser (for PDF/TXT).
      */
-    public function preview(AppGuide $guide): void
+    public function preview(AppGuide $guide)
     {
         if (!Storage::disk('public')->exists($guide->file_path)) {
             abort(404, 'File buku panduan tidak ditemukan.');
@@ -170,17 +170,17 @@ class AppGuideController extends Controller
         // Detect MIME type safely without depending on finfo extension
         $mimeType = $this->guessMimeType($fullPath, $guide->file_type);
 
-        header('Content-Type: ' . $mimeType);
-        header('Content-Disposition: inline; filename="' . addslashes($guide->file_name) . '"');
-        header('Cache-Control: public, max-age=31536000, immutable');
-        readfile($fullPath);
-        exit;
+        return response()->file($fullPath, [
+            'Content-Type'        => $mimeType,
+            'Content-Disposition' => 'inline; filename="' . $guide->file_name . '"',
+            'Cache-Control'       => 'public, max-age=31536000, immutable',
+        ]);
     }
 
     /**
      * Download the specified application guide file.
      */
-    public function download(AppGuide $guide): void
+    public function download(AppGuide $guide)
     {
         if (!Storage::disk('public')->exists($guide->file_path)) {
             abort(404, 'File buku panduan tidak ditemukan.');
@@ -193,11 +193,10 @@ class AppGuideController extends Controller
         // Detect MIME type safely without depending on finfo extension
         $mimeType = $this->guessMimeType($fullPath, $guide->file_type);
 
-        header('Content-Type: ' . $mimeType);
-        header('Content-Disposition: attachment; filename="' . addslashes($guide->file_name) . '"');
-        header('Cache-Control: public, max-age=31536000, immutable');
-        readfile($fullPath);
-        exit;
+        return response()->download($fullPath, $guide->file_name, [
+            'Content-Type'  => $mimeType,
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+        ]);
     }
 
     /**

@@ -163,6 +163,74 @@
                     @endforeach
                 </div>
             @endif
+
+            {{-- Marketplace Aplikasi Pihak Ketiga --}}
+            @if ($marketplaceApps->isNotEmpty())
+                <div class="mt-12 sm:mt-16">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">Marketplace Aplikasi Pihak Ketiga</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                Aplikasi dari pengembang luar yang siap dipasang di sekolah Anda.
+                            </p>
+                        </div>
+                        <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs px-2.5 py-0.5 font-bold">
+                            {{ $marketplaceApps->count() }} Tersedia
+                        </span>
+                    </div>
+
+                    <div class="grid gap-3.5 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                        @foreach ($marketplaceApps as $app)
+                            <article class="card p-5 sm:p-6 flex flex-col gap-4 dark:bg-slate-850 dark:border-slate-700/50 border border-emerald-100/50 dark:border-emerald-950/20">
+                                <div class="flex items-start gap-4">
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <a href="{{ route('developer.apps.show', $app) }}" class="text-sm font-bold text-ink hover:text-brand-700 truncate block dark:text-slate-100 dark:hover:text-brand-400">
+                                            {{ $app->name }}
+                                        </a>
+                                        @if ($app->description)
+                                            <p class="mt-0.5 text-xs text-muted line-clamp-2 dark:text-slate-500">{{ $app->description }}</p>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2 flex-wrap">
+                                     <span class="rounded-full bg-surface-sunken dark:bg-slate-700/50 px-2 py-0.5 text-[11px] font-medium text-muted dark:text-slate-400">
+                                        {{ ucfirst($app->category) }}
+                                    </span>
+                                    <span class="rounded-full px-2 py-0.5 text-[10px] font-bold
+                                        @if($app->price_idr > 0) bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60
+                                        @else bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 @endif">
+                                        {{ $app->price_idr > 0 ? 'Berbayar' : 'Gratis' }}
+                                    </span>
+                                </div>
+
+                                <div class="mt-auto space-y-2.5">
+                                    <form method="POST" action="{{ route('apps.marketplace.install', $app) }}">
+                                        @csrf
+                                        <button type="submit" class="btn-primary block w-full text-center !text-white font-bold py-2 text-xs shadow-md shadow-brand-600/20 transition hover:-translate-y-0.5" style="color: #ffffff !important;">
+                                            <span class="!text-white font-bold" style="color: #ffffff !important;">Pasang Aplikasi →</span>
+                                        </button>
+                                    </form>
+
+                                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] font-semibold">
+                                        <span class="text-slate-600 dark:text-slate-400">
+                                            {{ $app->formatPrice() }}
+                                        </span>
+                                        <span class="text-slate-600 dark:text-slate-400">
+                                            {{ $app->revenue_share_percent }}% dev share
+                                        </span>
+                                    </div>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 </x-app-layout>

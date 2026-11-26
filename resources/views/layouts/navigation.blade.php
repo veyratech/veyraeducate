@@ -161,6 +161,18 @@
             </a>
         @endif
 
+        {{-- Guru Section --}}
+        @if(auth()->user()?->isTeacher())
+            <div class="mt-4 mb-2 px-4">
+                <p class="text-[10px] font-black uppercase tracking-widest text-white/40">Portal Guru</p>
+            </div>
+            <a href="{{ route('guru.dashboard') }}" @click="sidebarOpen = false"
+                class="group flex items-center gap-3.5 rounded-2xl px-4 py-3.5 text-sm font-bold transition-all duration-200 relative {{ request()->routeIs('guru.*') ? 'bg-white text-[#0f766e] shadow-lg shadow-black/10' : '!text-white hover:bg-white/15' }}">
+                <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332-.477-4.5-1.253"/></svg>
+                <span>Portal Guru</span>
+            </a>
+        @endif
+
         {{-- Pengaturan Sekolah --}}
         <a
             href="{{ route('school.settings') }}"

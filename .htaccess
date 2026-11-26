@@ -1,43 +1,49 @@
-<IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
+    <IfModule mod_rewrite.c>
+        # Note: Do NOT add Options here if server-level already disables FollowSymLinks.
+        # Let the parent config control that; we only need MultiViews and Indexes disabled.
+        <IfModule mod_negotiation.c>
+            Options -MultiViews -Indexes
+        </IfModule>
+
+        RewriteEngine On
+
+        # Handle Authorization Header
+        RewriteCond %{HTTP:Authorization} .
+        RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+        # Handle X-XSRF-Token Header
+        RewriteCond %{HTTP:x-xsrf-token} .
+        RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+        # Block access to sensitive system files & configurations
+        RewriteRule ^\.env - [F,L,NC]
+        RewriteRule ^composer\.(json|lock) - [F,L,NC]
+        RewriteRule ^package(-lock)?\.json - [F,L,NC]
+        RewriteRule ^artisan - [F,L,NC]
+        RewriteRule ^phpunit\.xml - [F,L,NC]
+        RewriteRule ^storage/backups - [F,L,NC]
+        RewriteRule ^bootstrap/cache - [F,L,NC]
+        RewriteRule ^vendor - [F,L,NC]
+        RewriteRule ^node_modules - [F,L,NC]
+
+        # Internal rewrite /admin → index.php/admin (bypasses WAF block on bare paths)
+        RewriteCond %{REQUEST_URI} ^/admin/?$ [NC]
+        RewriteRule ^ index.php/admin [L,QSA]
+
+        # Redirect Trailing Slashes If Not A Folder
+        RewriteCond %{REQUEST_FILENAME} !-d
+        RewriteCond %{REQUEST_URI} (.+)/$
+        RewriteRule ^ %1 [L,R=301]
+
+        # Storage: serve file fisik langsung (skip rewrite ke index.php)
+        RewriteCond %{DOCUMENT_ROOT}/storage/$1 -f
+        RewriteRule ^storage/(.*)$ - [L,QSA]
+
+        # Send Requests To Front Controller
+        RewriteCond %{REQUEST_FILENAME} !-d
+        RewriteCond %{REQUEST_FILENAME} !-f
+        RewriteRule ^ index.php [L]
     </IfModule>
-
-    RewriteEngine On
-
-    # Handle Authorization Header
-    RewriteCond %{HTTP:Authorization} .
-    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-
-    # Handle X-XSRF-Token Header
-    RewriteCond %{HTTP:x-xsrf-token} .
-    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
-
-    # Block access to sensitive system files & configurations
-    RewriteRule ^\.env - [F,L,NC]
-    RewriteRule ^composer\.(json|lock) - [F,L,NC]
-    RewriteRule ^package(-lock)?\.json - [F,L,NC]
-    RewriteRule ^artisan - [F,L,NC]
-    RewriteRule ^phpunit\.xml - [F,L,NC]
-
-    # Internal rewrite /admin → index.php/admin (bypasses WAF block on bare paths)
-    RewriteCond %{REQUEST_URI} ^/admin/?$ [NC]
-    RewriteRule ^ index.php/admin [L,QSA]
-
-    # Redirect Trailing Slashes If Not A Folder
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
-
-    # Storage: serve file fisik langsung (skip rewrite ke index.php)
-    RewriteCond %{DOCUMENT_ROOT}/storage/$1 -f
-    RewriteRule ^storage/(.*)$ - [L,QSA]
-
-    # Send Requests To Front Controller
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^ index.php [L]
-</IfModule>
 
 # ==============================================================================
 # 1. KOMPRESI GZIP & BROTLI

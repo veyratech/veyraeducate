@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MarketplaceApp;
 use App\Models\WebApp;
+use App\Services\MidtransService;
 use App\Services\SchoolAppInstaller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class AppsController extends Controller
 {
-    public function __construct(private readonly SchoolAppInstaller $installer) {}
+    public function __construct(private readonly SchoolAppInstaller $installer, private readonly MidtransService $midtrans) {}
 
     public function __invoke(Request $request): View
     {
@@ -56,6 +59,17 @@ class AppsController extends Controller
             })
             ->values();
 
+        // --- Marketplace integration ---
+        $marketplaceApps = collect();
+        if ($school) {
+            $installedSlugs = $school->webApps->pluck('slug')->toArray();
+            $marketplaceApps = MarketplaceApp::approved()
+                ->whereNotIn('slug', $installedSlugs)
+                ->orderByDesc('created_at')
+                ->get();
+        }
+        // --- end marketplace ---
+
         $installedSlugs = $school ? $school->webApps->pluck('slug')->toArray() : [];
 
         return view('apps.index', compact(
@@ -65,7 +79,42 @@ class AppsController extends Controller
             'categories',
             'search',
             'selectedCategory',
+            'marketplaceApps',
         ));
+    }
+
+    public function installMarketplace(Request $request, MarketplaceApp $marketplaceApp): RedirectResponse
+    {
+        $user = $request->user();
+        $school = $user?->school;
+
+        if (! $school) {
+            return redirect()->route('dashboard')->with('error', 'Sekolah tidak ditemukan.');
+        }
+
+        if ($marketplaceApp->status !== 'approved') {
+            abort(403, 'Aplikasi belum disetujui.');
+        }
+
+        if ($school->webApps()->where('web_apps.id', $marketplaceApp->id)->exists()) {
+            return back()->with('status', 'Aplikasi "'.$marketplaceApp->name.'" sudah terpasang.');
+        }
+
+        if ($marketplaceApp->price_idr <= 0) {
+            $school->grantAppAccess($marketplaceApp->slug);
+
+            return back()->with('status', 'Aplikasi "'.$marketplaceApp->name.'" berhasil dipasang.');
+        }
+
+        try {
+            $order = $this->midtrans->createMarketplaceSnapOrder($school, $marketplaceApp, $user);
+        } catch (RuntimeException $e) {
+            return back()->withErrors([
+                'snap' => $e->getMessage(),
+            ])->withInput();
+        }
+
+        return redirect()->route('pembayaran.show', $order);
     }
 
     /**

@@ -17,7 +17,7 @@ class BackupCommand extends Command
 
     public function handle(): int
     {
-        $keepDays = (int) $this->option('days');
+        $keepDays = (int) ($this->option('days') ?: config('backup.retention_days', 30));
         $onlyDb = $this->option('only-db');
         $onlyApps = $this->option('only-apps');
 

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\PaymentStatus;
+use App\Models\MarketplaceApp;
 use App\Models\PaymentOrder;
 use App\Models\Plan;
 use App\Models\School;
@@ -42,6 +43,79 @@ class MidtransService
             'amount_idr' => $grossAmount,
             'status' => PaymentStatus::Pending,
             'notes' => $notes,
+            'expired_at' => now()->addHours(24),
+        ]);
+
+        if (! config('midtrans.server_key')) {
+            $order->update(['status' => PaymentStatus::Failed]);
+
+            throw new RuntimeException('Kunci API Midtrans belum diatur. Buka Pengaturan - Koneksi Midtrans lalu simpan server key.');
+        }
+
+        $payload = [
+            'transaction_details' => [
+                'order_id' => $orderId,
+                'gross_amount' => $grossAmount,
+            ],
+            'customer_details' => [
+                'first_name' => $school->name,
+                'email' => $school->email ?? $user->email,
+                'phone' => $school->phone ?? '-',
+            ],
+            'expiry' => [
+                'unit' => 'hours',
+                'duration' => 24,
+            ],
+        ];
+
+        $response = Http::withBasicAuth(config('midtrans.server_key'), '')
+            ->withHeaders(['Accept' => 'application/json'])
+            ->post(MidtransConfig::snapUrl(), $payload);
+
+        if (! $response->successful()) {
+            $order->update([
+                'status' => PaymentStatus::Failed,
+                'snap_response' => $response->json(),
+            ]);
+
+            if ($response->status() === 401) {
+                $mode = MidtransConfig::isProduction() ? 'produksi' : 'sandbox';
+
+                throw new RuntimeException(
+                    "Midtrans menolak kunci API (Unauthorized) pada mode {$mode}. "
+                    .'Periksa server key dan mode sandbox/produksi di Pengaturan - Koneksi Midtrans.'
+                );
+            }
+
+            throw new RuntimeException('Gagal membuat Snap token Midtrans: '.$response->body());
+        }
+
+        $order->update([
+            'snap_token' => $response->json('token'),
+            'snap_response' => $response->json(),
+        ]);
+
+        return $order->fresh();
+    }
+
+    public function createMarketplaceSnapOrder(
+        School $school,
+        MarketplaceApp $app,
+        Authenticatable $user,
+        ?string $notes = null,
+    ): PaymentOrder {
+        $grossAmount = max(10000, (int) $app->price_idr);
+
+        $orderId = 'MKP-'.now()->format('YmdHis').'-'.strtoupper(Str::random(6));
+
+        $order = PaymentOrder::query()->create([
+            'order_id' => $orderId,
+            'marketplace_app_id' => $app->id,
+            'school_id' => $school->id,
+            'user_id' => $user->id,
+            'amount_idr' => $grossAmount,
+            'status' => PaymentStatus::Pending,
+            'notes' => $notes ?? 'Pembelian aplikasi marketplace: '.$app->name,
             'expired_at' => now()->addHours(24),
         ]);
 

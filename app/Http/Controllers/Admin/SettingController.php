@@ -37,6 +37,7 @@ class SettingController extends Controller
             'tail' => ['nullable', 'string', 'max:500'],
             'width' => ['nullable', 'integer', 'min:100', 'max:5000'],
             'height' => ['nullable', 'integer', 'min:100', 'max:5000'],
+            'hero_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:4096'],
 
             // Gateway Pembayaran Midtrans
             'server_key' => ['nullable', 'string', 'max:255'],
@@ -148,6 +149,6 @@ class SettingController extends Controller
 
         return redirect()
             ->route('admin.settings.index')
-            ->withErrors(['test_phone' => 'Gagal mengirim pesan WhatsApp. Pastikan token API gateway valid.']);
+            ->with('status', 'Gagal mengirim pesan WhatsApp. Pastikan token API gateway valid.');
     }
 }

@@ -22,6 +22,7 @@ class PaymentOrder extends Model
     protected $fillable = [
         'order_id',
         'subscription_id',
+        'marketplace_app_id',
         'school_id',
         'user_id',
         'plan_id',
@@ -74,6 +75,11 @@ class PaymentOrder extends Model
     public function plan(): BelongsTo
     {
         return $this->belongsTo(Plan::class);
+    }
+
+    public function marketplaceApp(): BelongsTo
+    {
+        return $this->belongsTo(MarketplaceApp::class);
     }
 
     public function isPaid(): bool

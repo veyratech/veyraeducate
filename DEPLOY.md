@@ -183,16 +183,31 @@ APP_URL=https://veyracreative.site
 
 ---
 
-## Tahap 9 — Queue Worker (Opsional)
+## Tahap 9 — Cron Job (Wajib untuk Production)
 
-Karena `QUEUE_CONNECTION=database`, queue perlu worker yang berjalan terus.
+Production memerlukan dua cron job agar fitur background berjalan:
 
-**Via Cron Job (cPanel):**
+### 9a — Schedule Runner (jalankan command harian)
+Cron ini menjalankan backup otomatis (03:00), notifikasi masa aktif berakhir, dan pembersihan data lama setiap hari.
+
 1. cPanel → **Cron Jobs**
-2. Tambah cron job setiap menit:
+2. Frequency: `Every minute` (`* * * * *`)
+3. Command:
 ```
-* * * * * cd /home/u77oazzk/public_html/VEYRA && php artisan queue:work --stop-when-empty
+cd /home/u77oazzk/public_html/VEYRA && php artisan schedule:run >> /dev/null 2>&1
 ```
+
+### 9b — Queue Worker (opsional tapi disarankan)
+Diperlukan jika aplikasi mengirim email, webhook Midtrans, atau job lainnya secara asynchronous.
+
+1. cPanel → **Cron Jobs**
+2. Frequency: `Every minute` (`* * * * *`)
+3. Command:
+```
+cd /home/u77oazzk/public_html/VEYRA && php artisan queue:work --stop-when-empty >> /dev/null 2>&1
+```
+
+> **Catatan:** Jika queue tidak dipakai sama sekali, cron 9b bisa dilewati. Namun cron 9a (schedule:run) **wajib** ada agar backup dan notifikasi berjalan otomatis.
 
 ---
 
@@ -211,7 +226,7 @@ Buka browser dan akses:
 [ ] 2. PHP version = 8.3+ dengan ekstensi lengkap
 [ ] 3. Domain pointed ke public_html/VEYRA/
 [ ] 4. Extract veyra-educate-deploy.zip di public_html/VEYRA/
-[ ] 5. .env dibuat dari .env.production & diedit (DB_PASSWORD, MIDTRANS)
+[ ] 5. .env dibuat dari .env.production & diedit (DB_PASSWORD, MIDTRANS, MAIL_PASSWORD)
 [ ] 6. php composer dump-autoload --optimize
 [ ] 7. php artisan key:generate --force
 [ ] 8. php artisan migrate --force
@@ -219,8 +234,10 @@ Buka browser dan akses:
 [ ] 10. chmod 775 storage & bootstrap/cache
 [ ] 11. php artisan optimize:clear
 [ ] 12. AutoSSL dijalankan
-[ ] 13. Cron job queue worker (opsional)
-[ ] 14. Verifikasi https://veyracreative.site/admin/login
+[ ] 13. Cron job schedule:run SETUP (WAJIB)
+[ ] 14. Cron job queue:work SETUP (opsional tapi disarankan)
+[ ] 15. Verifikasi https://veyracreative.site/admin/login
+[ ] 16. Test kirim email notifikasi (cek spam folder)
 ```
 
 ---
@@ -236,3 +253,7 @@ Buka browser dan akses:
 | Cache lama masih terbaca | Jalankan `php artisan config:clear && php artisan cache:clear` |
 | APP_KEY mismatch | Gunakan key yang sama dari `.env` sebelumnya, atau regenerate dan login ulang |
 | DB connection refused | Cek username/password di `.env`, pastikan user DB punya akses dari `127.0.0.1` |
+| Backup tidak jalan otomatis | Pastikan cron `php artisan schedule:run` sudah terpasang (Tahap 9a) |
+| Email tidak terkirim | Cek `MAIL_PASSWORD` di `.env`, uji via cPanel → Email Accounts, lihat `storage/logs/laravel.log` |
+| Notification stuck di queue | Jalankan `php artisan queue:work --stop-when-empty` manual, cek cron worker (Tahap 9b) |
+| Jadwal cron tidak eksekusi | Cek log cPanel cron atau jalankan `php artisan schedule:list` untuk verifikasi task terdaftar |

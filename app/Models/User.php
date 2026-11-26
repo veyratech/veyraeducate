@@ -12,7 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password', 'role', 'school_id', 'phone', 'last_login_at'])]
+#[Fillable(['name', 'email', 'password', 'role', 'school_id', 'phone', 'nisn', 'nis', 'nuptk', 'jenis_kelamin', 'tempat_lahir', 'tanggal_lahir', 'tingkat_kelas', 'rombel', 'last_login_at'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -30,6 +30,10 @@ class User extends Authenticatable
     public const ROLE_TEACHER = 'teacher';
 
     public const ROLE_STAFF = 'staff';
+
+    public const ROLE_SISWA = 'siswa';
+
+    public const ROLE_DEVELOPER = 'developer';
 
     public const ROLE_SUPER_ADMIN = 'super_admin';
 
@@ -86,6 +90,16 @@ class User extends Authenticatable
         return $this->role === self::ROLE_OPERATOR;
     }
 
+    public function isTeacher(): bool
+    {
+        return $this->role === self::ROLE_TEACHER;
+    }
+
+    public function isSiswa(): bool
+    {
+        return $this->role === self::ROLE_SISWA;
+    }
+
     public function canAccessBilling(): bool
     {
         return $this->isAdmin() || empty($this->role) || in_array($this->role, [self::ROLE_SCHOOL, self::ROLE_BENDAHARA], true);
@@ -111,6 +125,7 @@ class User extends Authenticatable
             self::ROLE_OPERATOR => 'Operator Dapodik & IT',
             self::ROLE_TEACHER => 'Guru / Pengajar',
             self::ROLE_STAFF => 'Staf Tata Usaha',
+            self::ROLE_DEVELOPER => 'Pengembang Aplikasi',
             default => ucfirst((string) $this->role),
         };
     }

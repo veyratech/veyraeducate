@@ -16,11 +16,14 @@ class DatabaseSeeder extends Seeder
             PlanSeeder::class,
             AdminUserSeeder::class,
             SuperAdminUserSeeder::class,
+            DeveloperUserSeeder::class,
             HomepageSectionSeeder::class,
             CbtWebAppSeeder::class,
             AppCatalogSeeder::class,
             AnnouncementSeeder::class,
             MarketingPagesSeeder::class,
+            MarketplaceAppSeeder::class,
+            AcademicSeeder::class,
         ]);
 
         User::query()->firstOrCreate(

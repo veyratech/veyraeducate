@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\AppApiController;
+use App\Http\Controllers\Api\NotificationApiController;
 use App\Http\Controllers\AppGuideController;
 use App\Http\Controllers\AppsController;
 use App\Http\Controllers\AppShowController;
@@ -160,6 +162,10 @@ Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
             ->where('slug', '[a-z0-9\-_]+')
             ->name('apps.show');
 
+        Route::post('/apps/marketplace/{marketplaceApp}/pasang', [AppsController::class, 'installMarketplace'])
+            ->middleware('verified')
+            ->name('apps.marketplace.install');
+
         Route::get('/panduan', [AppGuideController::class, 'index'])
             ->middleware('verified')
             ->name('guides.index');
@@ -202,6 +208,14 @@ Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
             ->where('type', 'siswa|guru|soal|tatatertib')
             ->name('school.settings.template-dapodik');
 
+        Route::prefix('dapodik')->name('dapodik.')->middleware('verified')->group(function () {
+            Route::get('/', [\App\Http\Controllers\DapodikController::class, 'index'])->name('index');
+            Route::post('/import-siswa', [\App\Http\Controllers\DapodikController::class, 'importSiswa'])->name('import-siswa');
+            Route::post('/import-guru', [\App\Http\Controllers\DapodikController::class, 'importGuru'])->name('import-guru');
+            Route::get('/export-siswa', [\App\Http\Controllers\DapodikController::class, 'exportSiswa'])->name('export-siswa');
+            Route::get('/export-guru', [\App\Http\Controllers\DapodikController::class, 'exportGuru'])->name('export-guru');
+        });
+
         Route::get('/cetak-kartu', [SchoolCardController::class, 'index'])
             ->middleware('verified')
             ->name('school.cards.index');
@@ -243,6 +257,51 @@ Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
         Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::patch('/profile/school', [ProfileController::class, 'updateSchoolIdentity'])->name('profile.school.update');
         Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+        Route::prefix('api/notifications')->name('api.notifications.')->group(function () {
+            Route::get('/', [NotificationApiController::class, 'index'])->middleware('verified')->name('index');
+            Route::get('/unread-badge', [NotificationApiController::class, 'unreadBadge'])->middleware('verified')->name('unread-badge');
+            Route::post('/{id}/read', [NotificationApiController::class, 'markRead'])->middleware('verified')->name('mark-read');
+            Route::post('/read-all', [NotificationApiController::class, 'markAllRead'])->middleware('verified')->name('mark-all-read');
+            Route::delete('/{id}', [NotificationApiController::class, 'deleteNotification'])->middleware('verified')->name('delete');
+        });
+
+        Route::prefix('guru')->name('guru.')->middleware('role:teacher')->group(function () {
+            Route::get('/', \App\Http\Controllers\GuruDashboardController::class)->name('dashboard');
+            Route::get('/nilai', [\App\Http\Controllers\NilaiController::class, 'guruIndex'])->name('nilai.index');
+            Route::post('/nilai', [\App\Http\Controllers\NilaiController::class, 'store'])->name('nilai.store');
+            Route::get('/absensi', [\App\Http\Controllers\AbsensiController::class, 'guruIndex'])->name('absensi.index');
+            Route::post('/absensi', [\App\Http\Controllers\AbsensiController::class, 'store'])->name('absensi.store');
+            Route::get('/siswa', [\App\Http\Controllers\GuruSiswaController::class, '__invoke'])->name('siswa');
+            Route::get('/mapel', [\App\Http\Controllers\GuruMapelController::class, 'index'])->name('mapel.index');
+            Route::get('/mapel/buat', [\App\Http\Controllers\GuruMapelController::class, 'create'])->name('mapel.create');
+            Route::post('/mapel', [\App\Http\Controllers\GuruMapelController::class, 'store'])->name('mapel.store');
+            Route::get('/mapel/{mapel}/edit', [\App\Http\Controllers\GuruMapelController::class, 'edit'])->name('mapel.edit');
+            Route::put('/mapel/{mapel}', [\App\Http\Controllers\GuruMapelController::class, 'update'])->name('mapel.update');
+            Route::delete('/mapel/{mapel}', [\App\Http\Controllers\GuruMapelController::class, 'destroy'])->name('mapel.destroy');
+            Route::get('/raport', [\App\Http\Controllers\GuruRaportController::class, 'index'])->name('raport.index');
+            Route::get('/raport/buat', [\App\Http\Controllers\GuruRaportController::class, 'create'])->name('raport.create');
+            Route::post('/raport', [\App\Http\Controllers\GuruRaportController::class, 'store'])->name('raport.store');
+            Route::get('/raport/{semester}/{siswaId}', [\App\Http\Controllers\GuruRaportController::class, 'preview'])->name('raport.preview');
+            Route::get('/raport/{semester}/{siswaId}/pdf', [\App\Http\Controllers\GuruRaportController::class, 'exportPdf'])->name('raport.pdf');
+        });
+
+        Route::prefix('siswa')->name('siswa.')->middleware('role:siswa')->group(function () {
+            Route::get('/', \App\Http\Controllers\SiswaDashboardController::class)->name('dashboard');
+            Route::get('/nilai', [\App\Http\Controllers\NilaiController::class, 'siswaIndex'])->name('nilai.index');
+            Route::get('/absensi', [\App\Http\Controllers\AbsensiController::class, 'siswaIndex'])->name('absensi.index');
+            Route::get('/rapor/{semester}', [\App\Http\Controllers\SiswaRaporController::class, 'show'])->name('rapor.show');
+        });
+
+        Route::prefix('developer')->name('developer.')->middleware('role:developer')->group(function () {
+            Route::get('/apps', [\App\Http\Controllers\Developer\DeveloperAppController::class, 'index'])->name('apps.index');
+            Route::get('/apps/buat', [\App\Http\Controllers\Developer\DeveloperAppController::class, 'create'])->name('apps.create');
+            Route::post('/apps', [\App\Http\Controllers\Developer\DeveloperAppController::class, 'store'])->name('apps.store');
+            Route::get('/apps/{marketplaceApp}', [\App\Http\Controllers\Developer\DeveloperAppController::class, 'show'])->name('apps.show');
+            Route::get('/apps/{marketplaceApp}/edit', [\App\Http\Controllers\Developer\DeveloperAppController::class, 'edit'])->name('apps.edit');
+            Route::put('/apps/{marketplaceApp}', [\App\Http\Controllers\Developer\DeveloperAppController::class, 'update'])->name('apps.update');
+            Route::delete('/apps/{marketplaceApp}', [\App\Http\Controllers\Developer\DeveloperAppController::class, 'destroy'])->name('apps.destroy');
+        });
     });
 
     Route::post('/webhooks/midtrans', WebhookController::class)

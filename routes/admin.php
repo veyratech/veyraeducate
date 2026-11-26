@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\ApiTokenController;
 use App\Http\Controllers\Admin\AppGuideController as AdminAppGuideController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Admin\SchoolController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SystemController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\MarketplaceController;
 use App\Http\Controllers\Admin\WebAppController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +33,7 @@ Route::middleware(['guest', 'throttle:auth'])->group(function () {
 
 Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('/analitik', AnalyticsController::class)->name('analytics');
 
     Route::get('/sekolah', [SchoolController::class, 'index'])->name('schools.index');
     Route::get('/sekolah/lookup-sekolah/{code}', [SchoolController::class, 'lookupSekolah'])
@@ -183,4 +186,13 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
         ->name('deployments.show');
 
     Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
+
+    Route::prefix('marketplace')->name('marketplace.')->group(function () {
+        Route::get('/', [MarketplaceController::class, 'index'])->name('index');
+        Route::get('/stats', [MarketplaceController::class, 'stats'])->name('stats');
+        Route::get('/{marketplaceApp}', [MarketplaceController::class, 'show'])->name('show');
+        Route::patch('/{marketplaceApp}/approve', [MarketplaceController::class, 'approve'])->name('approve');
+        Route::patch('/{marketplaceApp}/reject', [MarketplaceController::class, 'reject'])->name('reject');
+        Route::patch('/{marketplaceApp}/publish', [MarketplaceController::class, 'publish'])->name('publish');
+    });
 });

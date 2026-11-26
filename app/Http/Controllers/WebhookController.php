@@ -77,6 +77,14 @@ class WebhookController extends Controller
             } else {
                 $school->grantAllAppAccess();
             }
+
+            // Grant access to marketplace app if this order was for a marketplace purchase
+            if ($order->marketplace_app_id) {
+                $marketplaceApp = $order->marketplaceApp;
+                if ($marketplaceApp && $marketplaceApp->enabled) {
+                    $school->grantAppAccess($marketplaceApp->slug);
+                }
+            }
         }
 
         try {

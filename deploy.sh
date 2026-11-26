@@ -17,6 +17,9 @@ mkdir -p "$APP_PATH/storage/framework/cache/data"
 mkdir -p "$APP_PATH/storage/framework/views"
 mkdir -p "$APP_PATH/storage/framework/sessions"
 mkdir -p "$APP_PATH/storage/logs"
+mkdir -p "$APP_PATH/storage/backups"
+mkdir -p "$APP_PATH/storage/app/marketing"
+mkdir -p "$APP_PATH/storage/app/settings"
 echo "      Done."
 
 # 2. Setup symlink storage
