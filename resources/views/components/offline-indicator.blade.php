@@ -6,8 +6,8 @@
         timeoutId: null,
         init() {
             const checkConnection = () => {
-                const url = new URL('health', window.location.href.replace(/\/+$/, '/') + 'health');
-                fetch(url.href, { method: 'GET', cache: 'no-store' })
+                const url = @js(route('health.check'));
+                fetch(url, { method: 'GET', cache: 'no-store' })
                     .then(response => { this.isOnline = response.status >= 200 && response.status < 400; })
                     .catch(() => { this.isOnline = false; });
             };
