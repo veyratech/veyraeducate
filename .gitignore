@@ -91,6 +91,7 @@ check-storage.ps1
 find_405.php
 get-error.ps1
 verify-storage.ps1
+cookies.txt
 
 # Generated bootstrap cache (machine-specific, should not be committed)
 bootstrap/cache/config.php
