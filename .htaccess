@@ -36,8 +36,12 @@
         RewriteRule ^ %1 [L,R=301]
 
         # Storage: serve file fisik langsung (skip rewrite ke index.php)
-        RewriteCond %{DOCUMENT_ROOT}/storage/$1 -f
+        RewriteCond %{REQUEST_FILENAME} !-f
         RewriteRule ^storage/(.*)$ - [L,QSA]
+
+        # Vite build assets: file fisik ada di public/build/ (docroot = root repo)
+        RewriteCond %{REQUEST_FILENAME} !-f
+        RewriteRule ^build/(.*)$ public/build/$1 [L]
 
         # Send Requests To Front Controller
         RewriteCond %{REQUEST_FILENAME} !-d
