@@ -14,7 +14,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
         {{-- Rata-rata Nilai --}}
-        <div class="bg-white dark:bg-slate-850 rounded-2xl p-6 sm:p-7 border border-slate-100 dark:border-slate-800 shadow-sm">
+        <div class="card-glass p-6 sm:p-7 space-y-4">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Rata-rata Nilai</p>
@@ -31,7 +31,7 @@
         </div>
 
         {{-- Kehadiran --}}
-        <div class="bg-white dark:bg-slate-850 rounded-2xl p-6 sm:p-7 border border-slate-100 dark:border-slate-800 shadow-sm">
+        <div class="card-glass p-6 sm:p-7 space-y-4">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Kehadiran</p>
@@ -49,7 +49,7 @@
         </div>
 
         {{-- Nilai Tertinggi --}}
-        <div class="bg-white dark:bg-slate-850 rounded-2xl p-6 sm:p-7 border border-slate-100 dark:border-slate-800 shadow-sm">
+        <div class="card-glass p-6 sm:p-7 space-y-4">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Nilai Tertinggi</p>
@@ -66,7 +66,7 @@
         </div>
 
         {{-- Nilai Terendah --}}
-        <div class="bg-white dark:bg-slate-850 rounded-2xl p-6 sm:p-7 border border-slate-100 dark:border-slate-800 shadow-sm">
+        <div class="card-glass p-6 sm:p-7 space-y-4">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Nilai Terendah</p>

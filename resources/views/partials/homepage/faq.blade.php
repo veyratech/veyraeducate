@@ -21,22 +21,22 @@
     <div class="container-site relative">
         <div class="mx-auto max-w-2xl text-center">
             @if ($badge)
-                <div class="inline-flex items-center gap-2 rounded-full border {{ $isDark ? 'border-white/20 bg-white/10 text-brand-300' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300' }} px-3.5 py-1 text-xs sm:text-sm font-semibold mb-5 sm:mb-6">
+                <div class="blur-reveal inline-flex items-center gap-2 rounded-full border {{ $isDark ? 'border-white/20 bg-white/10 text-brand-300' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300' }} px-3.5 py-1 text-xs sm:text-sm font-semibold mb-5 sm:mb-6" style="--reveal-delay: 0ms;">
                     <span class="flex h-1.5 w-1.5 rounded-full {{ $isDark ? 'bg-brand-400' : 'bg-slate-500' }}"></span>
                     {{ $badge }}
                 </div>
             @endif
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900 dark:text-slate-100' }}">
+            <h2 data-split data-split-step="90" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900 dark:text-slate-100' }}">
                 {{ $title }}
             </h2>
             @if ($subtitle)
-                <p class="mt-3 sm:mt-4 text-sm sm:text-lg leading-relaxed {{ $isDark ? 'text-slate-200' : 'text-slate-600 dark:text-slate-400' }}">
+                <p class="blur-reveal mt-3 sm:mt-4 text-sm sm:text-lg leading-relaxed {{ $isDark ? 'text-slate-200' : 'text-slate-600 dark:text-slate-400' }}" style="--reveal-delay: 220ms;">
                     {{ $subtitle }}
                 </p>
             @endif
         </div>
 
-        <div class="mt-8 sm:mt-12 grid gap-3.5 sm:gap-4 lg:grid-cols-2">
+        <div class="mt-8 sm:mt-12 grid gap-3.5 sm:gap-4 lg:grid-cols-2 stagger-reveal">
             @foreach ($items as $item)
                 <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm transition-all hover:shadow-md hover:border-brand-200 dark:hover:border-brand-800 open:ring-2 open:ring-brand-100 dark:open:ring-brand-900">
                     <summary class="cursor-pointer list-none text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 marker:hidden flex items-center justify-between gap-3">

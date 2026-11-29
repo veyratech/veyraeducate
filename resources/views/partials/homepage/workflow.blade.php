@@ -21,22 +21,22 @@
     <div class="container-site relative">
         <div class="mx-auto max-w-2xl text-center">
             @if ($badge)
-                <div class="inline-flex items-center gap-2 rounded-full border {{ $isDark ? 'border-white/20 bg-white/10 text-brand-300' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300' }} px-3.5 py-1 text-xs sm:text-sm font-semibold mb-5 sm:mb-6">
+                <div class="blur-reveal inline-flex items-center gap-2 rounded-full border {{ $isDark ? 'border-white/20 bg-white/10 text-brand-300' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300' }} px-3.5 py-1 text-xs sm:text-sm font-semibold mb-5 sm:mb-6" style="--reveal-delay: 0ms;">
                     <span class="flex h-1.5 w-1.5 rounded-full {{ $isDark ? 'bg-brand-400' : 'bg-slate-500' }}"></span>
                     {{ $badge }}
                 </div>
             @endif
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900 dark:text-slate-100' }}">
+            <h2 data-split data-split-step="90" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900 dark:text-slate-100' }}">
                 {{ $title }}
             </h2>
             @if ($subtitle)
-                <p class="mt-3 sm:mt-4 text-sm sm:text-lg leading-relaxed {{ $isDark ? 'text-slate-200' : 'text-slate-600 dark:text-slate-400' }}">
+                <p class="blur-reveal mt-3 sm:mt-4 text-sm sm:text-lg leading-relaxed {{ $isDark ? 'text-slate-200' : 'text-slate-600 dark:text-slate-400' }}" style="--reveal-delay: 220ms;">
                     {{ $subtitle }}
                 </p>
             @endif
         </div>
 
-        <ol class="mt-8 sm:mt-12 lg:mt-16 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4 stagger-reveal-scale">
+        <ol class="mt-8 sm:mt-12 lg:mt-16 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 stagger-reveal">
             @foreach ($steps as $index => $step)
                 <li class="relative">
                     <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-brand-200 dark:hover:border-brand-800 group h-full">

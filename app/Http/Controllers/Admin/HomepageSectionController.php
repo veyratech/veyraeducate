@@ -41,6 +41,15 @@ class HomepageSectionController extends Controller
             'section_type' => ['required', 'string', 'in:custom_banner,custom_content,features,faq,cta,trust_strip,testimonials,app_showcase,workflow,ecosystem'],
             'order_position' => ['nullable', 'integer', 'min:1'],
             'is_active' => ['nullable', 'boolean'],
+            'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+            'bg_image_file' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+            'item_images.*' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+            'step_images.*' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+            'testimonial_avatars.*' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+        ], [
+            'image.max' => 'Ukuran foto tidak boleh melebihi 40 MB.',
+            'bg_image_file.max' => 'Ukuran background tidak boleh melebihi 40 MB.',
+            'image.mimes' => 'Format foto harus JPG, PNG, WEBP, atau GIF.',
         ]);
 
         $content = $this->extractContentFromRequest($request, $validated['section_type']);
@@ -77,6 +86,20 @@ class HomepageSectionController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'order_position' => ['required', 'integer', 'min:1'],
             'is_active' => ['nullable', 'boolean'],
+            // Validasi file upload agar user dapat pesan error yang jelas
+            'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+            'bg_image_file' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+            'item_images.*' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+            'step_images.*' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+            'testimonial_avatars.*' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:40960'],
+        ], [
+            'image.max' => 'Ukuran foto tidak boleh melebihi 40 MB.',
+            'bg_image_file.max' => 'Ukuran background tidak boleh melebihi 40 MB.',
+            'item_images.*.max' => 'Ukuran item image tidak boleh melebihi 40 MB.',
+            'step_images.*.max' => 'Ukuran step image tidak boleh melebihi 40 MB.',
+            'testimonial_avatars.*.max' => 'Ukuran avatar tidak boleh melebihi 40 MB.',
+            'image.mimes' => 'Format foto harus JPG, PNG, WEBP, atau GIF.',
+            'bg_image_file.mimes' => 'Format background harus JPG, PNG, WEBP, atau GIF.',
         ]);
 
         $content = $this->extractContentFromRequest($request, $section->section_type, $section->content ?? []);
@@ -187,6 +210,9 @@ class HomepageSectionController extends Controller
                 $filename = $file->hashName();
                 $file->move($destination, $filename);
                 $content['image_url'] = '/storage/homepage/'.$filename;
+            } elseif ($request->filled('image_url_manual')) {
+                // File invalid (size/type) — pakai URL manual jika ada, biarkan lama jika tidak
+                $content['image_url'] = $request->input('image_url_manual');
             }
         } elseif ($request->filled('image_url_manual')) {
             $content['image_url'] = $request->input('image_url_manual');
@@ -225,6 +251,9 @@ class HomepageSectionController extends Controller
                 $bgFilename = $bgFile->hashName();
                 $bgFile->move($bgDestination, $bgFilename);
                 $content['bg_image_url'] = '/storage/homepage/bg/'.$bgFilename;
+            } elseif ($request->filled('bg_image_url_manual')) {
+                // File invalid — pakai URL manual sebagai fallback
+                $content['bg_image_url'] = $request->input('bg_image_url_manual');
             }
         } elseif ($request->filled('bg_image_url_manual')) {
             $content['bg_image_url'] = $request->input('bg_image_url_manual');

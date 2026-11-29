@@ -35,9 +35,11 @@
         RewriteCond %{REQUEST_URI} (.+)/$
         RewriteRule ^ %1 [L,R=301]
 
-        # Storage: serve file fisik langsung (skip rewrite ke index.php)
+        # Storage: file upload hidup di storage/app/public, di-map lewat junction
+        # public/storage (equivalen storage:link; di Windows XAMPP tanpa privilege admin).
+        # Kalau file fisik memang ada di root storage/ (jarang), serve langsung.
         RewriteCond %{REQUEST_FILENAME} !-f
-        RewriteRule ^storage/(.*)$ - [L,QSA]
+        RewriteRule ^storage/(.*)$ public/storage/$1 [L,QSA]
 
         # Vite build assets: file fisik ada di public/build/ (docroot = root repo)
         RewriteCond %{REQUEST_FILENAME} !-f
@@ -117,3 +119,9 @@
     Deny from all
     Require all denied
 </FilesMatch>
+
+# ==============================================================================
+# UPLOAD FOTO BESAR — hapus batasan 8 MB bawaan Apache
+# Batas PHP (post_max_size / upload_max_filesize) tetap berlaku di php.ini.
+# ==============================================================================
+LimitRequestBody 0

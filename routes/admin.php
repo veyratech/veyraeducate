@@ -103,6 +103,7 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
 
     Route::get('/api-tokens', [ApiTokenController::class, 'index'])->name('api-tokens.index');
     Route::get('/api-tokens/baru', [ApiTokenController::class, 'create'])->name('api-tokens.create');
+    Route::get('/api-tokens/dokumentasi', [ApiTokenController::class, 'docs'])->name('api-tokens.docs');
     Route::post('/api-tokens', [ApiTokenController::class, 'store'])->name('api-tokens.store');
     Route::delete('/api-tokens/{token}', [ApiTokenController::class, 'destroy'])->name('api-tokens.destroy');
 

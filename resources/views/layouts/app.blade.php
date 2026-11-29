@@ -16,7 +16,8 @@
         <script>
             (function() {
                 var theme = localStorage.getItem('theme');
-                if (theme === 'dark') {
+                var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (theme === 'dark' || (theme !== 'light' && systemDark)) {
                     document.documentElement.classList.add('dark');
                 }
                 var serverTheme = @json(auth()->user()?->school?->meta['brand_theme'] ?? null);
@@ -31,7 +32,7 @@
                     name: 'Vitality Mint',
                     icon: '🌿',
                     color: '#3ec5a2',
-                    bg: 'bg-[#d8f2eb]',
+                    bg: 'bg-white',
                     sidebar: 'from-[#46c7a4] via-[#4db8c8] to-[#4fa2df]',
                     hero: 'from-[#43c5a3] via-[#48bac6] to-[#50a6e3]',
                     activeText: 'text-[#0f766e]',
@@ -41,7 +42,7 @@
                     name: 'Ocean Indigo',
                     icon: '🌊',
                     color: '#3b82f6',
-                    bg: 'bg-[#dbeafe]',
+                    bg: 'bg-white',
                     sidebar: 'from-[#3b82f6] via-[#4f46e5] to-[#1d4ed8]',
                     hero: 'from-[#2563eb] via-[#3b82f6] to-[#0284c7]',
                     activeText: 'text-[#1e40af]',
@@ -51,7 +52,7 @@
                     name: 'Sunset Rose',
                     icon: '🌸',
                     color: '#f43f5e',
-                    bg: 'bg-[#fdeee9]',
+                    bg: 'bg-white',
                     sidebar: 'from-[#f43f5e] via-[#fb7185] to-[#f97316]',
                     hero: 'from-[#e11d48] via-[#f43f5e] to-[#ea580c]',
                     activeText: 'text-[#be123c]',
@@ -61,7 +62,7 @@
                     name: 'Emerald Academy',
                     icon: '🌲',
                     color: '#10b981',
-                    bg: 'bg-[#dcfce7]',
+                    bg: 'bg-white',
                     sidebar: 'from-[#10b981] via-[#059669] to-[#047857]',
                     hero: 'from-[#059669] via-[#10b981] to-[#0d9488]',
                     activeText: 'text-[#065f46]',
@@ -71,7 +72,7 @@
                     name: 'Cyber Violet',
                     icon: '🔮',
                     color: '#8b5cf6',
-                    bg: 'bg-[#ede9fe]',
+                    bg: 'bg-white',
                     sidebar: 'from-[#8b5cf6] via-[#7c3aed] to-[#4f46e5]',
                     hero: 'from-[#7c3aed] via-[#8b5cf6] to-[#6366f1]',
                     activeText: 'text-[#5b21b6]',
@@ -81,7 +82,7 @@
                     name: 'Minimal Bento',
                     icon: '🖤',
                     color: '#475569',
-                    bg: 'bg-[#e2e8f0]',
+                    bg: 'bg-white',
                     sidebar: 'from-[#475569] via-[#334155] to-[#1e293b]',
                     hero: 'from-[#334155] via-[#475569] to-[#64748b]',
                     activeText: 'text-[#0f172a]',
@@ -151,9 +152,30 @@
         x-data="appLayout()"
         @change-school-theme.window="selectTheme($event.detail)"
         @toggle-app-theme.window="toggleTheme()"
-        :class="themeConfig[schoolTheme]?.bg || 'bg-[#d8f2eb]'"
-        class="min-h-screen font-sans antialiased text-slate-800 dark:text-slate-100 p-2 sm:p-4 lg:p-6 transition-colors duration-300 dark:bg-slate-950 bg-[#d8f2eb]"
+        :class="themeConfig[schoolTheme]?.bg || 'bg-white'"
+        class="min-h-screen font-sans antialiased text-slate-800 dark:text-slate-100 p-2 sm:p-3 lg:p-4 transition-colors duration-300 dark:bg-slate-950 bg-slate-50"
     >
+        {{-- Portal full-screen: hanya aktif setelah login (zoom-out reveal dashboard) --}}
+        <div id="page-transition">
+            <div id="transition-logo">
+                <img src="{{ asset('images/logo-veyra-educate.png') }}" alt="Veyra Educate">
+            </div>
+        </div>
+        <script>
+            (function () {
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                var entered = false;
+                try { entered = sessionStorage.getItem('veyra:enter') === '1'; } catch (e) {}
+                if (!entered) return;
+                try { sessionStorage.removeItem('veyra:enter'); } catch (e) {}
+                var ov = document.getElementById('page-transition');
+                if (!ov) return;
+                ov.classList.add('active');                                         // tutup layar (anti-flash)
+                setTimeout(function () { ov.classList.add('zooming'); }, 450);       // logo zoom-out
+                setTimeout(function () { ov.classList.remove('active', 'zooming'); }, 1000); // portal recede, dashboard tampil
+            })();
+        </script>
+
         {{-- PWA Offline / Online Connection Indicator --}}
         <x-offline-indicator />
 
@@ -162,7 +184,7 @@
             {{-- Desktop Sidebar (Always visible on desktop and tablet/laptop >= 768px) --}}
             <aside
                 :class="'bg-gradient-to-b ' + (themeConfig[schoolTheme]?.sidebar || themeConfig.teal.sidebar)"
-                class="hidden md:flex md:w-60 lg:w-64 md:shrink-0 md:rounded-[2.5rem] text-white shadow-xl shadow-black/10 flex-col overflow-hidden sticky top-4 lg:top-6 h-[calc(100vh-2rem)] lg:h-[calc(100vh-3rem)] transition-all duration-300 md:z-30 bg-gradient-to-b from-[#46c7a4] via-[#4db8c8] to-[#4fa2df]"
+                class="hidden md:flex md:w-60 lg:w-64 md:shrink-0 md:rounded-2xl text-white shadow-sm flex-col overflow-hidden sticky top-4 lg:top-6 h-[calc(100vh-2rem)] lg:h-[calc(100vh-3rem)] transition-all duration-300 md:z-30 bg-gradient-to-b from-[#46c7a4] via-[#4db8c8] to-[#4fa2df]"
             >
                 @include('layouts.navigation')
             </aside>
@@ -186,9 +208,8 @@
                 x-cloak
             ></div>
 
-            {{-- Main Content Canvas Frame --}}
-            <div class="flex-1 min-w-0 bg-[#f7faf8] dark:bg-slate-900 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl shadow-teal-900/5 flex flex-col overflow-hidden border border-white/60 dark:border-slate-800">
-                
+            {{-- Main Content Canvas --}}
+            <div class="relative flex-1 min-w-0 bg-white dark:bg-slate-900 rounded-2xl shadow-sm flex flex-col overflow-hidden border border-slate-200/70 dark:border-slate-800">
                 {{-- Mobile top bar (Shown only on phones < 768px) --}}
                 <header class="border-b border-emerald-100/60 dark:border-slate-800 bg-white/80 backdrop-blur-xl dark:bg-slate-850/80 px-3.5 sm:px-4 py-2.5 sm:py-3 md:hidden flex items-center justify-between gap-2.5 sm:gap-3 sticky top-0 z-50">
                     <button
@@ -388,7 +409,7 @@
                 @endif
 
                 {{-- Slot content --}}
-                <main class="flex-1 overflow-y-auto p-3.5 sm:p-6 lg:p-8 pb-24 md:pb-8">
+                <main class="relative z-10 flex-1 overflow-y-auto p-3.5 sm:p-6 lg:p-8 pb-24 md:pb-8">
                     {{ $slot }}
                 </main>
             </div>

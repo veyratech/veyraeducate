@@ -44,18 +44,18 @@
         {{-- Header Section --}}
         <div class="mx-auto max-w-2xl text-center">
             @if ($badge)
-                <div class="inline-flex items-center gap-2 rounded-full border {{ $isDark ? 'border-white/20 bg-white/10 text-gold-300' : 'border-gold-200 dark:border-gold-800 bg-gold-50 dark:bg-gold-950/40 text-gold-700 dark:text-gold-300' }} px-3.5 py-1 text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
+                <div class="blur-reveal inline-flex items-center gap-2 rounded-full border {{ $isDark ? 'border-white/20 bg-white/10 text-gold-300' : 'border-gold-200 dark:border-gold-800 bg-gold-50 dark:bg-gold-950/40 text-gold-700 dark:text-gold-300' }} px-3.5 py-1 text-xs sm:text-sm font-semibold mb-4 sm:mb-5" style="--reveal-delay: 0ms;">
                     <span class="flex h-1.5 w-1.5 rounded-full bg-gold-500 animate-pulse"></span>
                     {{ $badge }}
                 </div>
             @endif
 
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900 dark:text-slate-100' }} reveal-up">
+            <h2 data-split data-split-step="90" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900 dark:text-slate-100' }}">
                 {{ $title }}
             </h2>
 
             @if ($subtitle)
-                <p class="mt-3 sm:mt-4 text-sm sm:text-lg leading-relaxed {{ $isDark ? 'text-slate-200' : 'text-slate-600 dark:text-slate-400' }} reveal-up" style="transition-delay: 80ms;">
+                <p class="blur-reveal mt-3 sm:mt-4 text-sm sm:text-lg leading-relaxed {{ $isDark ? 'text-slate-200' : 'text-slate-600 dark:text-slate-400' }}" style="--reveal-delay: 220ms;">
                     {{ $subtitle }}
                 </p>
             @endif

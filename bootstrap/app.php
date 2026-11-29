@@ -28,6 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'subscription.active' => EnsureActiveSubscription::class,
             'https.redirect' => HttpsRedirect::class,
             'role' => \App\Http\Middleware\EnsureHasRole::class,
+            'ability' => \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
         ]);
 
         $middleware->prepend(SetupSchoolScope::class);

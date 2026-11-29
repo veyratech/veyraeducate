@@ -15,7 +15,7 @@
         <div class="pointer-events-none absolute inset-0 {{ $section->getOverlayClasses() }}" aria-hidden="true"></div>
     @endif
     <div class="container-site py-8 sm:py-10 relative">
-        <div class="grid gap-6 sm:gap-8 sm:grid-cols-3 stagger-reveal-scale">
+        <div class="grid gap-4 sm:gap-8 sm:grid-cols-3 stagger-reveal-scale">
             @foreach ($items as $idx => $item)
                 @php
                     $color = $item['color'] ?? ($idx === 0 ? 'brand' : ($idx === 1 ? 'gold' : 'emerald'));

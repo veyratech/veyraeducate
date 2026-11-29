@@ -66,7 +66,7 @@
                         <x-input-label for="expires_at" value="Tanggal Kedaluwarsa (Opsional)" />
                         <x-text-input id="expires_at" class="mt-1 form-input-minimal w-full" type="date" name="expires_at" :value="old('expires_at')" min="{{ date('Y-m-d', strtotime('+1 day')) }}" />
                         <x-input-error :messages="$errors->get('expires_at')" class="mt-1" />
-                        <p class="mt-1 text-[11px] text-muted dark:text-slate-500">Kosongkan jika token tidak ingin kedaluwarsa.</p>
+                        <p class="mt-1 text-[11px] text-muted dark:text-slate-500">Kosongkan untuk memakai default 90 hari.</p>
                     </div>
 
                     <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">

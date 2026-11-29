@@ -24,7 +24,7 @@
             <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
                 {{-- Total Pendapatan --}}
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-brand stat-card-minimal">
                     <div class="stat-icon bg-brand-100 text-brand-700 dark:bg-brand-950/40 dark:text-brand-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
@@ -34,7 +34,7 @@
                 </div>
 
                 {{-- Pendapatan Bulan Ini --}}
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-emerald stat-card-minimal">
                     <div class="stat-icon bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     </div>
@@ -59,7 +59,7 @@
                 </div>
 
                 {{-- Langganan Aktif --}}
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-violet stat-card-minimal">
                     <div class="stat-icon bg-violet-100 text-violet-700 dark:bg-violet-950/40 dark:text-violet-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
@@ -69,7 +69,7 @@
                 </div>
 
                 {{-- Rata-rata Pengguna Harian --}}
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-amber stat-card-minimal">
                     <div class="stat-icon bg-gold-100 text-gold-700 dark:bg-gold-950/40 dark:text-gold-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </div>
@@ -97,7 +97,7 @@
                     </div>
                     <div class="px-5 py-5">
                         @php
-                            $maxRev = max(array_map(fn ($m) => $m['amount'], $revenueByMonth->toArray()) + [1]);
+                            $maxRev = max(1, ...array_map(fn ($m) => $m['amount'], $revenueByMonth->toArray()));
                         @endphp
                         <div class="relative h-48 flex items-end gap-1.5 sm:gap-3 pt-6">
                             <div class="pointer-events-none absolute inset-x-0 top-6 bottom-6 flex flex-col justify-between" aria-hidden="true">
@@ -182,7 +182,7 @@
                     </div>
                     <div class="px-5 py-5">
                         @php
-                            $maxReg = max(array_map(fn ($d) => $d['count'], $registrationTraffic->toArray()) + [1]);
+                            $maxReg = max(1, ...array_map(fn ($d) => $d['count'], $registrationTraffic->toArray()));
                             $sampled = [];
                             for ($i = 0; $i < 15; $i++) {
                                 $idx = intval(floor($i * count($registrationTraffic) / 15));
@@ -226,7 +226,7 @@
                     </div>
                     <div class="px-5 py-5">
                         @php
-                            $maxDAU = max(array_map(fn ($d) => $d['count'], $dailyActiveUsers->toArray()) + [1]);
+                            $maxDAU = max(1, ...array_map(fn ($d) => $d['count'], $dailyActiveUsers->toArray()));
                         @endphp
                         <div class="relative h-40 flex items-end gap-3 pt-6">
                             <div class="pointer-events-none absolute inset-x-0 top-6 bottom-6 flex flex-col justify-between" aria-hidden="true">
@@ -277,8 +277,8 @@
                     </div>
                     <div class="px-5 py-5">
                         @php
-                            $maxGrowth = max(array_map(fn ($s) => $s['cumulative'], $schoolGrowth->toArray()) + [1]);
-                            $maxNew = max(array_map(fn ($s) => $s['new'], $schoolGrowth->toArray()) + [1]);
+                            $maxGrowth = max(1, ...array_map(fn ($s) => $s['cumulative'], $schoolGrowth->toArray()));
+                            $maxNew = max(1, ...array_map(fn ($s) => $s['new'], $schoolGrowth->toArray()));
                         @endphp
                         <div class="space-y-3">
                             @foreach ($schoolGrowth as $g)
@@ -321,7 +321,7 @@
                     </div>
                     <div class="p-5 space-y-2">
                         @php
-                            $funnelMax = max(array_map(fn ($f) => $f['value'], $paymentFunnel) + [1]);
+                            $funnelMax = max(1, ...array_map(fn ($f) => $f['value'], $paymentFunnel));
                         @endphp
                         @foreach ($paymentFunnel as $step)
                             @php

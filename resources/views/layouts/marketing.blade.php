@@ -26,7 +26,8 @@
         <script>
             (function() {
                 var theme = localStorage.getItem('theme');
-                if (theme === 'dark') {
+                var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (theme === 'dark' || (theme !== 'light' && systemDark)) {
                     document.documentElement.classList.add('dark');
                 }
             })();
@@ -81,6 +82,22 @@
 
         {{-- Global Command Palette (Ctrl+K) --}}
         <x-command-palette />
+
+        {{-- Safety net: jangan biarkan konten marketing stuck hidden kalau reveal system (app.js) gagal --}}
+        <script>
+            (function () {
+                window.addEventListener('load', function () {
+                    setTimeout(function () {
+                        if (document.body.classList.contains('hero-entered') || document.querySelector('.revealed')) {
+                            return; // reveal system sudah jalan, jangan ganggu animasi
+                        }
+                        document.body.classList.add('hero-entered');
+                        document.querySelectorAll('.reveal,.reveal-up,.reveal-down,.reveal-left,.reveal-right,.reveal-scale,.section-reveal,.card-reveal,.stagger-reveal,.stagger-reveal-scale,.reveal-split-left,.reveal-split-right,.text-reveal,.blur-reveal')
+                            .forEach(function (el) { el.classList.add('revealed'); });
+                    }, 900);
+                });
+            })();
+        </script>
         </div>
     </body>
 </html>

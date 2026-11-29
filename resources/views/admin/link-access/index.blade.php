@@ -8,7 +8,7 @@
     </x-slot>
 
     <div class="py-6">
-        <div class="container-site space-y-6 max-w-2xl mx-auto">
+        <div class="container-site space-y-6">
             <div class="flex items-center gap-2">
                 <button
                     type="button"
@@ -37,6 +37,18 @@
                 </div>
             @endif
 
+            @php
+                // Palet warna kartu bento (putih di atas semua kecuali indeks 5 → slate gelap + border tipis)
+                $_bentoPalettes = [
+                    ['#2563eb', '#ffffff'],   // biru tua
+                    ['#059669', '#ffffff'],   // hijau tua
+                    ['#d97706', '#ffffff'],   // amber/emas tua
+                    ['#7f1d1d', '#ffffff'],   // merah tua
+                    ['#6366f1', '#ffffff'],   // ungu
+                    ['#1e293b', '#f1f5f9'],  // slate gelap
+                ];
+            @endphp
+
             @if (count($apps) === 0)
                 <div class="empty-minimal stagger-in">
                     <div class="empty-minimal-icon">
@@ -49,13 +61,18 @@
                 </div>
             @else
                 <div class="bento-grid stagger-in">
-                    @foreach ($apps as $app)
+                    @foreach ($apps as $idx => $app)
                         @php
+                            $_p = $_bentoPalettes[$idx % 6];
+                            $_bg = $_p[0];
+                            $_txt = $_p[1];
+                            $_bdr = $idx % 6 < 5 ? 'rgba(255,255,255,.90)' : 'rgba(255,255,255,.28)';
                             $deployed = $app['on_disk'] || $app['access_url'] !== null;
                         @endphp
                         <div
-                            class="card-minimal-interactive flex flex-col p-5 bento-item {{ $app['enabled'] ? '' : 'opacity-60' }}"
+                            class="card-minimal-interactive flex flex-col p-5 bento-item {{ $app['enabled'] ? '' : 'opacity-60' }} bento-card"
                             x-data="{ copied: false, editing: false }"
+                            style="background: {{ $_bg }}; color: {{ $_txt }};"
                         >
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <div class="flex items-center gap-3 min-w-0">
@@ -65,33 +82,33 @@
                                         </svg>
                                     </div>
                                     <div class="min-w-0">
-                                        <p class="text-sm font-bold text-ink dark:text-slate-100 truncate">{{ $app['name'] }}</p>
-                                        <p class="text-xs text-muted font-mono dark:text-slate-500 truncate">/{{ $app['slug'] }}</p>
+                                        <p class="text-sm font-bold bc-title truncate">{{ $app['name'] }}</p>
+                                        <p class="text-xs font-mono bc-sub truncate">/{{ $app['slug'] }}</p>
                                     </div>
                                 </div>
                                 @if (! $deployed)
-                                    <span class="shrink-0 badge-minimal badge-minimal-pending">Draft / Not Deployed</span>
+                                    <span class="shrink-0 badge-minimal badge-minimal-pending bc-badge">Draft / Not Deployed</span>
                                 @elseif ($app['enabled'])
-                                    <span class="shrink-0 badge-minimal badge-minimal-active">Deployed</span>
+                                    <span class="shrink-0 badge-minimal badge-minimal-active bc-badge">Deployed</span>
                                 @else
-                                    <span class="shrink-0 badge-minimal badge-minimal-inactive">Nonaktif</span>
+                                    <span class="shrink-0 badge-minimal badge-minimal-inactive bc-badge">Nonaktif</span>
                                 @endif
                             </div>
 
-                            <div class="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
-                                <span class="badge-minimal badge-minimal-inactive">
+                            <div class="mt-1 flex flex-wrap items-center gap-2 text-[11px] bc-muted">
+                                <span class="badge-minimal badge-minimal-inactive bc-badge">
                                     {{ $app['access_url'] ? 'Link eksternal' : 'Aplikasi di server' }}
                                 </span>
                                 @if ($app['category'] && $app['category'] !== 'umum')
-                                    <span class="badge-minimal badge-minimal-pending">
+                                    <span class="badge-minimal badge-minimal-pending bc-badge">
                                         {{ $categories[$app['category']] ?? $app['category'] }}
                                     </span>
                                 @endif
                             </div>
 
                             @if ($deployed)
-                                <div class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/60">
-                                    <p class="eyebrow">URL akses aplikasi</p>
+                                <div class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/60 bc-readbox">
+                                    <p class="eyebrow bc-eyebrow">URL akses aplikasi</p>
                                     <div class="mt-1.5 flex items-center gap-2">
                                         <input
                                             type="text"
@@ -100,12 +117,12 @@
                                             x-ref="link"
                                             onclick="this.select()"
                                             aria-label="URL akses {{ $app['name'] }}"
-                                            class="block w-full min-w-0 border-0 bg-transparent px-0 py-1 font-mono text-xs text-brand-800 dark:text-brand-300 focus:ring-0"
+                                            class="block w-full min-w-0 border-0 bg-transparent px-0 py-1 font-mono text-xs bc-url-input focus:ring-0"
                                         />
                                         <button
                                             type="button"
                                             @click="navigator.clipboard.writeText($refs.link.value).then(() => { copied = true; setTimeout(() => copied = false, 1500); })"
-                                            class="shrink-0 btn-minimal-ghost text-[11px] px-2 py-1"
+                                            class="shrink-0 btn-minimal-ghost text-[11px] px-2 py-1 bc-btn"
                                         >
                                             <span x-text="copied ? 'Tersalin' : 'Salin'">Salin</span>
                                         </button>
@@ -113,17 +130,17 @@
                                             href="{{ $app['link'] }}"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            class="shrink-0 btn-minimal-ghost text-[11px] px-2 py-1"
+                                            class="shrink-0 btn-minimal-ghost text-[11px] px-2 py-1 bc-btn"
                                         >
                                             Buka
                                         </a>
                                     </div>
                                 </div>
                             @else
-                                <div class="mt-3 rounded-lg border border-dashed border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-800/40">
-                                    <p class="eyebrow">Status</p>
-                                    <p class="mt-1.5 text-xs text-muted dark:text-slate-400">
-                                        Belum di-deploy — isi <strong class="font-semibold text-ink dark:text-slate-200">URL tujuan</strong> di bawah agar link aktif.
+                                <div class="mt-3 rounded-lg border border-dashed border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-800/40 bc-draftbox">
+                                    <p class="eyebrow bc-eyebrow">Status</p>
+                                    <p class="mt-1.5 text-xs bc-muted">
+                                        Belum di-deploy — isi <strong class="font-semibold bc-strong">URL tujuan</strong> di bawah agar link aktif.
                                     </p>
                                 </div>
                             @endif
@@ -144,27 +161,27 @@
                                 @csrf
                                 @method('PATCH')
                                 <div class="form-group-minimal">
-                                    <x-input-label for="access_url-{{ $app['slug'] }}" value="URL tujuan" />
+                                    <x-input-label for="access_url-{{ $app['slug'] }}" value="URL tujuan" class="bc-label" />
                                     <input
                                         id="access_url-{{ $app['slug'] }}"
                                         name="access_url"
                                         type="url"
                                         value="{{ $app['access_url'] ?? '' }}"
                                         placeholder="https://contoh.sekolah.sch.id"
-                                        class="mt-1 form-input-minimal"
+                                        class="mt-1 form-input-minimal bc-form-input"
                                     />
                                 </div>
-                                <p class="text-[11px] text-muted">
+                                <p class="text-[11px] bc-muted">
                                     Kosongkan untuk memakai alamat bawaan aplikasi di server.
                                 </p>
                                 <div class="flex gap-2">
-                                    <button type="submit" class="btn-minimal-primary">Simpan URL</button>
-                                    <button type="button" @click="editing = false" class="btn-minimal-secondary">Batal</button>
+                                    <button type="submit" class="btn-minimal-primary bc-save-btn">Simpan URL</button>
+                                    <button type="button" @click="editing = false" class="btn-minimal-secondary bc-cancel-btn">Batal</button>
                                 </div>
                             </form>
 
-                            <div class="mt-auto flex items-center gap-x-3 gap-y-1 pt-4 border-t border-slate-200 text-xs font-semibold dark:border-slate-800">
-                                <button type="button" @click="editing = ! editing" class="btn-minimal-ghost text-xs px-3 py-1.5">
+                            <div class="mt-auto flex items-center gap-x-3 gap-y-1 pt-4 border-t border-slate-200 text-xs font-semibold dark:border-slate-800 bc-divider">
+                                <button type="button" @click="editing = ! editing" class="btn-minimal-ghost text-xs px-3 py-1.5 bc-btn">
                                     <span x-text="editing ? 'Tutup form' : 'Ubah link'">Ubah link</span>
                                 </button>
                             </div>
@@ -188,6 +205,61 @@
         body.modal-open { overflow: hidden; }
         dialog#linkModal::backdrop { background: rgba(2, 6, 23, 0.6); backdrop-filter: blur(4px); }
         dialog#linkModal::-webkit-scrollbar { display: none; }
+
+        /* ---- Kartu bento berwarna ---- */
+        .bento-card .bc-title   { color: inherit; font-weight: 700; }
+        .bento-card .bc-sub     { color: rgba(255,255,255,.72); }
+        .bento-card .bc-muted   { color: rgba(255,255,255,.82) !important; }
+        .bento-card .bc-strong  { color: #ffffff; }
+        .bento-card .bc-eyebrow { color: rgba(255,255,255,.82) !important; }
+        .bento-card .bc-badge {
+            background: rgba(255,255,255,.16) !important;
+            border-color: rgba(255,255,255,.34) !important;
+            color: #ffffff !important;
+        }
+        .bento-card .avatar-minimal-brand {
+            background: rgba(255,255,255,.22) !important;
+            color: #ffffff !important;
+        }
+        .bento-card .bc-readbox {
+            background: rgba(255,255,255,.14) !important;
+            border-color: rgba(255,255,255,.32) !important;
+        }
+        .bento-card .bc-draftbox {
+            background: rgba(255,255,255,.08) !important;
+            border-color: rgba(255,255,255,.40) !important;
+        }
+        .bento-card input.bc-url-input { color: #ffffff !important; background: transparent !important; }
+        .bento-card .bc-btn {
+            color: #ffffff !important;
+            background: rgba(255,255,255,.16) !important;
+            border-color: rgba(255,255,255,.30) !important;
+        }
+        .bento-card .bc-btn:hover { background: rgba(255,255,255,.30) !important; }
+        .bento-card .bc-divider { border-color: rgba(255,255,255,.25) !important; }
+        .bento-card .bc-label { color: rgba(255,255,255,.88) !important; }
+        .bento-card .bc-form-input {
+            background: rgba(255,255,255,.18) !important;
+            border-color: rgba(255,255,255,.45) !important;
+            color: #ffffff !important;
+        }
+        .bento-card .bc-form-input::placeholder { color: rgba(255,255,255,.55) !important; }
+        .bento-card .bc-form-input:focus {
+            border-color: rgba(255,255,255,.80) !important;
+            box-shadow: 0 0 0 3px rgba(255,255,255,.18) !important;
+        }
+        .bento-card .bc-save-btn {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #ffffff !important;
+        }
+        .bento-card .bc-save-btn:hover { background: #f8fafc !important; }
+        .bento-card .bc-cancel-btn {
+            background: rgba(255,255,255,.18) !important;
+            color: #ffffff !important;
+            border-color: rgba(255,255,255,.40) !important;
+        }
+        .bento-card .bc-cancel-btn:hover { background: rgba(255,255,255,.30) !important; }
     </style>
 
     <dialog id="linkModal" class="modal">

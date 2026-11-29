@@ -36,11 +36,11 @@
                             {{ $badge }}
                         </div>
                     @endif
-                    <h2 class="text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }} leading-tight">
+                    <h2 data-split data-split-step="110" class="text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }} leading-tight">
                         {{ $title }}
                     </h2>
                     @if ($subtitle)
-                        <p class="text-sm sm:text-base lg:text-lg {{ $isDark ? 'text-brand-100/90' : 'text-slate-600' }}">
+                        <p class="blur-reveal text-sm sm:text-base lg:text-lg {{ $isDark ? 'text-brand-100/90' : 'text-slate-600' }}" style="--reveal-delay: 300ms;">
                             {{ $subtitle }}
                         </p>
                     @endif
@@ -76,15 +76,15 @@
                         {{ $badge }}
                     </div>
                 @endif
-                <h2 class="text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }}">
+                <h2 data-split data-split-step="110" class="text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }}">
                     {{ $title }}
                 </h2>
                 @if ($subtitle)
-                    <p class="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg {{ $isDark ? 'text-brand-100/90' : 'text-slate-600' }}">
+                    <p class="blur-reveal mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg {{ $isDark ? 'text-brand-100/90' : 'text-slate-600' }}" style="--reveal-delay: 300ms;">
                         {{ $subtitle }}
                     </p>
                 @endif
-                <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
+                <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto stagger-reveal">
                     <a href="{{ $btnUrl }}" class="group inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-base font-bold text-slate-900 shadow-xl transition-all hover:-translate-y-0.5 hover:shadow-2xl hover:bg-slate-100 w-full sm:w-auto">
                         <span>{{ $btnText }}</span>
                         <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">

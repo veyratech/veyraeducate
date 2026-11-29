@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -32,6 +33,11 @@ class ApiTokenController extends Controller
         return view('admin.api-tokens.create');
     }
 
+    public function docs(): View
+    {
+        return view('admin.api-tokens.docs');
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -43,10 +49,16 @@ class ApiTokenController extends Controller
 
         $abilities = $validated['abilities'];
 
+        // createToken() butuh DateTimeInterface (bukan string) untuk $expiresAt.
+        // Tanggal kosong -> default 90 hari (kebijakan keamanan: tidak ada token selamanya).
+        $expiresAt = isset($validated['expires_at'])
+            ? Carbon::parse($validated['expires_at'])
+            : now()->addDays(90);
+
         $result = $request->user()->createToken(
             $validated['name'],
             $abilities,
-            $validated['expires_at'] ?? null
+            $expiresAt
         );
 
         session()->flash('status', "Token \"{$validated['name']}\" berhasil dibuat. Simpan token berikut — tidak akan ditampilkan lagi:");

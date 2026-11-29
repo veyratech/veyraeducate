@@ -17,6 +17,7 @@ const mint = {
 };
 
 export default {
+    darkMode: 'class',
     content: [
         './resources/views/**/*.blade.php',
         './resources/js/**/*.js',
@@ -36,7 +37,10 @@ export default {
                 'surface-raised': '#ffffff',
                 'surface-sunken': '#eef2f7',
                 slate: {
-                    850: '#162032',
+                    750: '#24303f',  /* quarter-shade between 700 (#334155) & 800 (#1e293b) */
+                    850: '#020617',  /* deep surface - matches --color-surface */
+                    900: '#0f172a',  /* raised surface - matches --color-surface-raised */
+                    950: '#020617',  /* sunken surface - matches --color-surface-sunken */
                 },
             },
             boxShadow: {

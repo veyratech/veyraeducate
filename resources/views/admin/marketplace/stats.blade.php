@@ -1,41 +1,45 @@
-<x-app-layout>
+<x-admin-layout title="Statistik Marketplace — Admin {{ config('app.name') }}">
     <x-slot name="header">
-        <div class="flex items-center gap-3">
-            <div>
-                <h2 class="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                    Statistik Marketplace
-                </h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Ringkasan aplikasi pihak ketiga di platform Veyra Educate.
-                </p>
-            </div>
+        <div>
+            <p class="eyebrow">Marketplace</p>
+            <h2 class="mt-1 text-xl font-bold leading-tight text-ink dark:text-slate-100">Statistik Marketplace</h2>
+            <p class="mt-1 text-sm text-muted">Ringkasan aplikasi pihak ketiga di platform Veyra Educate.</p>
         </div>
     </x-slot>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 mb-8">
-        <div class="bg-white dark:bg-slate-850 rounded-2xl p-6 sm:p-7 border border-slate-100 dark:border-slate-800 shadow-sm">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Total Aplikasi</p>
-            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{{ $total }}</h3>
-        </div>
+    <div class="py-6">
+        <div class="container-site space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 stagger-in">
+                <div class="card-minimal p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Total Aplikasi</p>
+                    <h3 class="mt-2 text-2xl sm:text-3xl font-black text-ink dark:text-slate-100">{{ $total }}</h3>
+                </div>
 
-        <div class="bg-white dark:bg-slate-850 rounded-2xl p-6 sm:p-7 border border-slate-100 dark:border-slate-800 shadow-sm">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Pending Review</p>
-            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{{ $pending }}</h3>
-        </div>
+                <div class="card-minimal p-5" style="animation-delay: 60ms;">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Pending Review</p>
+                    <h3 class="mt-2 text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400">{{ $pending }}</h3>
+                </div>
 
-        <div class="bg-white dark:bg-slate-850 rounded-2xl p-6 sm:p-7 border border-slate-100 dark:border-slate-800 shadow-sm">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Disetujui</p>
-            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{{ $approved }}</h3>
-        </div>
+                <div class="card-minimal p-5" style="animation-delay: 120ms;">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Disetujui</p>
+                    <h3 class="mt-2 text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">{{ $approved }}</h3>
+                </div>
 
-        <div class="bg-white dark:bg-slate-850 rounded-2xl p-6 sm:p-7 border border-slate-100 dark:border-slate-800 shadow-sm">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Ditolak</p>
-            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{{ $rejected }}</h3>
-        </div>
+                <div class="card-minimal p-5" style="animation-delay: 180ms;">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Ditolak</p>
+                    <h3 class="mt-2 text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400">{{ $rejected }}</h3>
+                </div>
 
-        <div class="bg-white dark:bg-slate-850 rounded-2xl p-6 sm:p-7 border border-slate-100 dark:border-slate-800 shadow-sm">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Pengembang</p>
-            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{{ $developers }}</h3>
+                <div class="card-minimal p-5" style="animation-delay: 240ms;">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Pengembang</p>
+                    <h3 class="mt-2 text-2xl sm:text-3xl font-black text-ink dark:text-slate-100">{{ $developers }}</h3>
+                </div>
+            </div>
+
+            <a href="{{ route('admin.marketplace.index') }}" class="btn-minimal-secondary inline-flex items-center gap-2">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Kembali ke Moderasi
+            </a>
         </div>
     </div>
-</x-app-layout>
+</x-admin-layout>

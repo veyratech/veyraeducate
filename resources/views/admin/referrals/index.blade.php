@@ -32,7 +32,7 @@
 
             {{-- 4 Stat Cards: Kas & Kewajiban Komisi --}}
             <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-brand stat-card-minimal">
                     <div class="stat-icon bg-brand-100 text-brand-700 dark:bg-brand-950/40 dark:text-brand-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </div>
@@ -41,7 +41,7 @@
                     <p class="stat-change neutral">Total pembayaran lunas sekolah rekrutan</p>
                 </div>
 
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-violet stat-card-minimal">
                     <div class="stat-icon bg-violet-100 text-violet-700 dark:bg-violet-950/40 dark:text-violet-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
@@ -50,7 +50,7 @@
                     <p class="stat-change neutral">Cadangan komisi dari omzet referral</p>
                 </div>
 
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-amber stat-card-minimal">
                     <div class="stat-icon bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
@@ -61,7 +61,7 @@
                     </p>
                 </div>
 
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-emerald stat-card-minimal">
                     <div class="stat-icon bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>

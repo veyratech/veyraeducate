@@ -1,4 +1,4 @@
-const CACHE_NAME = 'veyra-pwa-v3';
+const CACHE_NAME = 'veyra-pwa-v4';
 const PRECACHE_ASSETS = [
     './offline.html',
     './favicon.png',

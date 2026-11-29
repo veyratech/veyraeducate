@@ -63,7 +63,7 @@
 
         {{-- Smart Renewal Alert Banner (If subscription <= 14 days remaining) --}}
         @if ($active && $daysRemaining !== null && $daysRemaining <= 14)
-            <div class="{{ $daysRemaining <= 3 ? 'bg-gradient-to-r from-rose-600 via-rose-500 to-red-600' : 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600' }} text-white rounded-[2rem] p-4 sm:p-5 shadow-xl shadow-rose-950/10 border border-white/20 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
+            <div class="{{ $daysRemaining <= 3 ? 'bg-gradient-to-r from-rose-600 via-rose-500 to-red-600' : 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600' }} text-white rounded-2xl p-4 sm:p-5 shadow-xl shadow-rose-950/10 border border-white/20 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
                 <div class="absolute -right-8 -bottom-8 h-32 w-32 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
                 <div class="flex items-center gap-3.5 relative">
                     <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md shadow-inner border border-white/25">
@@ -116,7 +116,7 @@
             {{-- Left Hero Card: Executive Glassmorphic Hub --}}
             <div
                 :class="'bg-gradient-to-r ' + (themeConfig[schoolTheme]?.hero || themeConfig.teal.hero)"
-                class="lg:col-span-8 relative overflow-hidden rounded-[2.5rem] p-6 sm:p-8 text-white shadow-2xl shadow-teal-900/10 flex flex-col justify-between min-h-[280px] transition-all duration-300 border border-white/20"
+                class="lg:col-span-8 hero-sheen relative overflow-hidden rounded-2xl p-6 sm:p-8 text-white shadow-2xl shadow-teal-900/10 flex flex-col justify-between min-h-[280px] transition-all duration-300 border border-white/20"
             >
                 {{-- Ambient glowing blur orbs behind glass --}}
                 <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/15 blur-3xl" aria-hidden="true"></div>
@@ -299,7 +299,7 @@
             </div>
 
             {{-- Right Card: Status Keuangan & SPJ BOS Widget --}}
-            <div class="lg:col-span-4 bg-white dark:bg-slate-850 rounded-[2.5rem] p-6 sm:p-7 shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
+            <div class="lg:col-span-4 card-glass">
                 
                 {{-- Top label --}}
                 <div class="flex items-center justify-between">
@@ -316,7 +316,7 @@
                 </div>
 
                 {{-- Center Amount Display --}}
-                <div class="my-5 p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800 text-center">
+                <div class="my-5 p-4 card-glass text-center">
                     <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Tagihan Transaksi Terakhir</p>
                     <div class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
                         {{ $lastOrder ? $lastOrder->formatAmount() : 'Rp 0' }}
@@ -433,7 +433,7 @@
                 }
             }"
             x-init="checkSubdomains(false)"
-            class="bg-white dark:bg-slate-850 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-5"
+            class="card-glass p-5 sm:p-7 space-y-5"
         >
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div>
@@ -481,13 +481,13 @@
                     <a
                         href="{{ route('sso.launch', 'cbtonline') }}"
                         target="_blank"
-                        class="group relative overflow-hidden rounded-2xl p-5 border border-emerald-200/80 dark:border-emerald-900/60 bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/30 dark:from-emerald-950/20 dark:via-slate-850 dark:to-slate-850 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+                        class="group relative overflow-hidden card-glass p-5 flex flex-col justify-between"
                     >
                 @else
                     <button
                         type="button"
                         onclick="document.getElementById('planModal').showModal()"
-                        class="group relative overflow-hidden rounded-2xl p-5 text-left border border-slate-200/80 dark:border-slate-800 bg-gradient-to-br from-slate-50/80 via-white to-slate-50/40 dark:from-slate-900/40 dark:via-slate-850 dark:to-slate-850 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between cursor-pointer"
+                        class="group relative overflow-hidden card-glass p-5 text-left flex flex-col justify-between cursor-pointer"
                     >
                 @endif
                     <div class="flex items-center justify-between mb-3 w-full">
@@ -539,13 +539,13 @@
                     <a
                         href="{{ route('sso.launch', 'raport') }}"
                         target="_blank"
-                        class="group relative overflow-hidden rounded-2xl p-5 border border-blue-200/80 dark:border-blue-900/60 bg-gradient-to-br from-blue-50/50 via-white to-indigo-50/30 dark:from-blue-950/20 dark:via-slate-850 dark:to-slate-850 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+                        class="group relative overflow-hidden card-glass p-5 flex flex-col justify-between"
                     >
                 @else
                     <button
                         type="button"
                         onclick="document.getElementById('planModal').showModal()"
-                        class="group relative overflow-hidden rounded-2xl p-5 text-left border border-slate-200/80 dark:border-slate-800 bg-gradient-to-br from-slate-50/80 via-white to-slate-50/40 dark:from-slate-900/40 dark:via-slate-850 dark:to-slate-850 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between cursor-pointer"
+                        class="group relative overflow-hidden card-glass p-5 text-left flex flex-col justify-between cursor-pointer"
                     >
                 @endif
                     <div class="flex items-center justify-between mb-3 w-full">
@@ -586,7 +586,7 @@
                 {{-- Card Studio Card --}}
                 <a
                     href="{{ route('school.cards.index') }}"
-                    class="group relative overflow-hidden rounded-2xl p-5 border border-amber-200/80 dark:border-amber-900/60 bg-gradient-to-br from-amber-50/50 via-white to-orange-50/30 dark:from-amber-950/20 dark:via-slate-850 dark:to-slate-850 hover:shadow-xl hover:shadow-amber-500/10 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+                    class="group relative overflow-hidden card-glass p-5 flex flex-col justify-between"
                 >
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-400 text-white shadow-md shadow-amber-500/25 group-hover:scale-105 transition-transform">
@@ -615,7 +615,7 @@
                 {{-- Broadcast WhatsApp Card --}}
                 <a
                     href="{{ route('school.broadcast.index') }}"
-                    class="group relative overflow-hidden rounded-2xl p-5 border border-emerald-200/80 dark:border-emerald-900/60 bg-gradient-to-br from-emerald-50/50 via-white to-green-50/30 dark:from-emerald-950/20 dark:via-slate-850 dark:to-slate-850 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+                    class="group relative overflow-hidden card-glass p-5 flex flex-col justify-between"
                 >
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-emerald-500 to-green-600 text-white shadow-md shadow-emerald-500/25 group-hover:scale-105 transition-transform">
@@ -680,7 +680,7 @@
 
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     {{-- Stat 1: Kuota & Siswa Terdaftar --}}
-                    <div class="rounded-2xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 flex flex-col justify-between">
+                    <div class="card-glass p-4 flex flex-col justify-between">
                         <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                             <span>Siswa CBT Aktif</span>
                             <span class="text-emerald-600 dark:text-emerald-400" x-text="(cbtStats.classes_count ?? 0) + ' Kelas'">{{ $cbtStats['classes_count'] ?? 0 }} Kelas</span>
@@ -700,7 +700,7 @@
                     </div>
 
                     {{-- Stat 2: Bank Soal & Butir Soal --}}
-                    <div class="rounded-2xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 flex flex-col justify-between">
+                    <div class="card-glass p-4 flex flex-col justify-between">
                         <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                             <span>Bank Soal CBT</span>
                             <span class="text-blue-600 dark:text-blue-400" x-text="(cbtStats.subjects_count ?? 0) + ' Mapel'">{{ $cbtStats['subjects_count'] ?? 0 }} Mapel</span>
@@ -717,7 +717,7 @@
                     </div>
 
                     {{-- Stat 3: Jadwal Ujian Aktif --}}
-                    <div class="rounded-2xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 flex flex-col justify-between">
+                    <div class="card-glass p-4 flex flex-col justify-between">
                         <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                             <span>Jadwal Ujian</span>
                             <span class="text-amber-600 dark:text-amber-400" x-text="(cbtStats.teachers_count ?? 0) + ' Guru/Proktor'">{{ $cbtStats['teachers_count'] ?? 0 }} Guru/Proktor</span>
@@ -734,7 +734,7 @@
                     </div>
 
                     {{-- Stat 4: Peserta Sedang Ujian (Live) --}}
-                    <div class="rounded-2xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 flex flex-col justify-between">
+                    <div class="card-glass p-4 flex flex-col justify-between">
                         <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                             <span>Monitor Peserta</span>
                             <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
@@ -767,7 +767,7 @@
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                             <template x-for="exam in cbtStats.active_exams" :key="exam.id">
-                                <div class="rounded-xl bg-white dark:bg-slate-850 border border-slate-200/80 dark:border-slate-800 p-3 flex items-center justify-between gap-3 shadow-xs">
+                                <div class="card-glass rounded-xl border border-slate-200/80 dark:border-slate-800 p-3 flex items-center justify-between gap-3 shadow-xs">
                                     <div class="min-w-0">
                                         <h5 class="text-xs font-black text-slate-900 dark:text-white truncate" x-text="exam.title"></h5>
                                         <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -812,7 +812,7 @@
             {{-- Card 1: Aplikasi Aktif --}}
             <a
                 href="{{ route('apps.index') }}"
-                class="group bg-white dark:bg-slate-850 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
+                class="group card-glass rounded-2xl sm:rounded-2xl p-5 sm:p-6 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
             >
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-[10px] sm:text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider truncate">Modul Aktif</span>
@@ -840,7 +840,7 @@
             {{-- Card 2: Permintaan Modul --}}
             <a
                 href="{{ route('school-app.requests.index') }}"
-                class="group bg-white dark:bg-slate-850 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
+                class="group card-glass rounded-2xl sm:rounded-2xl p-5 sm:p-6 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
             >
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-[10px] sm:text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider truncate">Permintaan App</span>
@@ -867,7 +867,7 @@
             {{-- Card 3: Buku Panduan & SOP --}}
             <a
                 href="{{ route('guides.index') }}"
-                class="group bg-white dark:bg-slate-850 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
+                class="group card-glass rounded-2xl sm:rounded-2xl p-5 sm:p-6 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
             >
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-[10px] sm:text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider truncate">Buku Panduan</span>
@@ -894,7 +894,7 @@
                 href="https://wa.me/6285707074778?text=Halo%20Veyra%20Educate,%20saya%20butuh%20bantuan%20terkait%20sekolah%20{{ urlencode($school?->name ?? 'saya') }}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group bg-white dark:bg-slate-850 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
+                class="group card-glass rounded-2xl sm:rounded-2xl p-5 sm:p-6 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
             >
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-[10px] sm:text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider truncate">Helpdesk Sekolah</span>
@@ -924,7 +924,7 @@
             <div class="lg:col-span-8 space-y-6">
                 
                 {{-- 1. Launchpad Aplikasi Sekolah (Wadah Aplikasi Utama) --}}
-                <div class="bg-white dark:bg-slate-850 rounded-[2.5rem] p-6 sm:p-7 shadow-sm border border-slate-100 dark:border-slate-800" x-data="{ activeAppCategory: 'all' }">
+                <div class="card-glass p-6 sm:p-7" x-data="{ activeAppCategory: 'all' }">
                     <div class="flex items-center justify-between mb-5 flex-wrap gap-2">
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">Wadah Aplikasi Digital</span>
@@ -978,7 +978,7 @@
                                     x-transition:enter="transition ease-out duration-200"
                                     x-transition:enter-start="opacity-0 scale-95"
                                     x-transition:enter-end="opacity-100 scale-100"
-                                    class="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 sm:p-5 transition-all duration-300 hover:shadow-lg hover:border-emerald-300 dark:hover:border-slate-700 hover:-translate-y-1"
+                                    class="group relative flex flex-col justify-between card-glass p-4 sm:p-5"
                                 >
                                     <div>
                                         <div class="flex items-start justify-between gap-4 mb-4">
@@ -1031,7 +1031,7 @@
                         </div>
                     @else
                         {{-- Empty State with CTA --}}
-                        <div class="rounded-3xl border border-dashed border-slate-200 dark:border-slate-700/80 p-8 text-center bg-slate-50/50 dark:bg-slate-900/30">
+                        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-700/80 p-8 text-center bg-slate-50/50 dark:bg-slate-900/30">
                             <div
                                 class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl mb-3 shadow-inner"
                                 :style="'background-color: ' + (themeConfig[schoolTheme]?.accent || '#3ec5a2') + '15; color: ' + (themeConfig[schoolTheme]?.accent || '#3ec5a2')"
@@ -1064,7 +1064,7 @@
                 </div>
 
                 {{-- 2. Pintasan Layanan & 4 Fitur Unggulan Operasional (Bento 2x2 Grid) --}}
-                <div class="bg-white dark:bg-slate-850 rounded-[2.5rem] p-6 sm:p-7 shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+                <div class="card-glass p-6 sm:p-7 space-y-4">
                     <div class="flex items-center justify-between">
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">Pintasan Layanan Unggulan</span>
@@ -1077,7 +1077,7 @@
                         {{-- Fitur 1: Generator Kartu Ujian & Pelajar --}}
                         <a
                             href="{{ route('school.cards.index') }}"
-                            class="group p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 transition-all duration-300 hover:shadow-lg hover:border-rose-300 flex items-start gap-4"
+                            class="group p-4 sm:p-5 card-glass hover:border-rose-300 flex items-start gap-4"
                         >
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 group-hover:scale-110 transition-transform shadow-sm">
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1100,7 +1100,7 @@
                         {{-- Fitur 2: WhatsApp Broadcast --}}
                         <a
                             href="{{ route('school.broadcast.index') }}"
-                            class="group p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 transition-all duration-300 hover:shadow-lg hover:border-emerald-300 flex items-start gap-4"
+                            class="group p-4 sm:p-5 card-glass hover:border-emerald-300 flex items-start gap-4"
                         >
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 group-hover:scale-110 transition-transform shadow-sm">
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1123,7 +1123,7 @@
                         {{-- Fitur 3: Referral & Komisi Saldo --}}
                         <a
                             href="{{ route('school.referral.index') }}"
-                            class="group p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 transition-all duration-300 hover:shadow-lg hover:border-amber-300 flex items-start gap-4"
+                            class="group p-4 sm:p-5 card-glass hover:border-amber-300 flex items-start gap-4"
                         >
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400 group-hover:scale-110 transition-transform shadow-sm">
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1147,7 +1147,7 @@
                         <a
                             href="{{ url('proposal') }}"
                             target="_blank"
-                            class="group p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 transition-all duration-300 hover:shadow-lg hover:border-blue-300 flex items-start gap-4"
+                            class="group p-4 sm:p-5 card-glass hover:border-blue-300 flex items-start gap-4"
                         >
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 group-hover:scale-110 transition-transform shadow-sm">
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1170,7 +1170,7 @@
                 </div>
 
                 {{-- 3. Panduan Cepat Proktor Ujian (3 Langkah Praktis) --}}
-                <div class="rounded-[2.5rem] bg-white dark:bg-slate-850 p-6 sm:p-7 shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+                <div class="card-glass p-6 sm:p-7 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-black uppercase tracking-wider mb-1">
@@ -1187,7 +1187,7 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                         {{-- Step 1 --}}
-                        <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 flex flex-col justify-between">
+                        <div class="card-glass p-4 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center gap-2 mb-2">
                                     <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white text-xs font-black">1</span>
@@ -1209,7 +1209,7 @@
                         </div>
 
                         {{-- Step 2 --}}
-                        <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 flex flex-col justify-between">
+                        <div class="card-glass p-4 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center gap-2 mb-2">
                                     <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-600 text-white text-xs font-black">2</span>
@@ -1228,7 +1228,7 @@
                         </div>
 
                         {{-- Step 3 --}}
-                        <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 flex flex-col justify-between">
+                        <div class="card-glass p-4 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center gap-2 mb-2">
                                     <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-600 text-white text-xs font-black">3</span>
@@ -1248,7 +1248,7 @@
                 </div>
 
                 {{-- 4. Profil & Kelengkapan Sekolah --}}
-                <div class="bg-white dark:bg-slate-850 rounded-[2.5rem] p-6 sm:p-7 shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+                <div class="card-glass p-6 sm:p-7 space-y-4">
                     <div class="flex items-center justify-between">
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">Identitas Lembaga</span>
@@ -1343,7 +1343,7 @@
             <div class="lg:col-span-4 space-y-6">
                 
                 {{-- 1. Papan Pengumuman Resmi --}}
-                <div class="bg-white dark:bg-slate-850 rounded-[2.5rem] p-6 shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
+                <div class="card-glass rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div>
@@ -1406,7 +1406,7 @@
                 </div>
 
                 {{-- 2. Agenda Digital & Kalender Akademik --}}
-                <div x-data="{ showAgendaForm: false }" class="bg-white dark:bg-slate-850 rounded-[2.5rem] p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+                <div x-data="{ showAgendaForm: false }" class="card-glass p-6 space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">Timeline Kegiatan</span>
@@ -1481,7 +1481,7 @@
 
                     <div class="space-y-3">
                         @foreach ($upcomingAgendas as $agenda)
-                            <div class="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-750 flex items-center justify-between gap-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 transition">
+                            <div class="p-3.5 card-glass flex items-center justify-between gap-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 transition">
                                 <div class="flex items-start gap-3 min-w-0">
                                     <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-sm">
                                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1517,7 +1517,7 @@
                 </div>
 
                 {{-- 3. Status Permintaan Aplikasi Sekolah --}}
-                <div class="bg-white dark:bg-slate-850 rounded-[2.5rem] p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+                <div class="card-glass p-6 space-y-4">
                     <div class="flex items-center justify-between">
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">Tiket Kustom</span>
@@ -1535,7 +1535,7 @@
                     @if ($recentAppRequests->isNotEmpty())
                         <div class="space-y-2.5">
                             @foreach ($recentAppRequests as $req)
-                                <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-750 flex flex-col gap-2 transition-all">
+                                <div class="p-4 card-glass flex flex-col gap-2 transition-all">
                                     <div class="flex items-start justify-between gap-3">
                                         <div class="min-w-0 flex-1">
                                             <h4 class="text-xs font-bold text-slate-900 dark:text-white truncate">{{ $req->name }}</h4>
@@ -1579,7 +1579,7 @@
                 </div>
 
                 {{-- 4. Tutorial & Panduan Terpopuler --}}
-                <div class="bg-white dark:bg-slate-850 rounded-[2.5rem] p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+                <div class="card-glass p-6 space-y-4">
                     <div class="flex items-center justify-between">
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">Berkas Unduhan</span>
@@ -1597,7 +1597,7 @@
                     @if ($topGuides->isNotEmpty())
                         <div class="space-y-2.5">
                             @foreach ($topGuides as $guide)
-                                <div class="p-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-750 flex items-center justify-between gap-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 transition">
+                                <div class="p-3 card-glass flex items-center justify-between gap-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 transition">
                                     <div class="flex items-center gap-2.5 min-w-0">
                                         <span class="inline-flex items-center justify-center h-8 w-8 rounded-xl text-[9px] font-black uppercase tracking-wider shrink-0 {{ in_array($guide->file_type, ['pdf']) ? 'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-400' : 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-400' }}">
                                             {{ strtoupper($guide->file_type) }}
@@ -1632,7 +1632,7 @@
                 </div>
 
                 {{-- 5. Dedicated Technical Support Helpdesk --}}
-                <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white rounded-[2.5rem] p-6 shadow-2xl shadow-black/20 flex flex-col justify-between border border-slate-800">
+                <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white rounded-2xl p-6 shadow-2xl shadow-black/20 flex flex-col justify-between border border-slate-800">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800/60">
@@ -1690,7 +1690,7 @@
                 x-transition:leave="transition ease-in duration-150"
                 x-transition:leave-start="opacity-100 scale-100"
                 x-transition:leave-end="opacity-0 scale-95"
-                class="relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-2xl border border-slate-200/80 dark:border-slate-800 space-y-4 max-h-[85vh] flex flex-col"
+                class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-2xl border border-slate-200/80 dark:border-slate-800 space-y-4 max-h-[85vh] flex flex-col"
             >
                 {{-- Header with Close Button --}}
                 <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">

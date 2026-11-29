@@ -19,7 +19,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->prefix('v1')->group(function () {
+/*
+| Endpoint v1 read-only: token harus punya ability "read" (wildcard "*" ikut lolos).
+| Token "write" saja TIDAK bisa akses — sesuai hak yang diberikan saat bikin token.
+*/
+Route::middleware(['auth:sanctum', 'ability:read'])->prefix('v1')->group(function () {
     Route::get('/school', [SchoolApiController::class, 'show']);
     Route::get('/apps', [AppApiController::class, 'index']);
     Route::get('/apps/{slug}', [AppApiController::class, 'show']);

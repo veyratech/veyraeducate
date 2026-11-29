@@ -18,7 +18,7 @@
     $styles = $accentStyles[$accent] ?? $accentStyles['brand'];
 @endphp
 
-<article {{ $attributes->merge(['class' => 'flex h-full flex-col rounded-2xl border bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md']) }}>
+<article {{ $attributes->merge(['class' => 'flex h-full flex-col rounded-2xl border bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md']) }}>
     @if ($image)
         <div class="mb-4 overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 aspect-video">
             <img src="{{ \App\Models\HomepageSection::resolveImageUrl($image) }}" alt="{{ $title }}" class="h-full w-full object-cover transition-transform duration-300 hover:scale-105">

@@ -182,7 +182,7 @@
         <button
             type="button"
             @click="installApp()"
-            {{ $attributes->merge(['class' => 'inline-flex items-center gap-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/80 dark:bg-brand-950/60 px-3.5 py-1.5 text-xs font-bold text-brand-700 dark:text-brand-300 transition hover:bg-brand-100 dark:hover:bg-brand-900/50 hover:border-brand-300 shadow-sm cursor-pointer active:scale-95']) }}
+            {{ $attributes->merge(['class' => 'inline-flex items-center gap-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/80 dark:bg-brand-950/60 px-2.5 sm:px-3.5 py-1.5 text-xs font-bold text-brand-700 dark:text-brand-300 transition hover:bg-brand-100 dark:hover:bg-brand-900/50 hover:border-brand-300 shadow-sm cursor-pointer active:scale-95']) }}
             :title="platform === 'android' ? 'Pasang Aplikasi Android' : (platform === 'ios' ? 'Simpan ke Layar Utama iPhone' : 'Pasang Software Desktop')"
         >
             <template x-if="platform === 'android'">
@@ -202,7 +202,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01"/>
                 </svg>
             </template>
-            <span x-text="platform === 'android' ? 'Pasang App Android' : (platform === 'ios' ? 'Simpan App iPhone' : 'Pasang Software PC')"></span>
+            <span class="hidden sm:inline whitespace-nowrap" x-text="platform === 'android' ? 'Pasang App Android' : (platform === 'ios' ? 'Simpan App iPhone' : 'Pasang Software PC')"></span>
         </button>
     @endif
 

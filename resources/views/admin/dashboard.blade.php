@@ -67,7 +67,7 @@
             <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
                 {{-- Total Sekolah --}}
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-brand stat-card-minimal">
                     <div class="stat-icon bg-brand-100 text-brand-700 dark:bg-brand-950/40 dark:text-brand-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2m-16 0H3m2-9h.01M12 12h.01M17 12h.01M8 12H7.99M12 16h.01"/></svg>
                     </div>
@@ -77,7 +77,7 @@
                 </div>
 
                 {{-- Langganan Aktif --}}
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-emerald stat-card-minimal">
                     <div class="stat-icon bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
@@ -90,7 +90,7 @@
                 </div>
 
                 {{-- Order Pending --}}
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-amber stat-card-minimal">
                     <div class="stat-icon bg-gold-100 text-gold-700 dark:bg-gold-950/40 dark:text-gold-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
@@ -108,7 +108,7 @@
                 </div>
 
                 {{-- Terbayar Bulan Ini --}}
-                <div class="card-minimal stat-card-minimal">
+                <div class="card-minimal card-tint-violet stat-card-minimal">
                     <div class="stat-icon bg-violet-100 text-violet-700 dark:bg-violet-950/40 dark:text-violet-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
@@ -186,7 +186,7 @@
                     </div>
                     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         @foreach ($tasks as $task)
-                            <a href="{{ $task['href'] }}" class="card-minimal flex items-center gap-3 p-4">
+                            <a href="{{ $task['href'] }}" class="card-minimal flex items-center gap-3 p-4 {{ $task['count'] > 0 ? 'card-tint-amber' : 'card-tint-emerald' }}">
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $task['iconBg'] }}">
                                     @if ($task['count'] > 0)
                                         <span class="text-sm font-bold">{{ $task['count'] }}</span>

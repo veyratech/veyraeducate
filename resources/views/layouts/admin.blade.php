@@ -17,7 +17,8 @@
         <script>
             (function() {
                 var theme = localStorage.getItem('theme');
-                if (theme === 'dark') {
+                var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (theme === 'dark' || (theme !== 'light' && systemDark)) {
                     document.documentElement.classList.add('dark');
                 }
             })();
@@ -120,7 +121,8 @@
                             ['type' => 'link', 'label' => 'Pengguna', 'route' => 'admin.users.index', 'pattern' => 'admin.users.*', 'icon' => 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 01-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z'],
                             ['type' => 'link', 'label' => 'Paket', 'route' => 'admin.plans.index', 'pattern' => 'admin.plans.*', 'icon' => 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'],
                             ['type' => 'link', 'label' => 'Pembayaran', 'route' => 'admin.payments.index', 'pattern' => 'admin.payments.*', 'icon' => 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z'],
-                            ['type' => 'link', 'label' => 'API Tokens', 'route' => 'admin.api-tokens.index', 'pattern' => 'admin.api-tokens.*', 'icon' => 'M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 0121 9z'],
+                            ['type' => 'link', 'label' => 'API Tokens', 'route' => 'admin.api-tokens.index', 'pattern' => 'admin.api-tokens.index|admin.api-tokens.create|admin.api-tokens.store', 'icon' => 'M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 0121 9z'],
+                            ['type' => 'link', 'label' => 'Dokumentasi API', 'route' => 'admin.api-tokens.docs', 'pattern' => 'admin.api-tokens.docs', 'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332-.477-4.5-1.253'],
                             ['type' => 'link', 'label' => 'Referral & Komisi', 'route' => 'admin.referrals.index', 'pattern' => 'admin.referrals.*', 'icon' => 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
                             ['type' => 'link', 'label' => 'Pengumuman', 'route' => 'admin.announcements.index', 'pattern' => 'admin.announcements.*', 'icon' => 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z'],
                             ['type' => 'link', 'label' => 'Buku Panduan', 'route' => 'admin.guides.index', 'pattern' => 'admin.guides.*', 'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'],

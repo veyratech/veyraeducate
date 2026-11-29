@@ -17,13 +17,9 @@
     $heroUrl = $configuredHero ?: \App\Support\HeroImage::url();
     $displaySize = \App\Support\HeroImage::displaySize();
     $hasCustomBg = $section->hasCustomBackground();
-    $bgClasses = $hasCustomBg ? $section->getBackgroundClasses() : 'bg-gradient-to-br from-slate-950 via-brand-950 to-slate-900';
-    if ($hasCustomBg) {
-        $bgStyle = $section->getBackgroundInlineStyle();
-    } else {
-        $bgStyle = '';
-    }
     $isDark = $section->isDarkBackground();
+    $bgClasses = $hasCustomBg ? $section->getBackgroundClasses() : ($isDark ? 'bg-gradient-to-br from-slate-950 via-brand-950 to-slate-900' : 'bg-white');
+    $bgStyle = $hasCustomBg ? $section->getBackgroundInlineStyle() : '';
 @endphp
 
 <section class="relative overflow-hidden {{ $bgClasses }}" @if($bgStyle) style="{{ $bgStyle }}" @endif id="beranda">
@@ -40,18 +36,18 @@
     @if ($showBanner)
     <div class="container-site relative pt-8 sm:pt-12 lg:pt-14 pb-0 sm:pb-0 lg:pb-0">
         <div class="grid items-end gap-8 lg:gap-12 lg:grid-cols-12">
-            <div class="lg:col-span-7 pb-10 sm:pb-14 lg:pb-16 max-w-2xl reveal-split-left">
-                <div class="inline-flex items-center gap-2 rounded-full border {{ $isDark ? 'border-white/10 bg-white/5 text-brand-300' : 'border-brand-200 bg-brand-50 text-brand-700' }} px-3.5 py-1 text-xs sm:text-sm font-semibold mb-6 sm:mb-8">{{ $lead }} </div>
+            <div class="lg:col-span-7 pb-10 sm:pb-14 lg:pb-16 max-w-2xl">
+                <div data-hero-enter style="--hero-delay: 100ms" class="inline-flex items-center gap-2 rounded-full border {{ $isDark ? 'border-white/10 bg-white/5 text-brand-300' : 'border-brand-200 bg-brand-50 text-brand-700' }} px-3.5 py-1 text-xs sm:text-sm font-semibold mb-6 sm:mb-8">{{ $lead }} </div>
 
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }}">
-                    <span class="bg-gradient-to-r from-gold-400 via-amber-300 to-gold-400 bg-clip-text text-transparent bg-[length:200%_auto] animate-shimmer">{{ $highlight }} </span><span class="bg-gradient-to-r from-brand-400 via-sky-400 to-brand-300 bg-clip-text text-transparent bg-[length:200%_auto] animate-shimmer animate-float">{{ $tail }}</span>
+                <h1 class="hero-title text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }}">
+                    <span data-split data-grad="grad-gold" data-split-delay="120" data-split-step="110" class="inline">{{ $highlight }} </span><span data-split data-grad="grad-brand" data-split-delay="480" data-split-step="110" class="inline">{{ $tail }}</span>
                 </h1>
 
-                <p class="mt-4 sm:mt-6 text-base sm:text-xl leading-relaxed {{ $isDark ? 'text-white/90' : 'text-slate-700' }}">
+                <p data-hero-enter style="--hero-delay: 420ms" class="mt-4 sm:mt-6 text-base sm:text-xl leading-relaxed {{ $isDark ? 'text-white/90' : 'text-slate-700' }}">
                     {{ $description }}
                 </p>
 
-                <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row gap-3">
+                <div data-hero-enter style="--hero-delay: 560ms" class="mt-7 sm:mt-8 flex flex-col sm:flex-row gap-3">
                     <a href="{{ $primaryBtnUrl }}" class="group inline-flex items-center justify-center gap-2 rounded-xl {{ $isDark ? 'bg-white text-slate-900 hover:bg-slate-100 shadow-xl shadow-brand-500/10' : 'bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/25' }} px-6 py-3.5 text-base font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-2xl w-full sm:w-auto">
                         <span>{{ $primaryBtnText }}</span>
                         <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -67,7 +63,7 @@
                 </div>
 
                 @if(!empty($stats))
-                    <div class="mt-8 sm:mt-10 grid grid-cols-3 gap-2 border-t {{ $isDark ? 'border-white/10' : 'border-slate-200' }} pt-5 sm:flex sm:items-center sm:gap-6 sm:pt-6">
+                    <div data-hero-enter style="--hero-delay: 700ms" class="mt-8 sm:mt-10 grid grid-cols-3 gap-2 border-t {{ $isDark ? 'border-white/10' : 'border-slate-200' }} pt-5 sm:flex sm:items-center sm:gap-6 sm:pt-6">
                         @foreach ($stats as $sIdx => $st)
                             <div class="text-center sm:text-left">
                                 <p class="text-xl sm:text-2xl font-extrabold {{ $isDark ? 'text-white' : 'text-slate-900' }}">{{ $st['number'] ?? '' }}</p>
@@ -81,7 +77,7 @@
                 @endif
             </div>
 
-            <div class="lg:col-span-5 flex justify-center lg:justify-end items-end self-end reveal-split-right">
+            <div class="lg:col-span-5 flex justify-center lg:justify-end items-end self-end" data-hero-enter style="--hero-delay: 600ms">
                 <div class="relative w-full max-w-sm sm:max-w-md lg:max-w-none flex justify-center lg:justify-end items-end">
                     @if ($heroUrl)
                         <img src="{{ $heroUrl }}" alt="Hero homepage" class="block w-auto max-h-[380px] sm:max-h-[480px] lg:max-h-[540px] xl:max-h-[580px] object-contain object-bottom drop-shadow-[0_25px_35px_rgba(0,0,0,0.5)]" style="aspect-ratio: {{ $displaySize['width'] }} / {{ $displaySize['height'] }};">

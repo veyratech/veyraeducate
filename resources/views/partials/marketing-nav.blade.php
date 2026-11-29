@@ -32,11 +32,11 @@
             {{-- PWA Install Button --}}
             <x-pwa-install-button variant="pill" />
 
-            {{-- Quick Search (Ctrl+K) Trigger --}}
+            {{-- Quick Search (Ctrl+K) Trigger - desktop only; mobile memakai bottom nav --}}
             <button
                 type="button"
                 @click="$dispatch('open-command-palette')"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100/80 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/80 transition-all cursor-pointer"
+                class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100/80 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/80 transition-all cursor-pointer"
                 aria-label="Pencarian cepat (Ctrl+K)"
                 title="Pencarian cepat (Ctrl+K)"
             >
@@ -61,7 +61,7 @@
                 </svg>
             </button>
 
-            <div class="h-4 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+            <div class="hidden sm:block h-4 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
 
             @auth
                 <a
