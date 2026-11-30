@@ -32,6 +32,17 @@
             <form action="{{ route('admin.homepage.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                 @csrf
 
+                @if ($errors->any())
+                    <div class="card-minimal border-red-200 bg-red-50 dark:bg-red-950/30 dark:border-red-800/40 p-4">
+                        <p class="text-sm font-bold text-red-700 dark:text-red-300 mb-2">Form belum disimpan</p>
+                        <ul class="space-y-1 text-xs text-red-600 dark:text-red-400">
+                            @foreach ($errors->all() as $error)
+                                <li>&bull; {{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
                 {{-- Pengaturan Utama Container --}}
                 <div class="card-minimal p-6 space-y-5">
                     <h3 class="text-base font-bold text-ink dark:text-slate-100 border-b border-slate-100 dark:border-slate-800 pb-3">
