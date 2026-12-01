@@ -38,7 +38,7 @@ public/storage
 
 # Build output
 build/
-manifest.json
+/manifest.json
 css/
 
 # PHP unit cache
