@@ -1,0 +1,47 @@
+name: Deploy ke PHP.ID
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:  # bisa trigger manual dari tab Actions
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Trigger deploy di server
+        run: |
+          URL="${{ secrets.DEPLOY_WEBHOOK_URL }}"
+          SECRET="${{ secrets.DEPLOY_WEBHOOK_SECRET }}"
+
+          if [ -z "$URL" ]; then
+            echo "❌ DEPLOY_WEBHOOK_URL belum di-set di GitHub Secrets"
+            exit 1
+          fi
+
+          echo "🚀 Memulai deploy..."
+          echo "   URL: $URL"
+          echo "   Branch: ${{ github.ref_name }}"
+
+          RESPONSE=$(curl -s -w "\n%{http_code}" \
+            -X POST "$URL" \
+            -H "Content-Type: application/json" \
+            -H "X-Webhook-Secret: $SECRET" \
+            -d '{"ref": "refs/heads/${{ github.ref_name }}", "sha": "${{ github.sha }}"}')
+
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | sed '$d')
+
+          echo "HTTP Status: $HTTP_CODE"
+          echo "Response: $BODY"
+
+          if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "202" ]; then
+            echo "✅ Deploy berhasil!"
+          else
+            echo "❌ Deploy gagal (HTTP $HTTP_CODE)"
+            exit 1
+          fi

@@ -135,6 +135,14 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
+        'deploy' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/deploy.log'),
+            'level' => 'info',
+            'max_files' => 7,
+            'replace_placeholders' => true,
+        ],
+
     ],
 
 ];
