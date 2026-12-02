@@ -18,7 +18,7 @@ class HomepageSectionController extends Controller
     {
         $sections = HomepageSection::query()->ordered()->get();
 
-        return view('admin.homepage.index', compact('sections'));
+        return view('admin.homepage-sections.index', compact('sections'));
     }
 
     /**
@@ -78,7 +78,7 @@ class HomepageSectionController extends Controller
         if (! empty($warnings)) {
             $msg .= ' (Perhatian: ' . implode('; ', $warnings) . ')';
         }
-        $redirect = redirect()->route('admin.homepage.index')->with('status', $msg);
+        $redirect = redirect()->route('admin.homepage-sections.index')->with('status', $msg);
         if (! empty($warnings)) {
             $redirect->with('upload_warnings', $warnings);
         }
@@ -134,7 +134,7 @@ class HomepageSectionController extends Controller
         if (! empty($warnings)) {
             $msg .= ' (Perhatian: ' . implode('; ', $warnings) . ')';
         }
-        $redirect = redirect()->route('admin.homepage.index')->with('status', $msg);
+        $redirect = redirect()->route('admin.homepage-sections.index')->with('status', $msg);
         if (! empty($warnings)) {
             $redirect->with('upload_warnings', $warnings);
         }
@@ -149,7 +149,7 @@ class HomepageSectionController extends Controller
         $title = $section->title;
         $section->delete();
 
-        return redirect()->route('admin.homepage.index')
+        return redirect()->route('admin.homepage-sections.index')
             ->with('status', "Container '{$title}' berhasil dihapus dari homepage.");
     }
 
@@ -164,7 +164,7 @@ class HomepageSectionController extends Controller
 
         $statusText = $section->is_active ? 'diaktifkan' : 'dinonaktifkan';
 
-        return redirect()->route('admin.homepage.index')
+        return redirect()->route('admin.homepage-sections.index')
             ->with('status', "Container '{$section->title}' berhasil {$statusText}.");
     }
 
@@ -200,7 +200,7 @@ class HomepageSectionController extends Controller
             $neighbor->update(['order_position' => $currentPos]);
         }
 
-        return redirect()->route('admin.homepage.index')
+        return redirect()->route('admin.homepage-sections.index')
             ->with('status', "Urutan container '{$section->title}' berhasil dipindahkan.");
     }
 
@@ -211,7 +211,7 @@ class HomepageSectionController extends Controller
     {
         (new HomepageSectionSeeder)->run();
 
-        return redirect()->route('admin.homepage.index')
+        return redirect()->route('admin.homepage-sections.index')
             ->with('status', 'Susunan container homepage berhasil dipulihkan ke pengaturan default!');
     }
 
