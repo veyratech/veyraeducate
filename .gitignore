@@ -42,7 +42,7 @@ public/storage
 # Build output
 build/
 /manifest.json
-css/
+!css/
 
 # PHP unit cache
 .phpunit.result.cache

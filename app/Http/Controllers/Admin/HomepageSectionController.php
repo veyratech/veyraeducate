@@ -120,6 +120,7 @@ class HomepageSectionController extends Controller
             'bg_image_file.mimes' => 'Format background harus JPG, PNG, WEBP, atau GIF.',
         ]);
 
+        $warnings = [];
         $content = $this->extractContentFromRequest($request, $section->section_type, $section->content ?? [], $warnings);
 
         $section->update([

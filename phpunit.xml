@@ -31,7 +31,8 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="SCHOOL_APP_PATH" value="storage/framework/testing/school-app"/>
-        <env name="SCHOOL_APP_SQL_STRICT" value="true"/>        <env name="MIDTRANS_SERVER_KEY" value=""/>
+        <env name="SCHOOL_APP_SQL_STRICT" value="true"/>
+        <env name="MIDTRANS_SERVER_KEY" value=""/>
         <env name="MIDTRANS_CLIENT_KEY" value=""/>
         <env name="MIDTRANS_IS_PRODUCTION" value="false"/>
         <env name="MIDTRANS_SETTINGS_PATH" value="storage/framework/testing/midtrans.json"/>
