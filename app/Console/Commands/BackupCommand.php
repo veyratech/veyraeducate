@@ -151,7 +151,9 @@ class BackupCommand extends Command
             if ($driver === 'mysql') {
                 $create = DB::select("SHOW CREATE TABLE `{$tableName}`");
                 if (! empty($create)) {
-                    fwrite($handle, (array) $create[0]['Create Table'].";\n\n");
+                    fwrite($handle, $create[0]['Create Table'].";
+
+");
                 }
             } elseif ($driver === 'sqlite') {
                 $meta = DB::select("SELECT sql FROM sqlite_master WHERE type='table' AND name=?", [$tableName]);
