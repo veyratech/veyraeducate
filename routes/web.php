@@ -352,4 +352,12 @@ Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
     require __DIR__.'/auth.php';
     require __DIR__.'/school-app.php';
     require __DIR__.'/admin.php';
+    // PWA Manifest
+    Route::get('/manifest.json', function () {
+        $path = base_path('public/manifest.json');
+        if (file_exists($path)) {
+            return response()->file($path, ['Content-Type' => 'application/manifest+json']);
+        }
+        abort(404);
+    });
 });
