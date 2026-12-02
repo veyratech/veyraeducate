@@ -120,6 +120,13 @@ Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
     Route::get('/brosur', fn () => app(\App\Http\Controllers\MarketingPagesController::class)->show('brosur'))->name('brosur');
     Route::get('/proposal', fn () => app(\App\Http\Controllers\MarketingPagesController::class)->show('proposal'))->name('proposal');
 
+    // Deploy webhook — publicly accessible, no auth required
+    Route::post('/deploy/webhook', [\App\Http\Controllers\Admin\DeployController::class, '__invoke'])
+        ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])
+        ->name('deploy.webhook');
+    Route::get('/deploy/info', [\App\Http\Controllers\Admin\DeployController::class, 'info'])
+        ->name('deploy.info');
+
     Route::middleware('auth')->group(function () {
         Route::get('/checkout/{planCode}', [CheckoutController::class, 'show'])
             ->where('planCode', '[a-z0-9\-]+')
