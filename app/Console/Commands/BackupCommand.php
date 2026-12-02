@@ -144,7 +144,7 @@ class BackupCommand extends Command
         };
 
         foreach ($tables as $tableObj) {
-            $tableName = $driver === 'sqlite' ? $tableObj->name : reset((array) $tableObj);
+            $tableName = $driver === 'sqlite' ? $tableObj->name : array_values((array) $tableObj)[0];
 
             fwrite($handle, "-- Table: {$tableName}\n");
 
