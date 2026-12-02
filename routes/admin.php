@@ -149,5 +149,5 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::post('/announcement/{announcement}/toggle', [AnnouncementController::class, 'toggle'])->name('announcements.toggle');
     Route::delete('/announcement/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
 
-    Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('admin.logout');
+    Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
 });
