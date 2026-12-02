@@ -134,7 +134,7 @@
                                  ['type' => 'link', 'label' => 'Diagnosa Sistem', 'route' => 'admin.system.diagnose', 'pattern' => 'admin.system.diagnose*', 'icon' => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01'],
                                  ['type' => 'link', 'label' => 'Kesehatan Sistem', 'route' => 'admin.system.health', 'pattern' => 'admin.system.health*', 'icon' => 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'],
                                ['type' => 'link', 'label' => 'Audit Log', 'route' => 'admin.audit-logs.index', 'pattern' => 'admin.audit-logs.*', 'icon' => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'],
-                                ['type' => 'link', 'label' => 'Jadwal Sistem', 'route' => 'admin.schedule.index', 'pattern' => 'admin.schedule.*', 'icon' => 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
+                                ['type' => 'link', 'label' => 'Jadwal Sistem', 'route' => 'admin.schedule-monitor.index', 'pattern' => 'admin/jadwal-monitor.*', 'icon' => 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
                                 ['type' => 'link', 'label' => 'Deployment', 'route' => 'admin.deployments.index', 'pattern' => 'admin.deployments.*', 'icon' => 'M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 6l-1 2H8L7 6l-1 2M8 6v10a1 1 0 001 1h6a1 1 0 001-1V6'],
                          ];
                         if (! function_exists('isActive')) {
