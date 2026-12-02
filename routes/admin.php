@@ -27,8 +27,8 @@ use App\Http\Controllers\Admin\WebAppController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'admin', 'throttle:auth'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
-    Route::post('/admin/login', [AdminAuthController::class, 'store']);
+    Route::get('/login', [AdminAuthController::class, 'create'])->name('admin.login');
+    Route::post('/login', [AdminAuthController::class, 'store']);
 });
 
 Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('admin.')->group(function () {
