@@ -27,6 +27,7 @@ use App\Http\Controllers\Admin\WebAppController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/deploy/webhook', [\App\Http\Controllers\Admin\DeployController::class, '__invoke'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])
     ->name('deploy.webhook');
 
 Route::get('/deploy/info', [\App\Http\Controllers\Admin\DeployController::class, 'info'])
