@@ -13,6 +13,9 @@ class NotificationApiController extends Controller
     public function index(Request $request): JsonResponse
     {
         $user = auth()->user();
+        if (!$user) {
+            return response()->json(['notifications' => [], 'unread_count' => 0, 'total_unread' => 0]);
+        }
         $query = DB::table('notifications')
             ->where('notifiable_type', get_class($user))
             ->where('notifiable_id', $user->getKey())
