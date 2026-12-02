@@ -122,7 +122,7 @@ Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
 
     // Deploy webhook — publicly accessible, no auth required
     Route::post('/deploy/webhook', function (\Illuminate\Http\Request $request) {
-        $secret = getenv('DEPLOY_WEBHOOK_SECRET');
+        $secret = config('deploy.secret', '');
         if (!empty($secret)) {
             $received = $request->header('X-Webhook-Secret') ?? $request->input('secret', '');
             if ($received !== $secret) {
@@ -149,7 +149,7 @@ Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
     Route::get('/deploy/info', function () {
         return response()->json([
             'webhook_url' => '/deploy/webhook',
-            'secret_configured' => !empty(getenv('DEPLOY_WEBHOOK_SECRET')),
+            'secret_configured' => !empty(config('deploy.secret', '')),
         ]);
     })->name('deploy.info');
 
@@ -352,4 +352,12 @@ Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
     require __DIR__.'/auth.php';
     require __DIR__.'/school-app.php';
     require __DIR__.'/admin.php';
+    // PWA Manifest
+    Route::get('/manifest.json', function () {
+        $path = base_path('public/manifest.json');
+        if (file_exists($path)) {
+            return response()->file($path, ['Content-Type' => 'application/manifest+json']);
+        }
+        abort(404);
+    });
 });

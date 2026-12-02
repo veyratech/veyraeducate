@@ -31,7 +31,6 @@ return Application::configure(basePath: dirname(__DIR__))
             'ability' => \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
         ]);
 
-        $middleware->prepend(SetupSchoolScope::class);
         $middleware->prepend(SecurityHeaders::class);
 
         $middleware->redirectGuestsTo(function (Request $request): string {
