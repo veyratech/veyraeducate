@@ -50,20 +50,13 @@
     46 => 'Illuminate\\Validation\\ValidationServiceProvider',
     47 => 'Illuminate\\View\\ViewServiceProvider',
     48 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    49 => 'Laravel\\Boost\\BoostServiceProvider',
-    50 => 'Laravel\\Breeze\\BreezeServiceProvider',
-    51 => 'Laravel\\Mcp\\Server\\McpServiceProvider',
-    52 => 'Laravel\\Pail\\PailServiceProvider',
-    53 => 'Laravel\\Pao\\Laravel\\ServiceProvider',
-    54 => 'Laravel\\Roster\\RosterServiceProvider',
-    55 => 'Laravel\\Sanctum\\SanctumServiceProvider',
-    56 => 'Laravel\\Tinker\\TinkerServiceProvider',
-    57 => 'Carbon\\Laravel\\ServiceProvider',
-    58 => 'NunoMaduro\\Collision\\Adapters\\Laravel\\CollisionServiceProvider',
-    59 => 'Termwind\\Laravel\\TermwindServiceProvider',
-    60 => 'App\\Providers\\AppServiceProvider',
-    61 => 'App\\Providers\\SchoolScopeServiceProvider',
-    62 => 'App\\Providers\\SchoolAppViewServiceProvider',
+    49 => 'Laravel\\Sanctum\\SanctumServiceProvider',
+    50 => 'Laravel\\Tinker\\TinkerServiceProvider',
+    51 => 'Carbon\\Laravel\\ServiceProvider',
+    52 => 'Termwind\\Laravel\\TermwindServiceProvider',
+    53 => 'App\\Providers\\AppServiceProvider',
+    54 => 'App\\Providers\\SchoolScopeServiceProvider',
+    55 => 'App\\Providers\\SchoolAppViewServiceProvider',
   ),
   'eager' => 
   array (
@@ -88,18 +81,12 @@
     18 => 'Illuminate\\Session\\SessionServiceProvider',
     19 => 'Illuminate\\View\\ViewServiceProvider',
     20 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    21 => 'Laravel\\Boost\\BoostServiceProvider',
-    22 => 'Laravel\\Mcp\\Server\\McpServiceProvider',
-    23 => 'Laravel\\Pail\\PailServiceProvider',
-    24 => 'Laravel\\Pao\\Laravel\\ServiceProvider',
-    25 => 'Laravel\\Roster\\RosterServiceProvider',
-    26 => 'Laravel\\Sanctum\\SanctumServiceProvider',
-    27 => 'Carbon\\Laravel\\ServiceProvider',
-    28 => 'NunoMaduro\\Collision\\Adapters\\Laravel\\CollisionServiceProvider',
-    29 => 'Termwind\\Laravel\\TermwindServiceProvider',
-    30 => 'App\\Providers\\AppServiceProvider',
-    31 => 'App\\Providers\\SchoolScopeServiceProvider',
-    32 => 'App\\Providers\\SchoolAppViewServiceProvider',
+    21 => 'Laravel\\Sanctum\\SanctumServiceProvider',
+    22 => 'Carbon\\Laravel\\ServiceProvider',
+    23 => 'Termwind\\Laravel\\TermwindServiceProvider',
+    24 => 'App\\Providers\\AppServiceProvider',
+    25 => 'App\\Providers\\SchoolScopeServiceProvider',
+    26 => 'App\\Providers\\SchoolAppViewServiceProvider',
   ),
   'deferred' => 
   array (
@@ -263,7 +250,6 @@
     'validator' => 'Illuminate\\Validation\\ValidationServiceProvider',
     'validation.presence' => 'Illuminate\\Validation\\ValidationServiceProvider',
     'Illuminate\\Contracts\\Validation\\UncompromisedVerifier' => 'Illuminate\\Validation\\ValidationServiceProvider',
-    'Laravel\\Breeze\\Console\\InstallCommand' => 'Laravel\\Breeze\\BreezeServiceProvider',
     'command.tinker' => 'Laravel\\Tinker\\TinkerServiceProvider',
   ),
   'when' => 
@@ -308,9 +294,6 @@
     array (
     ),
     'Illuminate\\Validation\\ValidationServiceProvider' => 
-    array (
-    ),
-    'Laravel\\Breeze\\BreezeServiceProvider' => 
     array (
     ),
     'Laravel\\Tinker\\TinkerServiceProvider' => 
