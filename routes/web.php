@@ -121,11 +121,37 @@ Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
     Route::get('/proposal', fn () => app(\App\Http\Controllers\MarketingPagesController::class)->show('proposal'))->name('proposal');
 
     // Deploy webhook — publicly accessible, no auth required
-    Route::post('/deploy/webhook', [\App\Http\Controllers\Admin\DeployController::class, '__invoke'])
-        ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])
-        ->name('deploy.webhook');
-    Route::get('/deploy/info', [\App\Http\Controllers\Admin\DeployController::class, 'info'])
-        ->name('deploy.info');
+    Route::post('/deploy/webhook', function (\Illuminate\Http\Request $request) {
+        $secret = getenv('DEPLOY_WEBHOOK_SECRET');
+        if (!empty($secret)) {
+            $received = $request->header('X-Webhook-Secret') ?? $request->input('secret', '');
+            if ($received !== $secret) {
+                return response()->json(['status' => 'error', 'message' => 'Unauthorized'], 403);
+            }
+        }
+        
+        $payload = $request->all();
+        $branch = $payload['ref'] ?? 'refs/heads/main';
+        $branchName = last(explode('/', $branch));
+        $sha = $payload['head_commit']['id'] ?? $payload['after'] ?? 'unknown';
+        
+        $triggerPath = base_path('storage/deploy-trigger.json');
+        @mkdir(dirname($triggerPath), 0777, true);
+        file_put_contents($triggerPath, json_encode([
+            'triggered_at' => date('c'),
+            'branch' => $branchName,
+            'sha' => $sha,
+        ], JSON_PRETTY_PRINT), LOCK_EX);
+        
+        return response()->json(['status' => 'queued', 'branch' => $branchName, 'sha' => substr((string)$sha, 0, 8)]);
+    })->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])->name('deploy.webhook');
+    
+    Route::get('/deploy/info', function () {
+        return response()->json([
+            'webhook_url' => '/deploy/webhook',
+            'secret_configured' => !empty(getenv('DEPLOY_WEBHOOK_SECRET')),
+        ]);
+    })->name('deploy.info');
 
     Route::middleware('auth')->group(function () {
         Route::get('/checkout/{planCode}', [CheckoutController::class, 'show'])
