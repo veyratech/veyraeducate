@@ -657,7 +657,7 @@
                     iconBg: 'bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300',
                     badge: 'Admin',
                     badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300',
-                    url: '{{ route('admin.homepage.index') }}',
+                    url: '{{ route('admin.homepage-sections.index') }}',
                     keywords: ['kelola homepage', 'banner', 'hero', 'landing page', 'testimoni', 'showcase']
                 },
                 {

@@ -17,7 +17,7 @@
                     Lihat Web Depan
                 </a>
                 <a
-                    href="{{ route('admin.homepage.create') }}"
+                    href="{{ route('admin.homepage-sections.create') }}"
                     class="btn-minimal-primary text-sm inline-flex items-center gap-1.5"
                 >
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -53,7 +53,7 @@
                         Semua blok konten di bawah dapat diedit teks dan gambarnya, diubah urutan letaknya menggunakan tombol panah, atau dinonaktifkan sementara tanpa harus dihapus.
                     </p>
                 </div>
-                <form action="{{ route('admin.homepage.reset-default') }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin memulihkan semua container ke pengaturan bawaan awal?');">
+                <form action="{{ route('admin.homepage-sections.reset-default') }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin memulihkan semua container ke pengaturan bawaan awal?');">
                     @csrf
                     <button type="submit" class="btn-minimal-ghost text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 shrink-0">
                         Pulihkan ke Bawaan
@@ -75,7 +75,7 @@
                             <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                                 {{-- Tombol Up & Down --}}
                                 <div class="flex flex-col items-center gap-1 shrink-0">
-                                    <form action="{{ route('admin.homepage.move', $section) }}" method="POST">
+                                    <form action="{{ route('admin.homepage-sections.move', $section) }}" method="POST">
                                         @csrf
                                         <input type="hidden" name="direction" value="up">
                                         <button
@@ -90,7 +90,7 @@
                                         </button>
                                     </form>
                                     <span class="text-[11px] font-bold text-slate-500 font-mono">{{ $section->order_position }}</span>
-                                    <form action="{{ route('admin.homepage.move', $section) }}" method="POST">
+                                    <form action="{{ route('admin.homepage-sections.move', $section) }}" method="POST">
                                         @csrf
                                         <input type="hidden" name="direction" value="down">
                                         <button
@@ -168,7 +168,7 @@
                             {{-- Sisi Kanan: Action Buttons --}}
                             <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
                                 {{-- Quick Toggle Active --}}
-                                <form action="{{ route('admin.homepage.toggle', $section) }}" method="POST">
+                                <form action="{{ route('admin.homepage-sections.toggle', $section) }}" method="POST">
                                     @csrf
                                     @method('PATCH')
                                     <button
@@ -183,7 +183,7 @@
 
                                 {{-- Edit Button --}}
                                 <a
-                                    href="{{ route('admin.homepage.edit', $section) }}"
+                                    href="{{ route('admin.homepage-sections.edit', $section) }}"
                                     class="btn-minimal-secondary text-xs py-1.5 px-3"
                                 >
                                     Edit Isi
@@ -191,7 +191,7 @@
 
                                 {{-- Delete Button (for custom or any section with prompt) --}}
                                 @if (str_starts_with($section->key ?? '', 'custom_'))
-                                    <form action="{{ route('admin.homepage.destroy', $section) }}" method="POST" onsubmit="return confirm('Hapus container ini secara permanen dari homepage?');">
+                                    <form action="{{ route('admin.homepage-sections.destroy', $section) }}" method="POST" onsubmit="return confirm('Hapus container ini secara permanen dari homepage?');">
                                         @csrf
                                         @method('DELETE')
                                         <button
@@ -210,7 +210,7 @@
                     @empty
                         <div class="p-8 text-center">
                             <p class="text-sm text-muted">Belum ada container yang tersimpan.</p>
-                            <form action="{{ route('admin.homepage.reset-default') }}" method="POST" class="mt-4">
+                            <form action="{{ route('admin.homepage-sections.reset-default') }}" method="POST" class="mt-4">
                                 @csrf
                                 <button type="submit" class="btn-minimal-primary text-xs">
                                     Muat Container Bawaan

@@ -9,7 +9,7 @@
                 </p>
             </div>
             <a
-                href="{{ route('admin.homepage.index') }}"
+                href="{{ route('admin.homepage-sections.index') }}"
                 class="btn-minimal-secondary text-xs sm:text-sm inline-flex items-center gap-1.5"
             >
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -45,7 +45,7 @@
                         Semua data penandatangan kwitansi dan proposal resmi dapat langsung Anda sesuaikan dari halaman ini tanpa harus mengedit file <code class="font-mono text-brand-700 dark:text-brand-300 font-semibold">.env</code> secara manual.
                     </p>
                 </div>
-                <a href="{{ route('admin.homepage.index') }}" class="btn-minimal-ghost text-xs text-brand-700 dark:text-brand-300 shrink-0 font-bold hover:underline">
+                <a href="{{ route('admin.homepage-sections.index') }}" class="btn-minimal-ghost text-xs text-brand-700 dark:text-brand-300 shrink-0 font-bold hover:underline">
                     Edit Banner &amp; Teks Web Depan →
                 </a>
             </div>

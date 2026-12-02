@@ -1,7 +1,7 @@
 <x-admin-layout title="Tambah Container Homepage — Admin {{ config('app.name') }}">
     <x-slot name="header">
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.homepage.index') }}" class="btn-minimal-ghost p-1.5 text-muted hover:text-ink">
+            <a href="{{ route('admin.homepage-sections.index') }}" class="btn-minimal-ghost p-1.5 text-muted hover:text-ink">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
@@ -29,7 +29,7 @@
         removeApp(idx) { if (this.appItems.length > 1) this.appItems.splice(idx, 1); }
     }" x-init="trustItems = [{title:'',desc:'',color:'brand'}]; workflowSteps = [{title:'',body:'',image_url:''}]; ecosystemItems = [{title:'',body:'',accent:'brand'}];">
         <div class="container-site max-w-4xl space-y-6">
-            <form action="{{ route('admin.homepage.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            <form action="{{ route('admin.homepage-sections.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                 @csrf
 
                 @if ($errors->any())
@@ -752,7 +752,7 @@
 
                 {{-- Tombol Submit --}}
                 <div class="flex items-center justify-end gap-3 pt-2">
-                    <a href="{{ route('admin.homepage.index') }}" class="btn-minimal-secondary">
+                    <a href="{{ route('admin.homepage-sections.index') }}" class="btn-minimal-secondary">
                         Batal
                     </a>
                     <button type="submit" class="btn-minimal-primary">
