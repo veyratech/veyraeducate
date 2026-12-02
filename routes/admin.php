@@ -43,6 +43,15 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::get('/sekolah/import', [SchoolController::class, 'import'])->name('schools.import');
     Route::post('/sekolah/process-import', [SchoolController::class, 'processImport'])->name('schools.process-import');
     Route::delete('/sekolah/{school}', [SchoolController::class, 'destroy'])->name('schools.destroy');
+    Route::get('/sekolah/lookup-sekolah/{code}', [SchoolController::class, 'lookupSekolah'])
+        ->where('code', '\d{8,13}')
+        ->name('schools.lookup-sekolah');
+    Route::get('/sekolah/lookup-npsn/{npsn}', [SchoolController::class, 'lookupNpsn'])
+        ->where('npsn', '\d{8}')
+        ->name('schools.lookup-npsn');
+    Route::get('/sekolah/lookup-nsm/{nsm}', [SchoolController::class, 'lookupNsm'])
+        ->where('nsm', '\d{10,13}')
+        ->name('schools.lookup-nsm');
 
     Route::get('/pengguna', [UserController::class, 'index'])->name('users.index');
     Route::get('/pengguna/baru', [UserController::class, 'create'])->name('users.create');
