@@ -1,0 +1,63 @@
+{
+  "name": "Veyra Educate — Wadah Aplikasi Sekolah",
+  "short_name": "Veyra Educate",
+  "description": "Platform wadah aplikasi sekolah: akun terpusat, langganan transparan, dan dashboard terpadu.",
+  "start_url": "./dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030611",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "lang": "id",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard Sekolah",
+      "short_name": "Dashboard",
+      "description": "Buka dashboard sekolah",
+      "url": "./dashboard",
+      "icons": [{ "src": "./pwa-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Aplikasi Terhubung",
+      "short_name": "Aplikasi",
+      "description": "Katalog aplikasi sekolah terhubung",
+      "url": "./apps",
+      "icons": [{ "src": "./pwa-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Daftar Sekolah",
+      "short_name": "Daftar",
+      "description": "Daftar akun sekolah baru",
+      "url": "./register",
+      "icons": [{ "src": "./pwa-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Paket & Harga",
+      "short_name": "Harga",
+      "description": "Lihat paket langganan Veyra",
+      "url": "./harga",
+      "icons": [{ "src": "./pwa-icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

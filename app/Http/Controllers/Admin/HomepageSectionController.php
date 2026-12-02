@@ -60,7 +60,8 @@ class HomepageSectionController extends Controller
             'bg_image_file.mimes' => 'Format background harus JPG, PNG, WEBP, atau GIF.',
         ]);
 
-        $content = $this->extractContentFromRequest($request, $validated['section_type']);
+        $warnings = [];
+        $content = $this->extractContentFromRequest($request, $validated['section_type'], [], $warnings);
 
         $nextOrder = $validated['order_position'] ?? ((HomepageSection::query()->max('order_position') ?? 0) + 1);
 
@@ -73,8 +74,15 @@ class HomepageSectionController extends Controller
             'content' => $content,
         ]);
 
-        return redirect()->route('admin.homepage.index')
-            ->with('status', 'Container baru berhasil ditambahkan ke homepage!');
+        $msg = 'Container baru berhasil ditambahkan ke homepage!';
+        if (! empty($warnings)) {
+            $msg .= ' (Perhatian: ' . implode('; ', $warnings) . ')';
+        }
+        $redirect = redirect()->route('admin.homepage.index')->with('status', $msg);
+        if (! empty($warnings)) {
+            $redirect->with('upload_warnings', $warnings);
+        }
+        return $redirect;
     }
 
     /**
@@ -112,7 +120,7 @@ class HomepageSectionController extends Controller
             'bg_image_file.mimes' => 'Format background harus JPG, PNG, WEBP, atau GIF.',
         ]);
 
-        $content = $this->extractContentFromRequest($request, $section->section_type, $section->content ?? []);
+        $content = $this->extractContentFromRequest($request, $section->section_type, $section->content ?? [], $warnings);
 
         $section->update([
             'title' => $validated['title'],
@@ -121,8 +129,15 @@ class HomepageSectionController extends Controller
             'content' => $content,
         ]);
 
-        return redirect()->route('admin.homepage.index')
-            ->with('status', "Container '{$section->title}' berhasil diperbarui!");
+        $msg = "Container '{$section->title}' berhasil diperbarui!";
+        if (! empty($warnings)) {
+            $msg .= ' (Perhatian: ' . implode('; ', $warnings) . ')';
+        }
+        $redirect = redirect()->route('admin.homepage.index')->with('status', $msg);
+        if (! empty($warnings)) {
+            $redirect->with('upload_warnings', $warnings);
+        }
+        return $redirect;
     }
 
     /**
@@ -205,7 +220,7 @@ class HomepageSectionController extends Controller
      * @param  array<string, mixed>  $existing
      * @return array<string, mixed>
      */
-    private function extractContentFromRequest(Request $request, string $sectionType, array $existing = []): array
+    private function extractContentFromRequest(Request $request, string $sectionType, array $existing = [], array &$warnings = []): array
     {
         $content = $existing;
 
@@ -213,15 +228,31 @@ class HomepageSectionController extends Controller
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             if ($file->isValid()) {
+                // Save directly to public/images/homepage for web access
                 $destination = public_path('images/homepage');
                 if (! is_dir($destination)) {
                     mkdir($destination, 0755, true);
                 }
-                $filename = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME) . "_" . time() . "." . $file->getClientOriginalExtension();
+                $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+                $ext = $file->getClientOriginalExtension();
+                $filename = $originalName . '_' . time() . '.' . $ext;
                 $file->move($destination, $filename);
                 $content['image_url'] = '/images/homepage/'.$filename;
-            } elseif ($request->filled('image_url_manual')) {
-                // File invalid (size/type) — pakai URL manual jika ada, biarkan lama jika tidak
+            } else {
+                $errCode = $file->getError();
+                $msg = match ($errCode) {
+                    \UPLOAD_ERR_INI_SIZE, \UPLOAD_ERR_FORM_SIZE => 'Foto "' . $file->getClientOriginalName() . '" terlalu besar (maksimal 40 MB).',
+                    \UPLOAD_ERR_PARTIAL => 'Upload foto "' . $file->getClientOriginalName() . '" terputus. Coba unggah ulang.',
+                    \UPLOAD_ERR_NO_TMP_DIR => 'Server kekurangan ruang sementara. Silakan coba lagi nanti.',
+                    \UPLOAD_ERR_CANT_WRITE => 'Gagal menulis file ke server. Periksa izin direktori.',
+                    default => 'Gagal mengunggah foto "' . $file->getClientOriginalName() . '". Kode error: #' . $errCode,
+                };
+                if (!$request->filled('image_url_manual')) {
+                    $warnings[] = $msg;
+                }
+                // Kalau ada URL manual, abaikan error dan pakai URL manual
+            }
+            if ($request->filled('image_url_manual')) {
                 $content['image_url'] = $request->input('image_url_manual');
             }
         } elseif ($request->filled('image_url_manual')) {
@@ -258,15 +289,27 @@ class HomepageSectionController extends Controller
                 if (! is_dir($bgDestination)) {
                     mkdir($bgDestination, 0755, true);
                 }
-                $bgFilename = pathinfo($bgFile->getClientOriginalName(), PATHINFO_FILENAME) . "_" . time() . "." . $bgFile->getClientOriginalExtension();
+                $originalName = pathinfo($bgFile->getClientOriginalName(), PATHINFO_FILENAME);
+                $ext = $bgFile->getClientOriginalExtension();
+                $bgFilename = $originalName . '_' . time() . '.' . $ext;
                 $bgFile->move($bgDestination, $bgFilename);
                 $content['bg_image_url'] = '/images/homepage/bg/'.$bgFilename;
-            } elseif ($request->filled('bg_image_url_manual')) {
-                // File invalid — pakai URL manual sebagai fallback
+            } else {
+                $errCode = $bgFile->getError();
+                $msg = match ($errCode) {
+                    \UPLOAD_ERR_INI_SIZE, \UPLOAD_ERR_FORM_SIZE => 'Background "' . $bgFile->getClientOriginalName() . '" terlalu besar (maksimal 40 MB).',
+                    \UPLOAD_ERR_PARTIAL => 'Upload background "' . $bgFile->getClientOriginalName() . '" terputus. Coba unggah ulang.',
+                    \UPLOAD_ERR_NO_TMP_DIR => 'Server kekurangan ruang sementara. Silakan coba lagi nanti.',
+                    \UPLOAD_ERR_CANT_WRITE => 'Gagal menulis file background ke server. Periksa izin direktori.',
+                    default => 'Gagal mengunggah background "' . $bgFile->getClientOriginalName() . '". Kode error: #' . $errCode,
+                };
+                if (!$request->filled('bg_image_url_manual')) {
+                    $warnings[] = $msg;
+                }
+            }
+            if ($request->filled('bg_image_url_manual')) {
                 $content['bg_image_url'] = $request->input('bg_image_url_manual');
             }
-        } elseif ($request->filled('bg_image_url_manual')) {
-            $content['bg_image_url'] = $request->input('bg_image_url_manual');
         }
 
         if ($request->boolean('remove_bg_image')) {
@@ -321,9 +364,13 @@ class HomepageSectionController extends Controller
                         }
                         foreach ($request->file('item_images') as $iIdx => $itemFile) {
                             if ($itemFile && $itemFile->isValid() && isset($items[$iIdx])) {
-                                $iFilename = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME) . "_" . time() . "." . $itemFile->getClientOriginalExtension();
+                                $oname = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME);
+                                $ext = $itemFile->getClientOriginalExtension();
+                                $iFilename = $oname . '_' . time() . '.' . $ext;
                                 $itemFile->move($itemDest, $iFilename);
                                 $items[$iIdx]['image_url'] = '/images/homepage/items/'.$iFilename;
+                            } elseif ($itemFile && !$itemFile->isValid()) {
+                                $warnings[] = 'Gagal mengunggah gambar item #' . ($iIdx + 1) . ': ' . $itemFile->getClientOriginalName();
                             }
                         }
                     }
@@ -344,9 +391,13 @@ class HomepageSectionController extends Controller
                         }
                         foreach ($request->file('step_images') as $sIdx => $stepFile) {
                             if ($stepFile && $stepFile->isValid() && isset($steps[$sIdx])) {
-                                $sFilename = pathinfo($stepFile->getClientOriginalName(), PATHINFO_FILENAME) . "_" . time() . "." . $stepFile->getClientOriginalExtension();
+                                $oname = pathinfo($stepFile->getClientOriginalName(), PATHINFO_FILENAME);
+                                $ext = $stepFile->getClientOriginalExtension();
+                                $sFilename = $oname . '_' . time() . '.' . $ext;
                                 $stepFile->move($stepDest, $sFilename);
                                 $steps[$sIdx]['image_url'] = '/images/homepage/steps/'.$sFilename;
+                            } elseif ($stepFile && !$stepFile->isValid()) {
+                                $warnings[] = 'Gagal mengunggah gambar langkah #' . ($sIdx + 1) . ': ' . $stepFile->getClientOriginalName();
                             }
                         }
                     }
@@ -367,9 +418,13 @@ class HomepageSectionController extends Controller
                         }
                         foreach ($request->file('item_images') as $iIdx => $itemFile) {
                             if ($itemFile && $itemFile->isValid() && isset($items[$iIdx])) {
-                                $iFilename = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME) . "_" . time() . "." . $itemFile->getClientOriginalExtension();
+                                $oname = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME);
+                                $ext = $itemFile->getClientOriginalExtension();
+                                $iFilename = $oname . '_' . time() . '.' . $ext;
                                 $itemFile->move($itemDest, $iFilename);
                                 $items[$iIdx]['image_url'] = '/images/homepage/items/'.$iFilename;
+                            } elseif ($itemFile && !$itemFile->isValid()) {
+                                $warnings[] = 'Gagal mengunggah gambar item #' . ($iIdx + 1) . ': ' . $itemFile->getClientOriginalName();
                             }
                         }
                     }
@@ -412,9 +467,13 @@ class HomepageSectionController extends Controller
                         }
                         foreach ($request->file('item_images') as $iIdx => $itemFile) {
                             if ($itemFile && $itemFile->isValid() && isset($items[$iIdx])) {
-                                $iFilename = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME) . "_" . time() . "." . $itemFile->getClientOriginalExtension();
+                                $oname = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME);
+                                $ext = $itemFile->getClientOriginalExtension();
+                                $iFilename = $oname . '_' . time() . '.' . $ext;
                                 $itemFile->move($itemDest, $iFilename);
                                 $items[$iIdx]['image_url'] = '/images/homepage/items/'.$iFilename;
+                            } elseif ($itemFile && !$itemFile->isValid()) {
+                                $warnings[] = 'Gagal mengunggah gambar item #' . ($iIdx + 1) . ': ' . $itemFile->getClientOriginalName();
                             }
                         }
                     }
@@ -436,9 +495,13 @@ class HomepageSectionController extends Controller
                         }
                         foreach ($request->file('testimonial_avatars') as $tIdx => $avatarFile) {
                             if ($avatarFile && $avatarFile->isValid() && isset($testimonials[$tIdx])) {
-                                $aFilename = pathinfo($avatarFile->getClientOriginalName(), PATHINFO_FILENAME) . "_" . time() . "." . $avatarFile->getClientOriginalExtension();
+                                $oname = pathinfo($avatarFile->getClientOriginalName(), PATHINFO_FILENAME);
+                                $ext = $avatarFile->getClientOriginalExtension();
+                                $aFilename = $oname . '_' . time() . '.' . $ext;
                                 $avatarFile->move($avatarDest, $aFilename);
                                 $testimonials[$tIdx]['avatar_url'] = '/images/homepage/testimonials/'.$aFilename;
+                            } elseif ($avatarFile && !$avatarFile->isValid()) {
+                                $warnings[] = 'Gagal mengunggah avatar testimoni #' . ($tIdx + 1) . ': ' . $avatarFile->getClientOriginalName();
                             }
                         }
                     }
@@ -469,9 +532,13 @@ class HomepageSectionController extends Controller
                         }
                         foreach ($request->file('item_images') as $iIdx => $appFile) {
                             if ($appFile && $appFile->isValid() && isset($items[$iIdx])) {
-                                $aFilename = pathinfo($appFile->getClientOriginalName(), PATHINFO_FILENAME) . "_" . time() . "." . $appFile->getClientOriginalExtension();
+                                $oname = pathinfo($appFile->getClientOriginalName(), PATHINFO_FILENAME);
+                                $ext = $appFile->getClientOriginalExtension();
+                                $aFilename = $oname . '_' . time() . '.' . $ext;
                                 $appFile->move($appDest, $aFilename);
                                 $items[$iIdx]['image_url'] = '/images/homepage/apps/'.$aFilename;
+                            } elseif ($appFile && !$appFile->isValid()) {
+                                $warnings[] = 'Gagal mengunggah gambar aplikasi #' . ($iIdx + 1) . ': ' . $appFile->getClientOriginalName();
                             }
                         }
                     }

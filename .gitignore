@@ -32,13 +32,16 @@ storage/app/settings/*
 storage/backups/*
 !.gitignore
 
+# Deploy trigger files
+storage/deploy-trigger.json
+
 # Public storage symlink (akan dibuat otomatis di server)
 public/storage
 !public/storage/.gitignore
 
 # Build output
 build/
-manifest.json
+/manifest.json
 css/
 
 # PHP unit cache

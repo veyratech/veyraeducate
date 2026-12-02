@@ -43,6 +43,18 @@
                     </div>
                 @endif
 
+                @if (session('upload_warnings'))
+                    <div class="card-minimal border-amber-200 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-800/40 p-4">
+                        <p class="text-sm font-bold text-amber-700 dark:text-amber-300 mb-2">⚠️ Perhatian — beberapa foto gagal diunggah</p>
+                        <ul class="space-y-1 text-xs text-amber-700 dark:text-amber-400">
+            @foreach (session('upload_warnings', []) as $warning)
+                                <li>&bull; {{ $warning }}</li>
+                            @endforeach
+                        </ul>
+                        <p class="text-xs text-muted mt-2">Form tetap tersimpan. Foto yang berhasil diunggah akan digunakan, yang gagal akan memakai foto lama.</p>
+                    </div>
+                @endif
+
                 {{-- Pengaturan Utama Container --}}
                 <div class="card-minimal p-6 space-y-5">
                     <h3 class="text-base font-bold text-ink dark:text-slate-100 border-b border-slate-100 dark:border-slate-800 pb-3">
