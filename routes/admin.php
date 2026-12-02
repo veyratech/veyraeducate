@@ -92,8 +92,10 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
 
     Route::get('/database', [BackupController::class, 'index'])->name('backup.index');
     Route::get('/database/download/{filename}', [BackupController::class, 'download'])->name('backup.download');
+    Route::post('/database/optimize', [BackupController::class, 'optimize'])->name('backup.optimize');
 
-    Route::get('/deployment', [DeploymentController::class, 'index'])->name('deployment.index');
+    Route::get('/deployment', [DeploymentController::class, 'index'])->name('deployments.index');
+    Route::get('/deployment/{slug}', [DeploymentController::class, 'show'])->name('deployments.show');
 
     Route::get('/api-tokens', [ApiTokenController::class, 'index'])->name('api-tokens.index');
     Route::get('/api-tokens/baru', [ApiTokenController::class, 'create'])->name('api-tokens.create');
@@ -102,6 +104,8 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::delete('/api-tokens/{token}', [ApiTokenController::class, 'destroy'])->name('api-tokens.destroy');
 
     Route::get('/link-access', [LinkAccessController::class, 'index'])->name('link-access.index');
+    Route::post('/link-access', [LinkAccessController::class, 'store'])->name('link-access.store');
+    Route::patch('/link-access/{slug}', [LinkAccessController::class, 'update'])->name('link-access.update');
 
     Route::get('/marketplace/apps', [MarketplaceController::class, 'index'])->name('marketplace.apps');
 
@@ -110,6 +114,30 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::get('/referral-claims', [ReferralClaimController::class, 'index'])->name('referral-claims.index');
 
     Route::get('/system-health', [HealthController::class, 'index'])->name('health.index');
+    Route::get('/sistem/diagnosa', [SystemController::class, 'index'])->name('system.diagnose');
+    Route::post('/sistem/diagnosa/run', [SystemController::class, 'diagnose'])->name('system.diagnose.run');
+    Route::post('/sistem/backup/run', [SystemController::class, 'runBackup'])->name('system.backup.run');
+
+    Route::get('/permintaan-aplikasi', [AdminAppRequestController::class, 'index'])->name('app-requests.index');
+    Route::put('/permintaan-aplikasi/{appRequest}/status', [AdminAppRequestController::class, 'updateStatus'])->name('app-requests.update-status');
+
+    Route::get('/halaman-marketing', [MarketingPagesController::class, 'index'])->name('marketing-pages.index');
+    Route::get('/halaman-marketing/baru', [MarketingPagesController::class, 'create'])->name('marketing-pages.create');
+    Route::post('/halaman-marketing', [MarketingPagesController::class, 'store'])->name('marketing-pages.store');
+    Route::get('/halaman-marketing/{marketingPage}/edit', [MarketingPagesController::class, 'edit'])->name('marketing-pages.edit');
+    Route::put('/halaman-marketing/{marketingPage}', [MarketingPagesController::class, 'update'])->name('marketing-pages.update');
+    Route::delete('/halaman-marketing/{marketingPage}', [MarketingPagesController::class, 'destroy'])->name('marketing-pages.destroy');
+
+    Route::get('/panduan', [AdminAppGuideController::class, 'index'])->name('guides.index');
+    Route::post('/panduan', [AdminAppGuideController::class, 'store'])->name('guides.store');
+    Route::put('/panduan/{guide}', [AdminAppGuideController::class, 'update'])->name('guides.update');
+    Route::delete('/panduan/{guide}', [AdminAppGuideController::class, 'destroy'])->name('guides.destroy');
+    Route::get('/panduan/health', [AdminAppGuideController::class, 'healthCheck'])->name('guides.health');
+
+    Route::get('/referral', [ReferralClaimController::class, 'index'])->name('referrals.index');
+    Route::patch('/referral/{school}/{claimId}', [ReferralClaimController::class, 'updateStatus'])
+        ->where('claimId', '[A-Za-z0-9\-]+')
+        ->name('referrals.update-status');
 
     Route::get('/announcement', [AnnouncementController::class, 'index'])->name('announcements.index');
     Route::get('/announcement/baru', [AnnouncementController::class, 'create'])->name('announcements.create');
