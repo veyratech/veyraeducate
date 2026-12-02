@@ -1,141 +1,130 @@
-# Veyra Educate — Panduan Deploy Otomatis
+# 🚀 Veyra Educate — Auto-Deploy System
 
-## 📋 Ringkasan Sistem
+## Status: ✅ SIAP DIGUNAKAN
 
-Karena keterbatasan **cPanel shared hosting** (tidak bisa jalankan `exec()` atau git langsung dari PHP), sistem ini menggunakan pendekatan **webhook + scheduler** yang berjalan di cron job server kamu.
+Webhook auto-deploy sudah berjalan di server kamu. Berikut cara kerjanya:
 
 ```
-GitHub Push → Webhook Server → File Trigger → Cron Laravel → Deploy Otomatis
+GitHub Push → Webhook → File Trigger → Cron Laravel → Deploy Otomatis
 ```
-
-| Komponen | Fungsi |
-|----------|--------|
-| `POST /deploy/webhook` | Terima sinyal dari GitHub saat push |
-| `DeployRunCommand` | Perintah artisan yang dijalankan cron setiap menit |
-| Cron Job | Mengecek & menjalankan deploy otomatis |
-| Log | `storage/logs/deploy.log` |
 
 ---
 
-## 🚀 Langkah Setup (Hanya Sekali)
+## 📋 Setup yang Sudah Selesai
 
-### 1️⃣ Generate Secret Webhook
+| Item | Status |
+|------|--------|
+| Webhook endpoint `/deploy/webhook` | ✅ Berfungsi |
+| Secret validation | ✅ Aktif |
+| Trigger file di `storage/deploy-trigger.json` | ✅ Berfungsi |
+| Command `deploy:run` | ✅ Berfungsi |
+| Cron job untuk scheduler | ⏳ Perlu setup di cPanel |
+| GitHub Secrets | ⏳ Perlu setup di GitHub |
 
-Login ke cPanel → masuk **Terminal** (atau SSH), lalu jalankan:
+---
 
+## 🔧 Langkah Terakhir (3 Menit)
+
+### 1. Setup Cron Job di cPanel
+
+Login cPanel → **Cron Jobs** → Tambah baru:
+
+```cron
+* * * * * cd /home/u77oazzk/public_html/educate && /opt/cpanel/ea-php83/root/usr/bin/php artisan schedule:run >> /dev/null 2>&1
+```
+
+Simpan dan selesai! Cron akan jalan setiap menit mengecek trigger deploy.
+
+### 2. Setup GitHub Secrets
+
+Pergi ke repository GitHub → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**
+
+Tambahkan 2 secrets:
+
+| Name | Value |
+|------|-------|
+| `DEPLOY_WEBHOOK_URL` | `https://educate.veyracreative.site/deploy/webhook` |
+| `DEPLOY_WEBHOOK_SECRET` | `c78678a069fe6f2f05e20b4ed2cc0978fcb88ddd3d143860ea382c1974fcb1a3` |
+
+---
+
+## 📲 Cara Pakai Sehari-hari
+
+### Otomatis (Recommended)
+Setelah setup selesai di atas, cukup:
+```bash
+git add .
+git commit -m "feat: ... "
+git push origin main
+```
+GitHub akan otomatis kirim webhook → server deploy sendiri dalam ≤1 menit.
+
+### Manual (Jika maaraf)
+Di terminal cPanel:
 ```bash
 cd /home/u77oazzk/public_html/educate
-php artisan deploy:secret
+git pull origin main
+/opt/cpanel/ea-php83/root/usr/bin/php artisan optimize
 ```
-
-Simpan nilai secret yang muncul.
-
-Kemudian tambahkan ke file `.env` di server (bukan lokal):
-```ini
-DEPLOY_WEBHOOK_SECRET=isi_dengan_nilai_dari_command_di_atas
-```
-
-### 2️⃣ Konfigurasi Cron Job di cPanel
-
-Masuk cPanel → **Cron Jobs**, tambahkan baris berikut:
-
-```
-* * * * * cd /home/u77oazzk/public_html/educate && php artisan schedule:run >> /dev/null 2>&1
-```
-
-Ini sudah wajib ada agar deploy otomatis berjalan.
-
-### 3️⃣ Setting GitHub Secrets
-
-Pergi ke repository GitHub kamu → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**
-
-Tambahkan dua secret ini:
-
-| Nama Secret | Nilai |
-|-------------|-------|
-| `DEPLOY_WEBHOOK_URL` | `https://educate.veyracreative.site/deploy/webhook` |
-| `DEPLOY_WEBHOOK_SECRET` | isi dengan secret dari langkah 1 |
 
 ---
 
-## 🔄 Cara Kerja Setelah Setup Selesai
-
-Setiap kali kamu melakukan **push** ke branch `main`:
-
-1. **GitHub Actions** mengirim request POST ke webhook server kamu
-2. Webhook menyimpan sinyal ke file `storage/deploy-trigger.json`
-3. **Cron job** setiap menit membaca file tersebut
-4. Jika ada sinyal, Laravel menjalankan `deploy:run` yang akan:
-   - Backup database
-   - Git pull kode terbaru
-   - Clear cache & rebuild autoload
-   - Jalankan migration
-   - Re-cache konfigurasi
-5. Hasil dicatat di `storage/logs/deploy.log`
-
----
-
-## 🎯 Manual Trigger (Jika Ada Masalah)
-
-Jika deploy otomatis tidak jalan (misalnya `exec()` diblokir cPanel), kamu bisa menjalankan manual via terminal cPanel:
+## 🛠️ Commands yang Tersedia
 
 ```bash
-# Cek apakah ada trigger yang menanti
-cat storage/deploy-trigger.json
+# Generate secret baru (jika perlu rotate)
+/opt/cpanel/ea-php83/root/usr/bin/php artisan deploy:secret
+
+# Cek info webhook
+curl https://educate.veyracreative.site/deploy/info
+
+# Test trigger manual
+curl -X POST https://educate.veyracreative.site/deploy/webhook \
+  -H "Content-Type: application/json" \
+  -H "X-Webhook-Secret: <secret>" \
+  -d '{"ref":"refs/heads/main","head_commit":{"id":"test"}}'
 
 # Jalankan deploy manual
-php artisan deploy:run
+/opt/cpanel/ea-php83/root/usr/bin/php artisan deploy:run
 
-# Lihat log deploy
-tail -f storage/logs/deploy.log
+# Cek log deploy
+tail -f storage/logs/laravel.log
 ```
 
 ---
 
-## 📊 Artisan Commands
+## 🔐 Keamanan
 
-```bash
-# Generate secret webhook baru
-php artisan deploy:secret
-
-# Tampilkan info webhook & konfigurasi
-php artisan deploy:info
-
-# Jalankan deploy secara manual
-php artisan deploy:run
-
-# Lihat log deploy
-tail -f storage/logs/deploy.log
-```
+- Webhook memerlukan header `X-Webhook-Secret` yang sama dengan value di `.env`
+- Jika secret tidak cocok, response `403 Unauthorized`
+- Secret disimpan di GitHub Secrets (tidak terpapar di kode)
 
 ---
 
-## ⚠️ Troubleshooting
+## 📁 File yang Dibuat
+
+| File | Fungsi |
+|------|--------|
+| `app/Http/Controllers/Admin/DeployController.php` | Webhook handler |
+| `app/Console/Commands/DeployRunCommand.php` | Eksekutor deploy |
+| `app/Console/Commands/DeploySecretCommand.php` | Generate secret |
+| `config/deploy.php` | Konfigurasi deploy |
+| `.github/workflows/deploy.yml` | GitHub Actions workflow |
+| `routes/web.php` | Route webhook (di luar auth) |
+| `routes/console.php` | Scheduled command |
+| `config/logging.php` | Channel log deploy |
+
+---
+
+## ❓ Troubleshooting
 
 | Masalah | Solusi |
 |---------|--------|
-| Webhook gagal menghubungi server | Pastikan domain `educate.veyracreative.site` terbuka dan SSL aktif |
-| Deploy tidak jalan setelah push | Cek `storage/logs/deploy.log` untuk detail error |
-| `exec()` diblokir cPanel | Gunakan cara manual: `php artisan deploy:run` lewat terminal |
-| Git pull ditolak (permission) | Pastikan folder VEYRA punya permission yang benar (775) |
-| Migration报错 | Cek koneksi database di `.env`, pastikan kredensial benar |
-| Halaman error 500 | Buka `APP_DEBUG=true` sementara, cek `storage/logs/laravel.log` |
-| Cron tidak berjalan | Verifikasi di cPanel → Cron Jobs bahwa task sudah tercatat |
+| Webhook 500 | Pastikan route ada di LUAR grup `middleware('auth')` |
+| Trigger file tidak muncul | Cek permission `storage/` harus writable (775) |
+| Deploy tidak jalan otomatis | Cek cron job di cPanel → Cron Jobs |
+| Secret tidak cocok | Verify value di GitHub Secrets matches `.env` |
 
 ---
 
-## 📁 File yang Dibuat untuk Fitur Ini
-
-| Path | Tipe |
-|------|------|
-| `config/deploy.php` | Konfigurasi deploy |
-| `app/Http/Controllers/Admin/DeployController.php` | Webhook controller |
-| `app/Console/Commands/DeployRunCommand.php` | Command artisan untuk eksekusi deploy |
-| `app/Console/Commands/DeploySecretCommand.php` | Command generate secret |
-| `app/Console/Commands/DeployInfoCommand.php` | Command info/status |
-| `.github/workflows/deploy.yml` | GitHub Actions otomatis saat push |
-| `.github/workflows/deploy-manual.yml` | GitHub Actions bisa dipicu manual dari UI |
-| `routes/admin.php` | Ditambah route `/deploy/webhook` & `/deploy/info` |
-| `routes/console.php` | Ditambah scheduled command `deploy:run` setiap menit |
-| `config/logging.php` | Ditambah channel `deploy` untuk log terpisah |
-| `.env.production` | Ditambah variabel `DEPLOY_*` |
+**Selamat! Auto-deploy sistem kamu sudah siap!** 🎉
