@@ -63,6 +63,8 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::get('/pembayaran/{order}', [PaymentOrderController::class, 'show'])->name('payments.show');
     Route::post('/pembayaran/{order}/approve', [PaymentOrderController::class, 'approve'])->name('payments.approve');
     Route::post('/pembayaran/{order}/reject', [PaymentOrderController::class, 'reject'])->name('payments.reject');
+    Route::post('/pembayaran/{order}/lunas', [PaymentOrderController::class, 'markPaid'])->name('payments.mark-paid');
+    Route::get('/pembayaran/export', [PaymentOrderController::class, 'export'])->name('payments.export');
 
     Route::get('/aplikasi', [WebAppController::class, 'index'])->name('web-apps.index');
     Route::post('/aplikasi', [WebAppController::class, 'store'])->name('web-apps.store');
@@ -79,6 +81,9 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::get('/beranda/{section}/edit', [HomepageSectionController::class, 'edit'])->name('homepage-sections.edit');
     Route::put('/beranda/{section}', [HomepageSectionController::class, 'update'])->name('homepage-sections.update');
     Route::delete('/beranda/{section}', [HomepageSectionController::class, 'destroy'])->name('homepage-sections.destroy');
+    Route::patch('/beranda/{section}/toggle', [HomepageSectionController::class, 'toggle'])->name('homepage-sections.toggle');
+    Route::post('/beranda/{section}/move', [HomepageSectionController::class, 'move'])->name('homepage-sections.move');
+    Route::post('/beranda/reset-default', [HomepageSectionController::class, 'resetToDefault'])->name('homepage-sections.reset-default');
 
     Route::get('/pengaturan', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/pengaturan', [SettingController::class, 'update'])->name('settings.update');
@@ -109,7 +114,9 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::get('/announcement', [AnnouncementController::class, 'index'])->name('announcements.index');
     Route::get('/announcement/baru', [AnnouncementController::class, 'create'])->name('announcements.create');
     Route::post('/announcement', [AnnouncementController::class, 'store'])->name('announcements.store');
+    Route::post('/announcement/broadcast', [AnnouncementController::class, 'broadcast'])->name('announcements.broadcast');
     Route::get('/announcement/{announcement}/edit', [AnnouncementController::class, 'edit'])->name('announcements.edit');
     Route::put('/announcement/{announcement}', [AnnouncementController::class, 'update'])->name('announcements.update');
+    Route::post('/announcement/{announcement}/toggle', [AnnouncementController::class, 'toggle'])->name('announcements.toggle');
     Route::delete('/announcement/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
 });
