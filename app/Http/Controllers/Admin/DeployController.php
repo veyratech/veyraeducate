@@ -8,13 +8,13 @@ class DeployController
 {
     public function __invoke(Request $request)
     {
-        // Step 1: Ambil secret dari env langsung (bukan config)
+        // Ambil secret dari env
         $secret = getenv('DEPLOY_WEBHOOK_SECRET');
         if ($secret === false || empty($secret)) {
             $secret = '';
         }
 
-        // Step 2: Validasi secret
+        // Validasi secret
         if (!empty($secret)) {
             $received = $request->header('X-Webhook-Secret') ?? $request->input('secret', '');
             if ($received !== $secret) {
@@ -22,7 +22,7 @@ class DeployController
             }
         }
 
-        // Step 3: Parse payload
+        // Parse payload
         $payload = $request->all();
         $branch = $payload['ref'] ?? 'refs/heads/main';
         $branchName = last(explode('/', $branch));
@@ -32,25 +32,36 @@ class DeployController
             ?? 'unknown';
         $sha = (string)$sha;
 
-        // Step 4: Simpan trigger
-        $triggerPath = '/tmp/veyra-deploy-trigger.json';
+        // Simpan trigger — coba beberapa path
+        $triggerPaths = [
+            '/tmp/veyra-deploy-trigger.json',
+            storage_path('deploy-trigger.json'),
+        ];
+
         $triggerData = [
             'triggered_at' => date('c'),
             'branch' => $branchName,
             'sha' => $sha,
+            'source' => 'github_webhook',
         ];
 
-        file_put_contents(
-            $triggerPath,
-            json_encode($triggerData, JSON_PRETTY_PRINT),
-            LOCK_EX
-        );
+        $triggerPath = null;
+        foreach ($triggerPaths as $path) {
+            $dir = dirname($path);
+            if (is_writable($dir) || @mkdir($dir, 0777, true)) {
+                if (@file_put_contents($path, json_encode($triggerData, JSON_PRETTY_PRINT), LOCK_EX)) {
+                    $triggerPath = $path;
+                    break;
+                }
+            }
+        }
 
         return response()->json([
             'status' => 'queued',
             'message' => 'Deploy diterima.',
             'branch' => $branchName,
             'sha' => substr($sha, 0, 8),
+            'trigger_path' => $triggerPath ?? 'UNKNOWN',
         ]);
     }
 
