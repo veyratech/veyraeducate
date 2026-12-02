@@ -7,6 +7,7 @@ use App\Http\Middleware\HttpsRedirect;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetupSchoolScope;
 use App\Http\Middleware\TrackSchoolAppAccess;
+use App\Http\Middleware\TrustProxies;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -31,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'ability' => \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
         ]);
 
-        $middleware->prepend(SetupSchoolScope::class);
+        $middleware->append(TrustProxies::class);
         $middleware->prepend(SecurityHeaders::class);
 
         $middleware->redirectGuestsTo(function (Request $request): string {
