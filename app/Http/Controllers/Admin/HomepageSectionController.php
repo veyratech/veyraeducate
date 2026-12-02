@@ -335,27 +335,27 @@ class HomepageSectionController extends Controller
 
             case 'custom_banner':
                 $content['badge'] = $request->input('badge', $content['badge'] ?? '');
-                $content['title'] = $request->input('title_text') ?: $request->input('banner_title', $request->input('title', $content['title'] ?? ''));
-                $content['subtitle'] = $request->input('subtitle', $content['subtitle'] ?? '');
+                $content['title'] = $request->input('title_text') ?: $request->input('banner_title', $request->input('content_title', $content['title'] ?? ''));
+                $content['subtitle'] = $request->input('content_subtitle', $content['subtitle'] ?? '');
                 $content['theme'] = $request->input('theme', $content['theme'] ?? 'brand'); // brand, dark, emerald, gold
-                $content['btn_text'] = $request->input('btn_text', $content['btn_text'] ?? '');
-                $content['btn_url'] = $request->input('btn_url', $content['btn_url'] ?? '');
+                $content['btn_text'] = $request->input('content_btn_text', $content['btn_text'] ?? '');
+                $content['btn_url'] = $request->input('content_btn_url', $content['btn_url'] ?? '');
                 break;
 
             case 'custom_content':
                 $content['badge'] = $request->input('badge', $content['badge'] ?? '');
-                $content['title'] = $request->input('title_text') ?: $request->input('heading', $request->input('title', $content['title'] ?? ''));
-                $content['subtitle'] = $request->input('subtitle', $content['subtitle'] ?? '');
-                $content['body_html'] = $request->input('body_html', $content['body_html'] ?? '');
-                $content['btn_text'] = $request->input('btn_text', $content['btn_text'] ?? '');
-                $content['btn_url'] = $request->input('btn_url', $content['btn_url'] ?? '');
+                $content['title'] = $request->input('title_text') ?: $request->input('heading', $request->input('content_title', $content['title'] ?? ''));
+                $content['subtitle'] = $request->input('content_subtitle', $content['subtitle'] ?? '');
+                $content['body_html'] = $request->input('content_body_html', $content['body_html'] ?? '');
+                $content['btn_text'] = $request->input('content_btn_text', $content['btn_text'] ?? '');
+                $content['btn_url'] = $request->input('content_btn_url', $content['btn_url'] ?? '');
                 $content['theme'] = $request->input('theme', $content['theme'] ?? 'light');
                 break;
 
             case 'features':
                 $content['badge'] = $request->input('badge', 'Fitur');
-                $content['title'] = $request->input('title', 'Fitur Unggulan');
-                $content['subtitle'] = $request->input('subtitle', '');
+                $content['title'] = $request->input('content_title', 'Fitur Unggulan');
+                $content['subtitle'] = $request->input('content_subtitle', '');
                 if ($request->has('items') && is_array($request->input('items'))) {
                     $items = array_values(array_filter($request->input('items'), fn ($item) => ! empty($item['title'])));
                     if ($request->hasFile('item_images')) {
@@ -381,8 +381,8 @@ class HomepageSectionController extends Controller
 
             case 'workflow':
                 $content['badge'] = $request->input('badge', 'Cara kerja');
-                $content['title'] = $request->input('title', '');
-                $content['subtitle'] = $request->input('subtitle', '');
+                $content['title'] = $request->input('content_title', '');
+                $content['subtitle'] = $request->input('content_subtitle', '');
                 if ($request->has('steps') && is_array($request->input('steps'))) {
                     $steps = array_values(array_filter($request->input('steps'), fn ($step) => ! empty($step['title'])));
                     if ($request->hasFile('step_images')) {
@@ -408,8 +408,8 @@ class HomepageSectionController extends Controller
 
             case 'ecosystem':
                 $content['badge'] = $request->input('badge', 'Ekosistem');
-                $content['title'] = $request->input('title', '');
-                $content['subtitle'] = $request->input('subtitle', '');
+                $content['title'] = $request->input('content_title', '');
+                $content['subtitle'] = $request->input('content_subtitle', '');
                 if ($request->has('items') && is_array($request->input('items'))) {
                     $items = array_values(array_filter($request->input('items'), fn ($item) => ! empty($item['title'])));
                     if ($request->hasFile('item_images')) {
@@ -441,8 +441,8 @@ class HomepageSectionController extends Controller
 
             case 'faq':
                 $content['badge'] = $request->input('badge', 'FAQ');
-                $content['title'] = $request->input('title', 'Pertanyaan yang sering diajukan');
-                $content['subtitle'] = $request->input('subtitle', '');
+                $content['title'] = $request->input('content_title', 'Pertanyaan yang sering diajukan');
+                $content['subtitle'] = $request->input('content_subtitle', '');
                 if ($request->has('items') && is_array($request->input('items'))) {
                     $content['items'] = array_values(array_filter($request->input('items'), fn ($item) => ! empty($item['q'])));
                 }
@@ -450,10 +450,10 @@ class HomepageSectionController extends Controller
 
             case 'cta':
                 $content['badge'] = $request->input('badge', 'Siap mulai');
-                $content['title'] = $request->input('title', '');
-                $content['subtitle'] = $request->input('subtitle', '');
-                $content['btn_text'] = $request->input('btn_text', 'Daftar sekolah');
-                $content['btn_url'] = $request->input('btn_url', '/register');
+                $content['title'] = $request->input('content_title', '');
+                $content['subtitle'] = $request->input('content_subtitle', '');
+                $content['btn_text'] = $request->input('content_btn_text', 'Daftar sekolah');
+                $content['btn_url'] = $request->input('content_btn_url', '/register');
                 $content['wa_text'] = $request->input('wa_text', 'Konsultasi WhatsApp');
                 $content['wa_url'] = $request->input('wa_url', 'https://wa.me/6285707074778');
                 break;
@@ -484,8 +484,8 @@ class HomepageSectionController extends Controller
 
             case 'testimonials':
                 $content['badge'] = $request->input('badge', 'Testimoni');
-                $content['title'] = $request->input('title', 'Dipercaya oleh puluhan sekolah & yayasan di Indonesia');
-                $content['subtitle'] = $request->input('subtitle', '');
+                $content['title'] = $request->input('content_title', 'Dipercaya oleh puluhan sekolah & yayasan di Indonesia');
+                $content['subtitle'] = $request->input('content_subtitle', '');
                 $rawTestimonials = $request->input('testimonials', $request->input('items', []));
                 if (is_array($rawTestimonials)) {
                     $testimonials = array_values(array_filter($rawTestimonials, fn ($item) => ! empty($item['quote']) || ! empty($item['name'])));
@@ -513,8 +513,8 @@ class HomepageSectionController extends Controller
 
             case 'app_showcase':
                 $content['badge'] = $request->input('badge', 'Katalog Aplikasi');
-                $content['title'] = $request->input('title', 'Ragam Aplikasi Siap Tanam untuk Sekolah Anda');
-                $content['subtitle'] = $request->input('subtitle', '');
+                $content['title'] = $request->input('content_title', 'Ragam Aplikasi Siap Tanam untuk Sekolah Anda');
+                $content['subtitle'] = $request->input('content_subtitle', '');
                 $content['source_mode'] = $request->input('source_mode', 'custom');
                 if ($request->has('items') && is_array($request->input('items'))) {
                     $items = array_values(array_filter($request->input('items'), fn ($item) => ! empty($item['name']) || ! empty($item['title'])));
@@ -549,7 +549,7 @@ class HomepageSectionController extends Controller
 
             default:
                 // Merge any additional simple inputs
-                foreach ($request->except(['_token', '_method', 'title', 'order_position', 'is_active', 'section_type', 'image']) as $key => $val) {
+                foreach ($request->except(['_token', '_method', 'title', 'order_position', 'is_active', 'section_type', 'image', 'content_title', 'content_subtitle', 'content_body_html', 'content_btn_text', 'content_btn_url']) as $key => $val) {
                     if (is_scalar($val)) {
                         $content[$key] = $val;
                     }

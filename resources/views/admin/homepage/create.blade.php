@@ -157,17 +157,17 @@
 
                         <div class="sm:col-span-2">
                             <label class="form-label">Deskripsi / Penjelasan Singkat</label>
-                            <textarea name="subtitle" rows="2" placeholder="Jelaskan detail penawaran atau pengumuman Anda..." class="form-input-minimal"></textarea>
+                            <textarea name="content_subtitle" rows="2" placeholder="Jelaskan detail penawaran atau pengumuman Anda..." class="form-input-minimal"></textarea>
                         </div>
 
                         <div>
                             <label class="form-label">Teks Tombol Aksi</label>
-                            <input type="text" name="btn_text" placeholder="Contoh: Klaim Promo Sekarang" class="form-input-minimal">
+                            <input type="text" name="content_btn_text" placeholder="Contoh: Klaim Promo Sekarang" class="form-input-minimal">
                         </div>
 
                         <div>
                             <label class="form-label">Link Tombol Aksi</label>
-                            <input type="text" name="btn_url" placeholder="Contoh: /register atau https://wa.me/..." class="form-input-minimal">
+                            <input type="text" name="content_btn_url" placeholder="Contoh: /register atau https://wa.me/..." class="form-input-minimal">
                         </div>
 
                         <div class="sm:col-span-2 border-t border-slate-100 dark:border-slate-800 pt-3 space-y-3">
@@ -210,17 +210,17 @@
 
                         <div>
                             <label class="form-label">Judul Bagian</label>
-                            <input type="text" name="title" placeholder="Contoh: Dirancang Khusus untuk Sekolah Modern Indonesia" class="form-input-minimal">
+                            <input type="text" name="content_title" placeholder="Contoh: Dirancang Khusus untuk Sekolah Modern Indonesia" class="form-input-minimal">
                         </div>
 
                         <div>
                             <label class="form-label">Subjudul / Paragraf Pengantar</label>
-                            <input type="text" name="subtitle" placeholder="Penjelasan satu atau dua kalimat..." class="form-input-minimal">
+                            <input type="text" name="content_subtitle" placeholder="Penjelasan satu atau dua kalimat..." class="form-input-minimal">
                         </div>
 
                         <div>
                             <label class="form-label">Isi Konten Penjelasan</label>
-                            <textarea name="body_html" rows="4" placeholder="Tuliskan penjelasan detail atau deskripsi produk di sini..." class="form-input-minimal"></textarea>
+                            <textarea name="content_body_html" rows="4" placeholder="Tuliskan penjelasan detail atau deskripsi produk di sini..." class="form-input-minimal"></textarea>
                         </div>
 
                         <div class="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-3">
@@ -247,11 +247,11 @@
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div>
                                 <label class="form-label">Teks Tombol (Opsional)</label>
-                                <input type="text" name="btn_text" placeholder="Contoh: Pelajari Selengkapnya" class="form-input-minimal">
+                                <input type="text" name="content_btn_text" placeholder="Contoh: Pelajari Selengkapnya" class="form-input-minimal">
                             </div>
                             <div>
                                 <label class="form-label">Link Tombol (Opsional)</label>
-                                <input type="text" name="btn_url" placeholder="Contoh: /fitur atau https://..." class="form-input-minimal">
+                                <input type="text" name="content_btn_url" placeholder="Contoh: /fitur atau https://..." class="form-input-minimal">
                             </div>
                         </div>
                     </div>
@@ -270,7 +270,7 @@
                         </div>
                         <div>
                             <label class="form-label">Judul Bagian</label>
-                            <input type="text" name="title" placeholder="Contoh: Fitur Unggulan Terbaru" class="form-input-minimal">
+                            <input type="text" name="content_title" placeholder="Contoh: Fitur Unggulan Terbaru" class="form-input-minimal">
                         </div>
                     </div>
 
@@ -329,11 +329,11 @@
                         </div>
                         <div>
                             <label class="form-label">Judul Bagian</label>
-                            <input type="text" name="title" value="Ragam Aplikasi Siap Tanam untuk Sekolah Anda" class="form-input-minimal">
+                            <input type="text" name="content_title" value="Ragam Aplikasi Siap Tanam untuk Sekolah Anda" class="form-input-minimal">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="form-label">Subjudul Penjelasan</label>
-                            <textarea name="subtitle" rows="2" class="form-input-minimal" placeholder="Contoh: Satu wadah terintegrasi untuk berbagai kebutuhan digitalisasi sekolah."></textarea>
+                            <textarea name="content_subtitle" rows="2" class="form-input-minimal" placeholder="Contoh: Satu wadah terintegrasi untuk berbagai kebutuhan digitalisasi sekolah."></textarea>
                         </div>
                         <div class="sm:col-span-2">
                             <label class="form-label">Sumber Data Aplikasi</label>
@@ -440,11 +440,11 @@
                         </div>
                         <div>
                             <label class="form-label">Judul Bagian</label>
-                            <input type="text" name="title" value="Dipercaya oleh puluhan sekolah & yayasan di Indonesia" class="form-input-minimal">
+                            <input type="text" name="content_title" value="Dipercaya oleh puluhan sekolah & yayasan di Indonesia" class="form-input-minimal">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="form-label">Subjudul Penjelasan</label>
-                            <textarea name="subtitle" rows="2" class="form-input-minimal" placeholder="Contoh: Pengalaman nyata kepala sekolah dan staf IT yang merasakan efisiensi Veyra Educate."></textarea>
+                            <textarea name="content_subtitle" rows="2" class="form-input-minimal" placeholder="Contoh: Pengalaman nyata kepala sekolah dan staf IT yang merasakan efisiensi Veyra Educate."></textarea>
                         </div>
                     </div>
 
@@ -517,7 +517,7 @@
                         </div>
                         <div>
                             <label class="form-label">Judul Bagian</label>
-                            <input type="text" name="title" value="Pertanyaan yang Sering Diajukan" class="form-input-minimal">
+                            <input type="text" name="content_title" value="Pertanyaan yang Sering Diajukan" class="form-input-minimal">
                         </div>
                     </div>
 
@@ -553,23 +553,23 @@
                             </div>
                             <div>
                                 <label class="form-label">Judul Ajakan</label>
-                                <input type="text" name="title" placeholder="Siap memulai digitalisasi sekolah?" class="form-input-minimal">
+                                <input type="text" name="content_title" placeholder="Siap memulai digitalisasi sekolah?" class="form-input-minimal">
                             </div>
                         </div>
 
                         <div>
                             <label class="form-label">Subjudul Penjelasan</label>
-                            <textarea name="subtitle" rows="2" placeholder="Pendaftaran kurang dari 5 menit..." class="form-input-minimal"></textarea>
+                            <textarea name="content_subtitle" rows="2" placeholder="Pendaftaran kurang dari 5 menit..." class="form-input-minimal"></textarea>
                         </div>
 
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div>
                                 <label class="form-label">Teks Tombol Utama</label>
-                                <input type="text" name="btn_text" value="Daftar sekolah" class="form-input-minimal">
+                                <input type="text" name="content_btn_text" value="Daftar sekolah" class="form-input-minimal">
                             </div>
                             <div>
                                 <label class="form-label">Link Tombol Utama</label>
-                                <input type="text" name="btn_url" value="/register" class="form-input-minimal">
+                                <input type="text" name="content_btn_url" value="/register" class="form-input-minimal">
                             </div>
                             <div>
                                 <label class="form-label">Teks Tombol WhatsApp</label>
@@ -617,7 +617,7 @@
                         </div>
                         <div>
                             <label class="form-label">Judul Bagian</label>
-                            <input type="text" name="title" value="Tanpa server lokal, akun aman, langganan jelas" class="form-input-minimal">
+                            <input type="text" name="content_title" value="Tanpa server lokal, akun aman, langganan jelas" class="form-input-minimal">
                         </div>
                     </div>
 
@@ -658,11 +658,11 @@
                         </div>
                         <div>
                             <label class="form-label">Judul Bagian</label>
-                            <input type="text" name="title" placeholder="Contoh: Dari daftar hingga panel aktif" class="form-input-minimal">
+                            <input type="text" name="content_title" placeholder="Contoh: Dari daftar hingga panel aktif" class="form-input-minimal">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="form-label">Subjudul</label>
-                            <textarea name="subtitle" rows="2" placeholder="Jelaskan alur langkah secara singkat..." class="form-input-minimal"></textarea>
+                            <textarea name="content_subtitle" rows="2" placeholder="Jelaskan alur langkah secara singkat..." class="form-input-minimal"></textarea>
                         </div>
                     </div>
 
@@ -707,11 +707,11 @@
                         </div>
                         <div>
                             <label class="form-label">Judul Bagian</label>
-                            <input type="text" name="title" placeholder="Contoh: Berbayar resmi, aplikasi bertambah, akses terpusat" class="form-input-minimal">
+                            <input type="text" name="content_title" placeholder="Contoh: Berbayar resmi, aplikasi bertambah, akses terpusat" class="form-input-minimal">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="form-label">Subjudul</label>
-                            <textarea name="subtitle" rows="2" placeholder="Penjelasan singkat ekosistem layanan..." class="form-input-minimal"></textarea>
+                            <textarea name="content_subtitle" rows="2" placeholder="Penjelasan singkat ekosistem layanan..." class="form-input-minimal"></textarea>
                         </div>
                     </div>
 

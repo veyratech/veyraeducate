@@ -230,19 +230,19 @@
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="form-label">Judul Banner</label>
-                                <input type="text" name="title" value="{{ old('title', $content['title'] ?? '') }}" class="form-input-minimal">
+                                <input type="text" name="content_title" value="{{ old('title', $content['title'] ?? '') }}" class="form-input-minimal">
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="form-label">Deskripsi / Penjelasan Singkat</label>
-                                <textarea name="subtitle" rows="2" class="form-input-minimal">{{ old('subtitle', $content['subtitle'] ?? '') }}</textarea>
+                                <textarea name="content_subtitle" rows="2" class="form-input-minimal">{{ old('subtitle', $content['subtitle'] ?? '') }}</textarea>
                             </div>
                             <div>
                                 <label class="form-label">Teks Tombol Aksi</label>
-                                <input type="text" name="btn_text" value="{{ old('btn_text', $content['btn_text'] ?? '') }}" class="form-input-minimal">
+                                <input type="text" name="content_btn_text" value="{{ old('btn_text', $content['btn_text'] ?? '') }}" class="form-input-minimal">
                             </div>
                             <div>
                                 <label class="form-label">Link Tombol Aksi</label>
-                                <input type="text" name="btn_url" value="{{ old('btn_url', $content['btn_url'] ?? '') }}" class="form-input-minimal">
+                                <input type="text" name="content_btn_url" value="{{ old('btn_url', $content['btn_url'] ?? '') }}" class="form-input-minimal">
                             </div>
 
                             <div class="sm:col-span-2 border-t border-slate-100 dark:border-slate-800 pt-3 space-y-3">
@@ -298,17 +298,17 @@
 
                             <div>
                                 <label class="form-label">Judul Bagian</label>
-                                <input type="text" name="title" value="{{ old('title', $content['title'] ?? '') }}" class="form-input-minimal">
+                                <input type="text" name="content_title" value="{{ old('title', $content['title'] ?? '') }}" class="form-input-minimal">
                             </div>
 
                             <div>
                                 <label class="form-label">Subjudul / Paragraf Pengantar</label>
-                                <input type="text" name="subtitle" value="{{ old('subtitle', $content['subtitle'] ?? '') }}" class="form-input-minimal">
+                                <input type="text" name="content_subtitle" value="{{ old('subtitle', $content['subtitle'] ?? '') }}" class="form-input-minimal">
                             </div>
 
                             <div>
                                 <label class="form-label">Isi Konten Penjelasan</label>
-                                <textarea name="body_html" rows="5" class="form-input-minimal">{{ old('body_html', $content['body_html'] ?? '') }}</textarea>
+                                <textarea name="content_body_html" rows="5" class="form-input-minimal">{{ old('body_html', $content['body_html'] ?? '') }}</textarea>
                             </div>
 
                             <div class="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-3">
@@ -347,11 +347,11 @@
                             <div class="grid gap-4 sm:grid-cols-2">
                                 <div>
                                     <label class="form-label">Teks Tombol (Opsional)</label>
-                                    <input type="text" name="btn_text" value="{{ old('btn_text', $content['btn_text'] ?? '') }}" class="form-input-minimal">
+                                    <input type="text" name="content_btn_text" value="{{ old('btn_text', $content['btn_text'] ?? '') }}" class="form-input-minimal">
                                 </div>
                                 <div>
                                     <label class="form-label">Link Tombol (Opsional)</label>
-                                    <input type="text" name="btn_url" value="{{ old('btn_url', $content['btn_url'] ?? '') }}" class="form-input-minimal">
+                                    <input type="text" name="content_btn_url" value="{{ old('btn_url', $content['btn_url'] ?? '') }}" class="form-input-minimal">
                                 </div>
                             </div>
                         </div>
