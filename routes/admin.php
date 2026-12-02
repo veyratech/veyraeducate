@@ -113,7 +113,8 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
 
     Route::get('/referral-claims', [ReferralClaimController::class, 'index'])->name('referral-claims.index');
 
-    Route::get('/system-health', [HealthController::class, 'index'])->name('health.index');
+    Route::get('/system-health', [HealthController::class, 'index'])->name('system.health');
+    Route::get('/system-health/api', [HealthController::class, 'api'])->name('system.health.api');
     Route::get('/sistem/diagnosa', [SystemController::class, 'index'])->name('system.diagnose');
     Route::post('/sistem/diagnosa/run', [SystemController::class, 'diagnose'])->name('system.diagnose.run');
     Route::post('/sistem/backup/run', [SystemController::class, 'runBackup'])->name('system.backup.run');
