@@ -26,10 +26,9 @@ use App\Http\Controllers\Admin\MarketplaceController;
 use App\Http\Controllers\Admin\WebAppController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['throttle:auth'])->prefix('admin')->group(function () {
-    Route::get('/login', [AdminAuthController::class, 'create'])->name('admin.login');
-    Route::post('/login', [AdminAuthController::class, 'store']);
-});
+// Public routes (no auth required)
+Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'store']);
 
 Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
