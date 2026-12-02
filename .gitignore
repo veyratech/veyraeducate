@@ -32,6 +32,9 @@ storage/app/settings/*
 storage/backups/*
 !.gitignore
 
+# Deploy trigger files
+storage/deploy-trigger.json
+
 # Public storage symlink (akan dibuat otomatis di server)
 public/storage
 !public/storage/.gitignore
