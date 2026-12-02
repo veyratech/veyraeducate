@@ -46,7 +46,7 @@ class DeployRunCommand extends Command
 
         $deployPath = Config::get('deploy.path', base_path());
         $output = [];
-        $start = now();
+        $startTime = microtime(true);
 
         // Step 1: Backup
         $this->line('  [1/4] Backup database...');
@@ -88,7 +88,7 @@ class DeployRunCommand extends Command
         $this->runCmd($deployPath, 'php artisan view:cache', $output);
         $this->line('        ✅ Migration & cache selesai');
 
-        $duration = now()->diffInSeconds($start);
+        $duration = round(microtime(true) - $startTime, 2);
         $this->newLine();
         $this->info("✅ Deploy selesai dalam {$duration} detik.");
 
