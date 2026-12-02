@@ -16,18 +16,26 @@ class DeployRunCommand extends Command
 
     public function handle(): int
     {
-        $triggerPath = storage_path('deploy-trigger.json');
+        // Cek trigger dari /tmp dulu (lebih reliable), lalu fallback ke storage
+        $triggerPath = '/tmp/veyra-deploy-trigger.json';
+        if (!is_file($triggerPath)) {
+            $triggerPath = storage_path('deploy-trigger.json');
+        }
 
-        if (! is_file($triggerPath)) {
+        if (!is_file($triggerPath)) {
             $this->info('Tidak ada trigger deploy. Skip.');
-
             return self::SUCCESS;
         }
 
-        $triggerData = json_decode(file_get_contents($triggerPath), true);
+        $content = @file_get_contents($triggerPath);
+        if (!$content) {
+            $this->warn('File trigger kosong atau tidak bisa dibaca.');
+            return self::FAILURE;
+        }
+
+        $triggerData = json_decode($content, true);
         if (!$triggerData) {
             $this->error('File trigger corrupt.');
-
             return self::FAILURE;
         }
 
