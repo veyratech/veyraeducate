@@ -101,17 +101,22 @@ class DeployController extends Controller
 
     public function info(): JsonResponse
     {
-        $baseUrl = config('app.url', 'https://educate.veyracreative.site');
-        $hasSecret = !empty(config('deploy.secret', ''));
+        try {
+            $baseUrl = config('app.url', 'https://educate.veyracreative.site');
+            $hasSecret = !empty(config('deploy.secret', ''));
 
-        return response()->json([
-            'webhook_url' => rtrim($baseUrl, '/') . '/deploy/webhook',
-            'secret_configured' => $hasSecret,
-            'allowed_branches' => config('deploy.allowed_branches', ['main']),
-            'commands' => [
-                'generate_secret' => 'php artisan deploy:secret',
-                'show_info' => 'php artisan deploy:info',
-            ],
-        ]);
+            return response()->json([
+                'webhook_url' => rtrim($baseUrl, '/') . '/deploy/webhook',
+                'secret_configured' => $hasSecret,
+                'allowed_branches' => config('deploy.allowed_branches', ['main']),
+                'commands' => [
+                    'generate_secret' => 'php artisan deploy:secret',
+                    'show_info' => 'php artisan deploy:info',
+                ],
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Deploy info failed: ' . $e->getMessage());
+            return response()->json(['status' => 'error', 'message' => 'Service unavailable'], 503);
+        }
     }
 }
