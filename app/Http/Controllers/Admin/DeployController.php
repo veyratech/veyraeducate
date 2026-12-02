@@ -32,12 +32,17 @@ class DeployController
             ?? 'unknown';
         $sha = (string)$sha;
 
-        // Simpan trigger — coba beberapa path
-        $triggerPaths = [
-            '/tmp/veyra-deploy-trigger.json',
-            storage_path('deploy-trigger.json'),
-        ];
+        // Tentukan path trigger — gunakan base_path() untuk absolut
+        $basePath = base_path();
+        $triggerPath = $basePath . '/storage/deploy-trigger.json';
 
+        // Pastikan folder ada
+        $dir = dirname($triggerPath);
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0777, true);
+        }
+
+        // Tulis trigger
         $triggerData = [
             'triggered_at' => date('c'),
             'branch' => $branchName,
@@ -45,15 +50,17 @@ class DeployController
             'source' => 'github_webhook',
         ];
 
-        $triggerPath = null;
-        foreach ($triggerPaths as $path) {
-            $dir = dirname($path);
-            if (is_writable($dir) || @mkdir($dir, 0777, true)) {
-                if (@file_put_contents($path, json_encode($triggerData, JSON_PRETTY_PRINT), LOCK_EX)) {
-                    $triggerPath = $path;
-                    break;
-                }
-            }
+        $written = @file_put_contents(
+            $triggerPath,
+            json_encode($triggerData, JSON_PRETTY_PRINT),
+            LOCK_EX
+        );
+
+        if ($written === false) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal menulis trigger file ke ' . $triggerPath,
+            ], 500);
         }
 
         return response()->json([
@@ -61,7 +68,8 @@ class DeployController
             'message' => 'Deploy diterima.',
             'branch' => $branchName,
             'sha' => substr($sha, 0, 8),
-            'trigger_path' => $triggerPath ?? 'UNKNOWN',
+            'trigger_path' => $triggerPath,
+            'written_bytes' => $written,
         ]);
     }
 
