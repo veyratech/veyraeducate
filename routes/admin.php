@@ -26,25 +26,15 @@ use App\Http\Controllers\Admin\MarketplaceController;
 use App\Http\Controllers\Admin\WebAppController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth', 'admin', 'throttle:auth'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
-    Route::post('/admin/login', [AdminAuthController::class, 'store']);
-});
+// Public routes (no auth required)
+Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'store']);
 
 Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::get('/analitik', AnalyticsController::class)->name('analytics');
 
     Route::get('/sekolah', [SchoolController::class, 'index'])->name('schools.index');
-    Route::get('/sekolah/lookup-sekolah/{code}', [SchoolController::class, 'lookupSekolah'])
-        ->where('code', '\d{8,13}')
-        ->name('schools.lookup-sekolah');
-    Route::get('/sekolah/lookup-npsn/{npsn}', [SchoolController::class, 'lookupNpsn'])
-        ->where('npsn', '\d{8}')
-        ->name('schools.lookup-npsn');
-    Route::get('/sekolah/lookup-nsm/{nsm}', [SchoolController::class, 'lookupNsm'])
-        ->where('nsm', '\d{10,13}')
-        ->name('schools.lookup-nsm');
     Route::post('/sekolah', [SchoolController::class, 'store'])->name('schools.store');
     Route::get('/sekolah/{school}', [SchoolController::class, 'show'])->name('schools.show');
     Route::get('/sekolah/{school}/edit', [SchoolController::class, 'edit'])->name('schools.edit');
@@ -52,37 +42,15 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::post('/sekolah/{school}/langganan', [SchoolController::class, 'grantSubscription'])->name('schools.grant-subscription');
     Route::get('/sekolah/import', [SchoolController::class, 'import'])->name('schools.import');
     Route::post('/sekolah/process-import', [SchoolController::class, 'processImport'])->name('schools.process-import');
-
-    Route::middleware(['super.admin'])->group(function () {
-        Route::delete('/sekolah/{school}', [SchoolController::class, 'destroy'])->name('schools.destroy');
-    });
+    Route::delete('/sekolah/{school}', [SchoolController::class, 'destroy'])->name('schools.destroy');
 
     Route::get('/pengguna', [UserController::class, 'index'])->name('users.index');
+    Route::get('/pengguna/baru', [UserController::class, 'create'])->name('users.create');
     Route::post('/pengguna', [UserController::class, 'store'])->name('users.store');
+    Route::get('/pengguna/{user}', [UserController::class, 'show'])->name('users.show');
+    Route::get('/pengguna/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
     Route::put('/pengguna/{user}', [UserController::class, 'update'])->name('users.update');
-
-    Route::middleware(['super.admin'])->group(function () {
-        Route::delete('/pengguna/{user}', [UserController::class, 'destroy'])->name('users.destroy');
-    });
-
-    Route::get('/aplikasi', [WebAppController::class, 'index'])->name('web-apps.index');
-    Route::get('/aplikasi/{slug}', [WebAppController::class, 'show'])->name('web-apps.show');
-    Route::get('/aplikasi/{slug}/edit', [WebAppController::class, 'edit'])->name('web-apps.edit');
-    Route::put('/aplikasi/{slug}', [WebAppController::class, 'update'])->name('web-apps.update');
-    Route::post('/aplikasi', [WebAppController::class, 'store'])->name('web-apps.store');
-    Route::post('/aplikasi/upload', [WebAppController::class, 'upload'])->name('web-apps.upload');
-    Route::patch('/aplikasi/{slug}/toggle', [WebAppController::class, 'toggle'])
-        ->where('slug', '[a-z0-9\-_]+')
-        ->name('web-apps.toggle');
-    Route::delete('/aplikasi/{slug}', [WebAppController::class, 'uninstall'])
-        ->where('slug', '[a-z0-9\-_]+')
-        ->name('web-apps.uninstall');
-
-    Route::get('/link-akses', [LinkAccessController::class, 'index'])->name('link-access.index');
-    Route::post('/link-akses', [LinkAccessController::class, 'store'])->name('link-access.store');
-    Route::patch('/link-akses/{slug}', [LinkAccessController::class, 'update'])
-        ->where('slug', '[a-z0-9\-_]+')
-        ->name('link-access.update');
+    Route::delete('/pengguna/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
     Route::get('/paket', [PlanController::class, 'index'])->name('plans.index');
     Route::get('/paket/baru', [PlanController::class, 'create'])->name('plans.create');
@@ -93,107 +61,55 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
 
     Route::get('/pembayaran', [PaymentOrderController::class, 'index'])->name('payments.index');
     Route::get('/pembayaran/{order}', [PaymentOrderController::class, 'show'])->name('payments.show');
-    Route::post('/pembayaran/{order}/lunas', [PaymentOrderController::class, 'markPaid'])->name('payments.mark-paid');
-    Route::get('/pembayaran/export', [PaymentOrderController::class, 'export'])->name('payments.export');
+    Route::post('/pembayaran/{order}/approve', [PaymentOrderController::class, 'approve'])->name('payments.approve');
+    Route::post('/pembayaran/{order}/reject', [PaymentOrderController::class, 'reject'])->name('payments.reject');
 
-    Route::get('/referral', [ReferralClaimController::class, 'index'])->name('referrals.index');
-    Route::patch('/referral/{school}/{claimId}', [ReferralClaimController::class, 'updateStatus'])
-        ->where('claimId', '[A-Za-z0-9\-]+')
-        ->name('referrals.update-status');
+    Route::get('/aplikasi', [WebAppController::class, 'index'])->name('web-apps.index');
+    Route::post('/aplikasi', [WebAppController::class, 'store'])->name('web-apps.store');
+    Route::post('/aplikasi/upload', [WebAppController::class, 'upload'])->name('web-apps.upload');
+    Route::get('/aplikasi/{slug}', [WebAppController::class, 'show'])->name('web-apps.show');
+    Route::put('/aplikasi/{slug}', [WebAppController::class, 'update'])->name('web-apps.update');
+    Route::delete('/aplikasi/{slug}', [WebAppController::class, 'uninstall'])->name('web-apps.uninstall');
+    Route::patch('/aplikasi/{slug}/toggle', [WebAppController::class, 'toggle'])->name('web-apps.toggle');
+    Route::get('/aplikasi/{slug}/edit', [WebAppController::class, 'edit'])->name('web-apps.edit');
 
-    Route::get('/api-tokens', [ApiTokenController::class, 'index'])->name('api-tokens.index');
-    Route::get('/api-tokens/baru', [ApiTokenController::class, 'create'])->name('api-tokens.create');
-    Route::get('/api-tokens/dokumentasi', [ApiTokenController::class, 'docs'])->name('api-tokens.docs');
-    Route::post('/api-tokens', [ApiTokenController::class, 'store'])->name('api-tokens.store');
-    Route::delete('/api-tokens/{token}', [ApiTokenController::class, 'destroy'])->name('api-tokens.destroy');
+    Route::get('/beranda', [HomepageSectionController::class, 'index'])->name('homepage-sections.index');
+    Route::get('/beranda/baru', [HomepageSectionController::class, 'create'])->name('homepage-sections.create');
+    Route::post('/beranda', [HomepageSectionController::class, 'store'])->name('homepage-sections.store');
+    Route::get('/beranda/{section}/edit', [HomepageSectionController::class, 'edit'])->name('homepage-sections.edit');
+    Route::put('/beranda/{section}', [HomepageSectionController::class, 'update'])->name('homepage-sections.update');
+    Route::delete('/beranda/{section}', [HomepageSectionController::class, 'destroy'])->name('homepage-sections.destroy');
 
     Route::get('/pengaturan', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/pengaturan', [SettingController::class, 'update'])->name('settings.update');
-    Route::delete('/pengaturan/hero', [SettingController::class, 'destroyHero'])->name('settings.destroy-hero');
-    Route::post('/pengaturan/test-whatsapp', [SettingController::class, 'testWhatsApp'])->name('settings.test-whatsapp');
-
-    Route::get('/database', [BackupController::class, 'index'])->name('backup.index');
-
-    Route::middleware(['super.admin'])->group(function () {
-        Route::get('/database/download', [BackupController::class, 'download'])->name('backup.download');
-        Route::post('/database/optimize', [BackupController::class, 'optimize'])->name('backup.optimize');
-    });
 
     Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
-    Route::get('/sistem/diagnosa', [SystemController::class, 'index'])
-        ->name('system.diagnose');
+    Route::get('/database', [BackupController::class, 'index'])->name('backup.index');
+    Route::get('/database/download/{filename}', [BackupController::class, 'download'])->name('backup.download');
 
-    Route::get('/sistem/kesehatan', [HealthController::class, 'index'])
-        ->name('system.health');
-    Route::get('/sistem/kesehatan/api', [HealthController::class, 'api'])
-        ->name('system.health.api');
+    Route::get('/deployment', [DeploymentController::class, 'index'])->name('deployment.index');
 
-    Route::get('/sistem/jadwal', [ScheduleMonitorController::class, 'index'])
-        ->name('schedule.index');
-    Route::post('/sistem/jadwal/run-now', [ScheduleMonitorController::class, 'runNow'])
-        ->name('schedule.run-now');
+    Route::get('/api-tokens', [ApiTokenController::class, 'index'])->name('api-tokens.index');
+    Route::get('/api-tokens/baru', [ApiTokenController::class, 'create'])->name('api-tokens.create');
+    Route::post('/api-tokens', [ApiTokenController::class, 'store'])->name('api-tokens.store');
+    Route::get('/api-tokens/dokumentasi', [ApiTokenController::class, 'docs'])->name('api-tokens.docs');
+    Route::delete('/api-tokens/{token}', [ApiTokenController::class, 'destroy'])->name('api-tokens.destroy');
 
-    Route::middleware(['super.admin'])->group(function () {
-        Route::post('/sistem/diagnosa/run', [SystemController::class, 'diagnose'])
-            ->name('system.diagnose.run');
-        Route::post('/sistem/backup/run', [SystemController::class, 'runBackup'])
-            ->name('system.backup.run');
-    });
+    Route::get('/link-access', [LinkAccessController::class, 'index'])->name('link-access.index');
 
-    Route::get('/homepage', [HomepageSectionController::class, 'index'])->name('homepage.index');
-    Route::get('/homepage/baru', [HomepageSectionController::class, 'create'])->name('homepage.create');
-    Route::post('/homepage', [HomepageSectionController::class, 'store'])->name('homepage.store');
-    Route::get('/homepage/{section}/edit', [HomepageSectionController::class, 'edit'])->name('homepage.edit');
-    Route::put('/homepage/{section}', [HomepageSectionController::class, 'update'])->name('homepage.update');
-    Route::delete('/homepage/{section}', [HomepageSectionController::class, 'destroy'])->name('homepage.destroy');
-    Route::patch('/homepage/{section}/toggle', [HomepageSectionController::class, 'toggle'])->name('homepage.toggle');
-    Route::post('/homepage/{section}/move', [HomepageSectionController::class, 'move'])->name('homepage.move');
-    Route::post('/homepage/reset-default', [HomepageSectionController::class, 'resetToDefault'])->name('homepage.reset-default');
+    Route::get('/marketplace/apps', [MarketplaceController::class, 'index'])->name('marketplace.apps');
 
-    Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
-    Route::get('/pengumuman/baru', [AnnouncementController::class, 'create'])->name('announcements.create');
-    Route::post('/pengumuman', [AnnouncementController::class, 'store'])->name('announcements.store');
-    Route::get('/pengumuman/{announcement}/edit', [AnnouncementController::class, 'edit'])->name('announcements.edit');
-    Route::put('/pengumuman/{announcement}', [AnnouncementController::class, 'update'])->name('announcements.update');
-    Route::patch('/pengumuman/{announcement}/toggle', [AnnouncementController::class, 'toggle'])->name('announcements.toggle');
-    Route::post('/pengumuman/broadcast', [AnnouncementController::class, 'broadcast'])->name('announcements.broadcast');
+    Route::get('/jadwal-monitor', [ScheduleMonitorController::class, 'index'])->name('schedule-monitor.index');
 
-    Route::middleware(['super.admin'])->group(function () {
-        Route::delete('/pengumuman/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
-    });
+    Route::get('/referral-claims', [ReferralClaimController::class, 'index'])->name('referral-claims.index');
 
-    Route::get('/halaman-marketing', [MarketingPagesController::class, 'index'])->name('marketing-pages.index');
-    Route::get('/halaman-marketing/baru', [MarketingPagesController::class, 'create'])->name('marketing-pages.create');
-    Route::post('/halaman-marketing', [MarketingPagesController::class, 'store'])->name('marketing-pages.store');
-    Route::get('/halaman-marketing/{marketingPage}/edit', [MarketingPagesController::class, 'edit'])->name('marketing-pages.edit');
-    Route::put('/halaman-marketing/{marketingPage}', [MarketingPagesController::class, 'update'])->name('marketing-pages.update');
-    Route::delete('/halaman-marketing/{marketingPage}', [MarketingPagesController::class, 'destroy'])->name('marketing-pages.destroy');
+    Route::get('/system-health', [HealthController::class, 'index'])->name('health.index');
 
-    Route::get('/permintaan-aplikasi', [AdminAppRequestController::class, 'index'])->name('app-requests.index');
-    Route::put('/permintaan-aplikasi/{appRequest}/status', [AdminAppRequestController::class, 'updateStatus'])
-        ->name('app-requests.update-status');
-
-    Route::get('/panduan/health', [AdminAppGuideController::class, 'healthCheck'])
-        ->name('guides.health');
-    Route::get('/panduan', [AdminAppGuideController::class, 'index'])->name('guides.index');
-    Route::post('/panduan', [AdminAppGuideController::class, 'store'])->name('guides.store');
-    Route::put('/panduan/{guide}', [AdminAppGuideController::class, 'update'])->name('guides.update');
-    Route::delete('/panduan/{guide}', [AdminAppGuideController::class, 'destroy'])->name('guides.destroy');
-
-    Route::get('/deployment', [DeploymentController::class, 'index'])->name('deployments.index');
-    Route::get('/deployment/{slug}', [DeploymentController::class, 'show'])
-        ->where('slug', '[a-z0-9\-_]+')
-        ->name('deployments.show');
-
-    Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
-
-    Route::prefix('marketplace')->name('marketplace.')->group(function () {
-        Route::get('/', [MarketplaceController::class, 'index'])->name('index');
-        Route::get('/stats', [MarketplaceController::class, 'stats'])->name('stats');
-        Route::get('/{marketplaceApp}', [MarketplaceController::class, 'show'])->name('show');
-        Route::patch('/{marketplaceApp}/approve', [MarketplaceController::class, 'approve'])->name('approve');
-        Route::patch('/{marketplaceApp}/reject', [MarketplaceController::class, 'reject'])->name('reject');
-        Route::patch('/{marketplaceApp}/publish', [MarketplaceController::class, 'publish'])->name('publish');
-    });
+    Route::get('/announcement', [AnnouncementController::class, 'index'])->name('announcements.index');
+    Route::get('/announcement/baru', [AnnouncementController::class, 'create'])->name('announcements.create');
+    Route::post('/announcement', [AnnouncementController::class, 'store'])->name('announcements.store');
+    Route::get('/announcement/{announcement}/edit', [AnnouncementController::class, 'edit'])->name('announcements.edit');
+    Route::put('/announcement/{announcement}', [AnnouncementController::class, 'update'])->name('announcements.update');
+    Route::delete('/announcement/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
 });
