@@ -202,7 +202,64 @@ Tambahkan proteksi di `.htaccess` (di folder root public_html):
 
 ---
 
-## 🆘 Troubleshooting
+## 📦 Pertanyaan Umum: Kenapa Folder Vendor Tidak Ada?
+
+### Jawaban: **TIDAK PERLU UPLOAD FOLDER VENDOR!**
+
+Folder `vendor/` itu **diabaikan oleh Git** (ada di `.gitignore`). Jadi kalau download ZIP dari GitHub, folder `vendor/` tidak akan ikut. Itu **normal dan benar**.
+
+Kenapa? Karena vendor bisa di-generate ulang di server dengan Composer.
+
+---
+
+### Pilihan Deploy (Pilih Salah Satu):
+
+#### ✅ Opsi A — Server Punya Composer (RECOMMENDED)
+Upload hanya source code (~5 MB), lalu jalankan Composer di server:
+
+```bash
+# Di cPanel Terminal atau SSH:
+cd /home/u77oazzk/public_html
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+Keuntungan: Upload cepat (~5 MB), vendor disesuaikan dengan PHP version server.
+
+#### ⚠️ Opsi B — Server TIDAK Punya Composer
+Kamu perlu upload vendor secara manual.有两步：
+
+**Step 1:** Generate ZIP sudah termasuk vendor di lokal:
+```bash
+# Jalankan di terminal lokal (Windows):
+cd C:\xampp\htdocs\veyraeducate
+zip -r veyra-full-deploy.zip . -x "vendor/*" -x "*.git*"
+# Tunggu, karena vendor besar (~58 MB) → total ~64 MB
+```
+
+Atau lebih mudah: pakai tool seperti **WinRAR/7-Zip** → Archive → Tambahkan semua file KE CEPAT ZIP
+
+**Step 2:** Upload ZIP tersebut ke cPanel dan ikuti langkah deploy biasa.
+
+---
+
+### 🔍 Cara Cek Apakah Hosting Punya Composer
+
+1. Login cPanel
+2. Cari menu **"Terminal"** atau **"SSH Access"**
+3. Ketik: `which composer` atau `composer --version`
+4. Kalau muncul versi Composer → punya!
+5. Kalau "command not found" → tidak punya, pakai Opsi B
+
+---
+
+### 💡 Tips
+
+- Jika hosting **tidak punya Composer**, kamu bisa request ke support hosting untuk install Composer, atau pakai Opsi B dengan upload vendor manual.
+- Untuk hosting sharing murah (seperti idHost, Niagahoster, dll) biasanya **tidak ada Composer** — maka gunakan Opsi B.
 
 | Masalah | Solusi |
 |---|---|
