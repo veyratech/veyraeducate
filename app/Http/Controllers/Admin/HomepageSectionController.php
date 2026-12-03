@@ -7,6 +7,7 @@ use App\Models\HomepageSection;
 use Database\Seeders\HomepageSectionSeeder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class HomepageSectionController extends Controller
@@ -250,16 +251,12 @@ class HomepageSectionController extends Controller
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             if ($file->isValid()) {
-                // Save directly to public/images/homepage for web access
-                $destination = public_path('images/homepage');
-                if (! is_dir($destination)) {
-                    mkdir($destination, 0755, true);
-                }
+                // Save to Laravel public disk via Storage facade
                 $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
                 $ext = $file->getClientOriginalExtension();
                 $filename = $originalName . '_' . time() . '.' . $ext;
-                $file->move($destination, $filename);
-                $content['image_url'] = '/images/homepage/'.$filename;
+                $path = $file->storeAs('homepage', $filename, 'public');
+                $content['image_url'] = '/storage/' . $path;
             } else {
                 $errCode = $file->getError();
                 $msg = match ($errCode) {
@@ -307,15 +304,12 @@ class HomepageSectionController extends Controller
         if ($request->hasFile('bg_image_file')) {
             $bgFile = $request->file('bg_image_file');
             if ($bgFile->isValid()) {
-                $bgDestination = public_path('images/homepage/bg');
-                if (! is_dir($bgDestination)) {
-                    mkdir($bgDestination, 0755, true);
-                }
+                // Save to Laravel public disk via Storage facade
                 $originalName = pathinfo($bgFile->getClientOriginalName(), PATHINFO_FILENAME);
                 $ext = $bgFile->getClientOriginalExtension();
                 $bgFilename = $originalName . '_' . time() . '.' . $ext;
-                $bgFile->move($bgDestination, $bgFilename);
-                $content['bg_image_url'] = '/images/homepage/bg/'.$bgFilename;
+                $path = $bgFile->storeAs('homepage/bg', $bgFilename, 'public');
+                $content['bg_image_url'] = '/storage/' . $path;
             } else {
                 $errCode = $bgFile->getError();
                 $msg = match ($errCode) {
@@ -380,17 +374,13 @@ class HomepageSectionController extends Controller
                 if ($request->has('items') && is_array($request->input('items'))) {
                     $items = array_values(array_filter($request->input('items'), fn ($item) => ! empty($item['title'])));
                     if ($request->hasFile('item_images')) {
-                        $itemDest = public_path('images/homepage/items');
-                        if (! is_dir($itemDest)) {
-                            mkdir($itemDest, 0755, true);
-                        }
                         foreach ($request->file('item_images') as $iIdx => $itemFile) {
                             if ($itemFile && $itemFile->isValid() && isset($items[$iIdx])) {
                                 $oname = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME);
                                 $ext = $itemFile->getClientOriginalExtension();
                                 $iFilename = $oname . '_' . time() . '.' . $ext;
-                                $itemFile->move($itemDest, $iFilename);
-                                $items[$iIdx]['image_url'] = '/images/homepage/items/'.$iFilename;
+                                $path = $itemFile->storeAs('homepage/items', $iFilename, 'public');
+                                $items[$iIdx]['image_url'] = '/storage/' . $path;
                             } elseif ($itemFile && !$itemFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar item #' . ($iIdx + 1) . ': ' . $itemFile->getClientOriginalName();
                             }
@@ -407,17 +397,13 @@ class HomepageSectionController extends Controller
                 if ($request->has('steps') && is_array($request->input('steps'))) {
                     $steps = array_values(array_filter($request->input('steps'), fn ($step) => ! empty($step['title'])));
                     if ($request->hasFile('step_images')) {
-                        $stepDest = public_path('images/homepage/steps');
-                        if (! is_dir($stepDest)) {
-                            mkdir($stepDest, 0755, true);
-                        }
                         foreach ($request->file('step_images') as $sIdx => $stepFile) {
                             if ($stepFile && $stepFile->isValid() && isset($steps[$sIdx])) {
                                 $oname = pathinfo($stepFile->getClientOriginalName(), PATHINFO_FILENAME);
                                 $ext = $stepFile->getClientOriginalExtension();
                                 $sFilename = $oname . '_' . time() . '.' . $ext;
-                                $stepFile->move($stepDest, $sFilename);
-                                $steps[$sIdx]['image_url'] = '/images/homepage/steps/'.$sFilename;
+                                $path = $stepFile->storeAs('homepage/steps', $sFilename, 'public');
+                                $steps[$sIdx]['image_url'] = '/storage/' . $path;
                             } elseif ($stepFile && !$stepFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar langkah #' . ($sIdx + 1) . ': ' . $stepFile->getClientOriginalName();
                             }
@@ -434,17 +420,13 @@ class HomepageSectionController extends Controller
                 if ($request->has('items') && is_array($request->input('items'))) {
                     $items = array_values(array_filter($request->input('items'), fn ($item) => ! empty($item['title'])));
                     if ($request->hasFile('item_images')) {
-                        $itemDest = public_path('images/homepage/items');
-                        if (! is_dir($itemDest)) {
-                            mkdir($itemDest, 0755, true);
-                        }
                         foreach ($request->file('item_images') as $iIdx => $itemFile) {
                             if ($itemFile && $itemFile->isValid() && isset($items[$iIdx])) {
                                 $oname = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME);
                                 $ext = $itemFile->getClientOriginalExtension();
                                 $iFilename = $oname . '_' . time() . '.' . $ext;
-                                $itemFile->move($itemDest, $iFilename);
-                                $items[$iIdx]['image_url'] = '/images/homepage/items/'.$iFilename;
+                                $path = $itemFile->storeAs('homepage/items', $iFilename, 'public');
+                                $items[$iIdx]['image_url'] = '/storage/' . $path;
                             } elseif ($itemFile && !$itemFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar item #' . ($iIdx + 1) . ': ' . $itemFile->getClientOriginalName();
                             }
@@ -483,17 +465,13 @@ class HomepageSectionController extends Controller
                 if ($request->has('items') && is_array($request->input('items'))) {
                     $items = array_values(array_filter($request->input('items'), fn ($item) => ! empty($item['title'])));
                     if ($request->hasFile('item_images')) {
-                        $itemDest = public_path('images/homepage/items');
-                        if (! is_dir($itemDest)) {
-                            mkdir($itemDest, 0755, true);
-                        }
                         foreach ($request->file('item_images') as $iIdx => $itemFile) {
                             if ($itemFile && $itemFile->isValid() && isset($items[$iIdx])) {
                                 $oname = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME);
                                 $ext = $itemFile->getClientOriginalExtension();
                                 $iFilename = $oname . '_' . time() . '.' . $ext;
-                                $itemFile->move($itemDest, $iFilename);
-                                $items[$iIdx]['image_url'] = '/images/homepage/items/'.$iFilename;
+                                $path = $itemFile->storeAs('homepage/items', $iFilename, 'public');
+                                $items[$iIdx]['image_url'] = '/storage/' . $path;
                             } elseif ($itemFile && !$itemFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar item #' . ($iIdx + 1) . ': ' . $itemFile->getClientOriginalName();
                             }
@@ -511,17 +489,13 @@ class HomepageSectionController extends Controller
                 if (is_array($rawTestimonials)) {
                     $testimonials = array_values(array_filter($rawTestimonials, fn ($item) => ! empty($item['quote']) || ! empty($item['name'])));
                     if ($request->hasFile('testimonial_avatars')) {
-                        $avatarDest = public_path('images/homepage/testimonials');
-                        if (! is_dir($avatarDest)) {
-                            mkdir($avatarDest, 0755, true);
-                        }
                         foreach ($request->file('testimonial_avatars') as $tIdx => $avatarFile) {
                             if ($avatarFile && $avatarFile->isValid() && isset($testimonials[$tIdx])) {
                                 $oname = pathinfo($avatarFile->getClientOriginalName(), PATHINFO_FILENAME);
                                 $ext = $avatarFile->getClientOriginalExtension();
                                 $aFilename = $oname . '_' . time() . '.' . $ext;
-                                $avatarFile->move($avatarDest, $aFilename);
-                                $testimonials[$tIdx]['avatar_url'] = '/images/homepage/testimonials/'.$aFilename;
+                                $path = $avatarFile->storeAs('homepage/testimonials', $aFilename, 'public');
+                                $testimonials[$tIdx]['avatar_url'] = '/storage/' . $path;
                             } elseif ($avatarFile && !$avatarFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah avatar testimoni #' . ($tIdx + 1) . ': ' . $avatarFile->getClientOriginalName();
                             }
@@ -548,17 +522,13 @@ class HomepageSectionController extends Controller
                     unset($it);
 
                     if ($request->hasFile('item_images')) {
-                        $appDest = public_path('images/homepage/apps');
-                        if (! is_dir($appDest)) {
-                            mkdir($appDest, 0755, true);
-                        }
                         foreach ($request->file('item_images') as $iIdx => $appFile) {
                             if ($appFile && $appFile->isValid() && isset($items[$iIdx])) {
                                 $oname = pathinfo($appFile->getClientOriginalName(), PATHINFO_FILENAME);
                                 $ext = $appFile->getClientOriginalExtension();
                                 $aFilename = $oname . '_' . time() . '.' . $ext;
-                                $appFile->move($appDest, $aFilename);
-                                $items[$iIdx]['image_url'] = '/images/homepage/apps/'.$aFilename;
+                                $path = $appFile->storeAs('homepage/apps', $aFilename, 'public');
+                                $items[$iIdx]['image_url'] = '/storage/' . $path;
                             } elseif ($appFile && !$appFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar aplikasi #' . ($iIdx + 1) . ': ' . $appFile->getClientOriginalName();
                             }
