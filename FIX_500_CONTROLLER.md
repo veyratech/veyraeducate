@@ -1,11 +1,11 @@
-# 🔧 Debug HTTP 500 Setelah Update Controller
+# 🔧 Fix HTTP 500 Setelah Update Controller
 
 ## Masalah
-Login page kembali error 500 setelah download controller baru.
+Login page error 500 setelah download controller baru dari GitHub.
 
 ---
 
-## ✅ Langkah Debug di Server:
+## ✅ Solusi - Jalankan Urutan Ini:
 
 ### Step 1: Cek Syntax PHP
 ```bash
@@ -15,14 +15,38 @@ php -l app/Http/Controllers/Admin/HomepageSectionController.php
 
 Harusnya: `No syntax errors detected`
 
-### Step 2: Cek Isi File (Baris 1-20)
+### Step 2: Cek Baris Pertama File
 ```bash
-head -20 app/Http/Controllers/Admin/HomepageSectionController.php
+head -3 app/Http/Controllers/Admin/HomepageSectionController.php
 ```
 
-Apakah baris pertama `<?php` atau ada karakter aneh sebelum itu?
+Harusnya muncul:
+```
+<?php
 
-### Step 3: Hapus Semua Cache & Rebuild
+namespace App\Http\Controllers\Admin;
+```
+
+❌ Kalau ada karakter aneh sebelum `<?php` (seperti `﻿`) → itu BOM!
+
+### Step 3: Hapus BOM Kalau Ada
+```bash
+# Cara aman: baca file tanpa BOM, tulis ulang
+python3 -c "
+import sys
+with open('app/Http/Controllers/Admin/HomepageSectionController.php', 'rb') as f:
+    content = f.read()
+if content.startswith(b'\xef\xbb\xbf'):
+    content = content[3:]
+    with open('app/Http/Controllers/Admin/HomepageSectionController.php', 'wb') as f:
+        f.write(content)
+    print('BOM removed')
+else:
+    print('No BOM found')
+"
+```
+
+### Step 4: Clear Semua Cache
 ```bash
 rm -rf bootstrap/cache/*.php
 rm -rf storage/framework/views/*
@@ -31,7 +55,7 @@ rm -rf storage/framework/views/*
 /opt/cpanel/ea-php84/root/usr/bin/php artisan view:cache
 ```
 
-### Step 4: Test
+### Step 5: Test
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" https://educate.veyracreative.site/admin/login
 ```
