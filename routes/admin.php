@@ -96,6 +96,7 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
 
     Route::get('/pengaturan', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/pengaturan', [SettingController::class, 'update'])->name('settings.update');
+    Route::post('/pengaturan/test-whatsapp', [SettingController::class, 'testWhatsApp'])->name('settings.test-whatsapp');
 
     Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
