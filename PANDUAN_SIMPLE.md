@@ -18,25 +18,17 @@
 
 ---
 
-### 3️⃣ Pindahkan ke Root
+### 3️⃣ Pindahkan ke Folder educate
 1. Buka folder `/public_html/veyraeducate-main/`
 2. **Select All** → klik **Move**
-3. Tujuan: `/public_html/`
+3. Tujuan: `/public_html/educate/`
 4. Centang **"Overwrite existing files"**
 5. Hapus folder kosong `veyraeducate-main/` & file ZIP
 
 ---
 
-### 4️⃣ Setup Storage Symlink
-Di File Manager, buat file `.htaccess` di root `/public_html/`:
-```apache
-RewriteEngine On
-RewriteRule ^storage/(.*)$ /storage/$1 [L]
-```
-
----
-
-### 5️⃣ Buat .env
+### 4️⃣ Buat .env
+Di folder `/public_html/educate/`:
 1. Copy file `.env.production` → paste jadi `.env`
 2. Pastikan isi sesuai:
 ```bash
@@ -53,12 +45,21 @@ DB_PASSWORD=13februari2009
 
 ---
 
+### 5️⃣ Buat Symlink Storage
+Di File Manager, buat file `.htaccess` di folder `/public_html/educate/public/`:
+```apache
+RewriteEngine On
+RewriteRule ^storage/(.*)$ /educate/storage/$1 [L]
+```
+
+---
+
 ### 6️⃣ Buka Terminal cPanel
 Cari menu **"Terminal"** atau **"SSH"** di cPanel, lalu jalankan:
 
 ```bash
 # Masuk ke folder project
-cd /home/u77oazzk/public_html
+cd /home/u77oazzk/public_html/educate
 
 # Install Composer dependencies
 composer install --no-dev --optimize-autoloader
@@ -89,9 +90,9 @@ Login dengan kredensial admin yang sama.
 
 - [ ] ZIP dari GitHub sudah didownload
 - [ ] File Manager: upload & extract ZIP
-- [ ] File Manager: pindah file ke root public_html
-- [ ] File Manager: buat .htaccess
+- [ ] File Manager: pindah file ke folder `/public_html/educate/`
 - [ ] File Manager: copy .env.production ke .env
+- [ ] Terminal: cd /home/u77oazzk/public_html/educate
 - [ ] Terminal: composer install
 - [ ] Terminal: php artisan migrate
 - [ ] Terminal: php artisan optimize:clear + cache
