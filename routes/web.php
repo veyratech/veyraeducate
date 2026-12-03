@@ -50,6 +50,11 @@ Route::get('storage/{path}', function (string $path) {
     }
 })->where('path', '.*')->name('storage.fallback');
 
+// Allow GET requests to boost browser-logs endpoint (POST-only by default, but some tools probe with GET)
+Route::get('/_boost/browser-logs', function () {
+    return response()->json(['status' => 'ok', 'method' => 'GET']);
+});
+
 Route::middleware(['https.redirect', 'throttle:global'])->group(function () {
     Route::get('/', function () {
         $sections = HomepageSection::getActiveOrdered();
