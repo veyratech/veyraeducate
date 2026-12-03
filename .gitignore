@@ -78,6 +78,8 @@ _gitlog.ps1
 _get-error.ps1
 _build-zip.ps1
 _find-405.php
+# Legacy images dir (old upload location, deprecated — menggunakan Storage facade)
+public/images/
 _test-storage-path.php
 _check-storage.ps1
 _verify-storage.ps1
