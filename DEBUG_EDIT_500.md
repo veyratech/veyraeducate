@@ -1,4 +1,4 @@
-# 🔧 Troubleshoot Error 500 Halaman Edit
+# 🔧 Troubleshoot Error 500 Halaman Edit Homepage
 
 ## Masalah
 Error 500 saat klik "Edit" di halaman homepage section.
@@ -20,25 +20,7 @@ foreach(\$sections as \$s) {
 "
 ```
 
-### Step 2: Test Akses Edit via Terminal
-```bash
-# Ambil section ID pertama
-SECTION_ID=$(curl -s https://educate.veyracreative.site/admin/beranda | grep -o 'href="/admin/beranda/[0-9]*/edit"' | head -1 | grep -o '[0-9]*')
-
-if [ -n "$SECTION_ID" ]; then
-    echo "Testing section ID: $SECTION_ID"
-    curl -s -D- "https://educate.veyracreative.site/admin/beranda/$SECTION_ID/edit" | head -30
-else
-    echo "Tidak ada section yang ditemukan"
-fi
-```
-
-### Step 3: Cek Log Error Terbaru
-```bash
-tail -50 storage/logs/laravel.log
-```
-
-### Step 4: Test Model Accessor
+### Step 2: Test Model Accessor
 ```bash
 /opt/cpanel/ea-php84/root/usr/bin/php artisan tinker --execute="
 \$section = App\Models\HomepageSection::first();
@@ -52,4 +34,9 @@ if(\$section) {
 "
 ```
 
-Kirim output dari **Step 1 dan Step 4**! 🙏
+### Step 3: Cek Log Error Terbaru
+```bash
+tail -50 storage/logs/laravel.log
+```
+
+Kirim output dari **Step 1 dan Step 3**! 🙏
