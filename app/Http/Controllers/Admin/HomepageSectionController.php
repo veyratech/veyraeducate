@@ -60,29 +60,40 @@ class HomepageSectionController extends Controller
             'bg_image_file.mimes' => 'Format background harus JPG, PNG, WEBP, atau GIF.',
         ]);
 
-        $warnings = [];
-        $content = $this->extractContentFromRequest($request, $validated['section_type'], [], $warnings);
+        try {
+            $warnings = [];
+            $content = $this->extractContentFromRequest($request, $validated['section_type'], [], $warnings);
 
-        $nextOrder = $validated['order_position'] ?? ((HomepageSection::query()->max('order_position') ?? 0) + 1);
+            $nextOrder = $validated['order_position'] ?? ((HomepageSection::query()->max('order_position') ?? 0) + 1);
 
-        HomepageSection::query()->create([
-            'key' => 'custom_'.time(),
-            'title' => $validated['title'],
-            'section_type' => $validated['section_type'],
-            'order_position' => $nextOrder,
-            'is_active' => $request->boolean('is_active', true),
-            'content' => $content,
-        ]);
+            HomepageSection::query()->create([
+                'key' => 'custom_'.time(),
+                'title' => $validated['title'],
+                'section_type' => $validated['section_type'],
+                'order_position' => $nextOrder,
+                'is_active' => $request->boolean('is_active', true),
+                'content' => $content,
+            ]);
 
-        $msg = 'Container baru berhasil ditambahkan ke homepage!';
-        if (! empty($warnings)) {
-            $msg .= ' (Perhatian: ' . implode('; ', $warnings) . ')';
+            $msg = 'Container baru berhasil ditambahkan ke homepage!';
+            if (! empty($warnings)) {
+                $msg .= ' (Perhatian: ' . implode('; ', $warnings) . ')';
+            }
+            $redirect = redirect()->route('admin.homepage-sections.index')->with('status', $msg);
+            if (! empty($warnings)) {
+                $redirect->with('upload_warnings', $warnings);
+            }
+            return $redirect;
+        } catch (\Throwable $e) {
+            \Log::error('HomepageSection store failed: '.$e->getMessage(), [
+                'trace' => $e->getTraceAsString(),
+                'title' => $validated['title'] ?? null,
+                'type' => $validated['section_type'] ?? null,
+                'has_image' => $request->hasFile('image'),
+            ]);
+
+            return back()->withErrors(['__global' => 'Gagal menyimpan: '.$e->getMessage()])->withInput();
         }
-        $redirect = redirect()->route('admin.homepage-sections.index')->with('status', $msg);
-        if (! empty($warnings)) {
-            $redirect->with('upload_warnings', $warnings);
-        }
-        return $redirect;
     }
 
     /**
@@ -123,22 +134,32 @@ class HomepageSectionController extends Controller
         $warnings = [];
         $content = $this->extractContentFromRequest($request, $section->section_type, $section->content ?? [], $warnings);
 
-        $section->update([
-            'title' => $validated['title'],
-            'order_position' => (int) $validated['order_position'],
-            'is_active' => $request->boolean('is_active'),
-            'content' => $content,
-        ]);
+        try {
+            $section->update([
+                'title' => $validated['title'],
+                'order_position' => (int) $validated['order_position'],
+                'is_active' => $request->boolean('is_active'),
+                'content' => $content,
+            ]);
 
-        $msg = "Container '{$section->title}' berhasil diperbarui!";
-        if (! empty($warnings)) {
-            $msg .= ' (Perhatian: ' . implode('; ', $warnings) . ')';
+            $msg = "Container '{$section->title}' berhasil diperbarui!";
+            if (! empty($warnings)) {
+                $msg .= ' (Perhatian: ' . implode('; ', $warnings) . ')';
+            }
+            $redirect = redirect()->route('admin.homepage-sections.index')->with('status', $msg);
+            if (! empty($warnings)) {
+                $redirect->with('upload_warnings', $warnings);
+            }
+            return $redirect;
+        } catch (\Throwable $e) {
+            \Log::error('HomepageSection update failed: '.$e->getMessage(), [
+                'section_id' => $section->id,
+                'trace' => $e->getTraceAsString(),
+                'has_image' => $request->hasFile('image'),
+            ]);
+
+            return back()->withErrors(['__global' => 'Gagal menyimpan: '.$e->getMessage()])->withInput();
         }
-        $redirect = redirect()->route('admin.homepage-sections.index')->with('status', $msg);
-        if (! empty($warnings)) {
-            $redirect->with('upload_warnings', $warnings);
-        }
-        return $redirect;
     }
 
     /**
