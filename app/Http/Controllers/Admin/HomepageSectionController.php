@@ -18,7 +18,7 @@ class HomepageSectionController extends Controller
     {
         $sections = HomepageSection::query()->ordered()->get();
 
-        return view('admin.homepage-sections.index', compact('sections'));
+        return view('admin.homepage.index', compact('sections'));
     }
 
     /**
