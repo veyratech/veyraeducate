@@ -1,0 +1,17 @@
+<Files ".env">
+    Require all denied
+</Files>
+<Files "composer.json">
+    Require all denied
+</Files>
+<Files "artisan">
+    Require all denied
+</Files>
+<FilesMatch "\.(env|config\.js)$">
+    Require all denied
+</FilesMatch>
+
+# Blok akses ke folder sensitif
+<DirectoryMatch "(app|config|vendor|database|routes|resources|tests)/">
+    Require all denied
+</DirectoryMatch>
