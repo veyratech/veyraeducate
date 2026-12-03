@@ -1,12 +1,5 @@
 <?php
 
-use App\Http\Middleware\EnsureActiveSubscription;
-use App\Http\Middleware\EnsureSuperAdmin;
-use App\Http\Middleware\EnsureUserIsAdmin;
-use App\Http\Middleware\HttpsRedirect;
-use App\Http\Middleware\SecurityHeaders;
-use App\Http\Middleware\SetupSchoolScope;
-use App\Http\Middleware\TrackSchoolAppAccess;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,24 +7,29 @@ use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: dirname(__DIR__).'/routes/web.php',
-        api: dirname(__DIR__).'/routes/api.php',
-        commands: dirname(__DIR__).'/routes/console.php',
+        web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
+        commands: __DIR__.'/../routes/console.php',
         health: '/up',
+    )
+    ->withViews(
+        views: [
+            __DIR__.'/../resources/views',
+        ],
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'admin' => EnsureUserIsAdmin::class,
-            'super.admin' => EnsureSuperAdmin::class,
-            'track.app.access' => TrackSchoolAppAccess::class,
-            'school.scope' => SetupSchoolScope::class,
-            'subscription.active' => EnsureActiveSubscription::class,
-            'https.redirect' => HttpsRedirect::class,
+            'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
+            'super.admin' => \App\Http\Middleware\EnsureSuperAdmin::class,
+            'track.app.access' => \App\Http\Middleware\TrackSchoolAppAccess::class,
+            'school.scope' => \App\Http\Middleware\SetupSchoolScope::class,
+            'subscription.active' => \App\Http\Middleware\EnsureActiveSubscription::class,
+            'https.redirect' => \App\Http\Middleware\HttpsRedirect::class,
             'role' => \App\Http\Middleware\EnsureHasRole::class,
             'ability' => \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
         ]);
 
-        $middleware->prepend(SecurityHeaders::class);
+        $middleware->prepend(\App\Http\Middleware\SecurityHeaders::class);
 
         $middleware->redirectGuestsTo(function (Request $request): string {
             if ($request->is('admin') || $request->is('admin/*')) {
