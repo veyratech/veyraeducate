@@ -101,7 +101,7 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
     Route::get('/database', [BackupController::class, 'index'])->name('backup.index');
-    Route::get('/database/download/{filename}', [BackupController::class, 'download'])->name('backup.download');
+    Route::get('/database/download/{filename?}', [BackupController::class, 'download'])->name('backup.download');
     Route::post('/database/optimize', [BackupController::class, 'optimize'])->name('backup.optimize');
 
     Route::get('/deployment', [DeploymentController::class, 'index'])->name('deployments.index');
