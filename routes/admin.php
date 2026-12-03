@@ -120,6 +120,7 @@ Route::middleware(['auth', 'admin', 'throttle:admin'])->prefix('admin')->name('a
     Route::get('/marketplace/apps', [MarketplaceController::class, 'index'])->name('marketplace.apps');
 
     Route::get('/jadwal-monitor', [ScheduleMonitorController::class, 'index'])->name('schedule-monitor.index');
+    Route::post('/jadwal-monitor/run-now', [ScheduleMonitorController::class, 'runNow'])->name('schedule-run-now');
 
     Route::get('/referral-claims', [ReferralClaimController::class, 'index'])->name('referral-claims.index');
 
