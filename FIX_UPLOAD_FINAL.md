@@ -1,62 +1,46 @@
-# 🔧 Fix PHP Upload Settings — Panduan Lengkap
+# 🔧 Fix Upload — Deploy ke Server
 
 ## Masalah
-- `upload_max_filesize` masih 2M (terlalu kecil)
-- File upload owned by `nobody:nobody` (bukan u77oazzk)
-- php.ini lokal tidak terbaca
+Upload foto gagal karena:
+1. `upload_max_filesize` default 2M (terlalu kecil)
+2. File owned by `nobody:nobody` (bukan u77oazzk)
 
 ---
 
-## ✅ Solusi: Tambahkan di public/index.php
+## ✅ Solusi Sudah Di-push ke GitHub!
 
-Karena tidak bisa edit system php.ini, kita pakai cara lain — override langsung di `index.php`:
+File `public/index.php` sudah ditambah code untuk override setting.
+
+---
+
+## Langkah Deploy di Server:
 
 ```bash
 cd /home/u77oazzk/public_html/educate
 
-# Backup dulu
-cp public/index.php public/index.php.bak-$(date +%s)
-
-# Edit file
-nano public/index.php
+# 1. Download index.php terbaru dari GitHub
+curl -o public/index.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/public/index.php"
+echo "✅ Step 1 done"
 ```
-
-Tambahkan baris ini **DI ATAS** `require __DIR__.'/../vendor/autoload.php';`:
-
-```php
-// Override PHP settings for shared hosting
-ini_set('upload_max_filesize', '64M');
-ini_set('post_max_size', '64M');
-ini_set('max_execution_time', '300');
-ini_set('memory_limit', '256M');
-putenv('UPLOAD_MAX_FILESIZE=64M');
-putenv('POST_MAX_SIZE=64M');
-umask(0); // Agar file baru ownershipnya benar
-```
-
-Simpan (Ctrl+O → Enter → Ctrl+X).
-
----
-
-## ✅ Test Setelah Edit
 
 ```bash
-# Clear cache
+# 2. Hapus file lama yang masih owned nobody
+find storage -user nobody -delete 2>/dev/null
+chmod -R 777 storage/
+echo "✅ Step 2 done"
+```
+
+```bash
+# 3. Clear cache
 rm -rf bootstrap/cache/*.php
 /opt/cpanel/ea-php84/root/usr/bin/php artisan config:cache
 /opt/cpanel/ea-php84/root/usr/bin/php artisan route:cache
+echo "✅ Step 3 done"
+```
 
-# Test
+```bash
+# 4. Test
 curl -s -o /dev/null -w "Login: %{http_code}\n" https://educate.veyracreative.site/admin/login
 ```
 
----
-
-## ✅ Coba Upload Lagi
-
-1. Buka Chrome → Login → Pengaturan Homepage
-2. Edit Hero Banner
-3. Pilih foto (> 2MB sekarang harusnya bisa!)
-4. Klik Simpan
-
-Harusnya berhasil dan foto muncul! 🚀
+Setelah itu coba upload foto lagi di browser! Harusnya berhasil sekarang. 🚀
