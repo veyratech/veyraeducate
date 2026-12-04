@@ -1,47 +1,44 @@
 # 🔧 Debug Upload Foto Hero Banner
 
 ## Masalah
-Title bisa disimpan, tapi saat upload foto muncul error atau tidak tersimpan.
+Title bisa disimpan, tapi saat upload foto tidak berhasil.
 
 ---
 
-## ✅ Langkah Debug di Server:
+## ✅ Langkah 1: Aktifkan Debug Mode di Server
 
-### Step 1: Cek Log Setelah Coba Upload
 ```bash
 cd /home/u77oazzk/public_html/educate
 
-# Coba upload foto di browser dulu, lalu cek log
-tail -50 storage/logs/laravel.log | grep -i "hero\|upload\|image\|error" | tail -20
+sed -i 's/APP_DEBUG=false/APP_DEBUG=true/' .env
+rm -rf bootstrap/cache/*.php
+/opt/cpanel/ea-php84/root/usr/bin/php artisan config:cache
+echo "✅ Debug mode aktif"
 ```
 
-### Step 2: Test Upload via Artisan dengan File Asli
+---
+
+## ✅ Langkah 2: Coba Upload Foto Kecil
+
+1. Buka Chrome normal (bukan incognito)
+2. Login → Pengaturan Homepage
+3. Klik **Edit** pada Hero Banner
+4. Pilih gambar **yang sangat kecil** (< 200KB, format JPG saja)
+5. Klik **Simpan**
+6. **Screenshot** pesan error yang muncul di halaman!
+
+---
+
+## ✅ Langkah 3: Cek Log Server
+
+Setelah mencoba simpan dan dapat error, jalankan command ini:
+
 ```bash
-/opt/cpanel/ea-php84/root/usr/bin/php artisan tinker --execute="
-use Illuminate\Support\Facades\Storage;
-
-// Test upload file
-\$path = Storage::disk('public')->putFile('homepage', new \Symfony\Component\HttpFoundation\File\UploadedFile('/tmp/test.png', 'test.png', 'image/png'));
-echo 'Path: ' . \$path . PHP_EOL;
-
-// Test simpan ke section
-\$section = App\Models\HomepageSection::where('section_type','hero')->first();
-if(\$section) {
-    \$section->update(['content' => array_merge(\$section->content ?? [], ['image_url' => '/storage/' . \$path])]);
-    echo 'Section updated!' . PHP_EOL;
-}
-"
+tail -50 storage/logs/laravel.log | grep -v "backup\|scheduled" | tail -20
 ```
 
-### Step 3: Test Tampilkan Image URL
-```bash
-/opt/cpanel/ea-php84/root/usr/bin/php artisan tinker --execute="
-\$section = App\Models\HomepageSection::where('section_type','hero')->first();
-if(\$section) {
-    echo 'Image URL: ' . \$section->imageUrl() . PHP_EOL;
-    echo 'Content keys: ' . implode(', ', array_keys(\$section->content ?? [])) . PHP_EOL;
-}
-"
-```
+Kirimkan ke saya:
+1. Screenshot pesan error dari browser
+2. Output command di atas
 
-Kirim output dari **Step 1 dan 3**! 🔍
+🙏
