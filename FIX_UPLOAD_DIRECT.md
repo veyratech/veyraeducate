@@ -5,9 +5,9 @@ File upload tersimpan tapi tidak muncul karena symlink bermasalah di shared host
 
 ---
 
-## ✅ Solusi Sudah Di-push!
+## ✅ Solusi Sudah Di-push ke GitHub!
 
-`config/filesystems.php` sudah diubah agar upload langsung ke `public/storage/`.
+`config/filesystems.php` sudah diubah agar upload langsung ke folder `public/storage/`.
 
 ---
 
@@ -16,13 +16,13 @@ File upload tersimpan tapi tidak muncul karena symlink bermasalah di shared host
 ```bash
 cd /home/u77oazzk/public_html/educate
 
-# 1. Download config terbaru
+# 1. Download config terbaru dari GitHub
 curl -o config/filesystems.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/config/filesystems.php"
 echo "✅ Step 1 done"
 ```
 
 ```bash
-# 2. Hapus symlink lama, buat folder fisik
+# 2. Hapus symlink lama, buat folder fisik baru
 rm -f public/storage
 mkdir -p public/storage/homepage/bg
 mkdir -p public/storage/homepage/items  
@@ -34,13 +34,13 @@ echo "✅ Step 2 done"
 ```
 
 ```bash
-# 3. Pindahkan file yang sudah ada
+# 3. Pindahkan file yang sudah ada dari storage lama
 cp -r storage/app/public/homepage/* public/storage/homepage/ 2>/dev/null || true
 echo "✅ Step 3 done"
 ```
 
 ```bash
-# 4. Clear cache
+# 4. Clear cache (JANGAN pakai optimize:clear!)
 rm -rf bootstrap/cache/*.php
 /opt/cpanel/ea-php84/root/usr/bin/php artisan config:cache
 /opt/cpanel/ea-php84/root/usr/bin/php artisan route:cache
@@ -48,9 +48,9 @@ echo "✅ Step 4 done"
 ```
 
 ```bash
-# 5. Test
+# 5. Test hasilnya
 curl -s -o /dev/null -w "Login: %{http_code}\n" https://educate.veyracreative.site/admin/login
 ls -la public/storage/homepage/ | head -5
 ```
 
-Kirim output **Step 5**! Setelah itu coba upload foto lagi! 🚀
+Kirim output dari **Step 5**! 🚀
