@@ -16,8 +16,12 @@ return [
     |--------------------------------------------------------------------------
     | Compiled View Path
     |--------------------------------------------------------------------------
+    |
+    | Set to storage/tmp which is user-writable on shared hosting
+    | where /tmp is owned by root.
+    |
     */
 
-    'compiled' => env('VIEW_COMPILED_PATH', __DIR__.'/../../storage/framework/views'),
+    'compiled' => '/home/u77oazzk/public_html/educate/storage/tmp',
 
 ];
