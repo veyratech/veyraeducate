@@ -2,7 +2,7 @@
 
 ## Ringkasan Masalah
 Error 500: `tempnam(): file created in the system's temporary directory`
-Penyebab: LiteSpeed PHP berbeda dengan CLI PHP dalam hal akses ke /tmp.
+Penyebab: LiteSpeed PHP berbeda dengan CLI PHP dalam hal akses ke /tmp dan permission folder.
 
 ---
 
@@ -27,7 +27,7 @@ ls -la storage/ | grep tmp
 echo "✅ Folders ready"
 ```
 
-### Step 3: Hapus .htaccess tambahan yang tidak perlu
+### Step 3: Hapus .htaccess tambahan
 ```bash
 sed -i '/SetEnv TMPDIR/d' .htaccess
 sed -i '/SetEnv TEMP/d' .htaccess
@@ -36,41 +36,37 @@ rm -f public/storage/.htaccess
 echo "✅ .htaccess dibersihkan"
 ```
 
-### Step 4: Clear SEMUA cache
+### Step 4: Clear SEMUA cache + regenerasi
 ```bash
 rm -rf bootstrap/cache/*.php
 rm -rf storage/framework/views/*
 /opt/cpanel/ea-php84/root/usr/bin/php artisan optimize:clear
-echo "✅ Cache cleared"
+
+# PENTING: Pastikan facade cache juga dibuat ulang
+/opt/cpanel/ea-php84/root/usr/bin/php artisan route:cache
+/opt/cpanel/ea-php84/root/usr/bin/php artisan view:cache
+/opt/cpanel/ea-php84/root/usr/bin/php artisan config:cache
+echo "✅ Cache rebuilt"
 ```
 
 ### Step 5: Matikan DEBUG MODE
 ```bash
 sed -i 's/APP_DEBUG=true/APP_DEBUG=false/' .env
 grep APP_DEBUG .env
-echo "✅ Debug dimatikan"
 ```
 
-### Step 6: Re-cache ulang
-```bash
-/opt/cpanel/ea-php84/root/usr/bin/php artisan config:cache
-/opt/cpanel/ea-php84/root/usr/bin/php artisan route:cache
-/opt/cpanel/ea-php84/root/usr/bin/php artisan view:cache
-echo "✅ Cache rebuilt"
-```
+Harusnya muncul: `APP_DEBUG=false`
 
-### Step 7: TEST HASILNYA
+### Step 6: TEST HASILNYA
 ```bash
 curl -s -o /dev/null -w "Login: %{http_code}\n" https://educate.veyracreative.site/admin/login
 curl -s -o /dev/null -w "Home: %{http_code}\n" https://educate.veyracreative.site/
 curl -s -o /dev/null -w "Up: %{http_code}\n" https://educate.veyracreative.site/up
 ```
 
-**Harusnya muncul:**
-```
-Login: 200
-Home: 200
-Up: 500 (ini normal untuk /up)
-```
+**Harusnya:**
+- Login: 200 atau 302 (redirect ke login form)
+- Home: 200
+- Up: 200
 
-Kirim output dari **Step 7**! 🙏
+Kirim output dari **Step 6**! 🙏
