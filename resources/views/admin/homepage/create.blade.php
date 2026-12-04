@@ -36,11 +36,16 @@
                     <div class="card-minimal border-red-200 bg-red-50 dark:bg-red-950/30 dark:border-red-800/40 p-4">
                         <p class="text-sm font-bold text-red-700 dark:text-red-300 mb-2">Form belum disimpan</p>
                         <ul class="space-y-1 text-xs text-red-600 dark:text-red-400">
-                            @foreach (array_merge([$errors->first('__global')], $errors->except('__global')->all()) as $error)
-                                @if ($error)
-                                    <li>&bull; {{ $error }}</li>
+                            @foreach ($errors->messages() as $field => $msgs)
+                                @if ($field !== '__global')
+                                    @foreach ($msgs as $error)
+                                        <li>&bull; {{ $error }}</li>
+                                    @endforeach
                                 @endif
                             @endforeach
+                            @if ($errors->first('__global'))
+                                <li>&bull; {{ $errors->first('__global') }}</li>
+                            @endif
                         </ul>
                     </div>
                 @endif
