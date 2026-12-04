@@ -1,62 +1,55 @@
-# 🔧 Final Fix — Cara Deploy Semua Patch
+# 🔧 Final Fix — Deploy Semua Patch
 
 ## Ringkasan Masalah
-Error 500 pada semua halaman karena `tempnam()` gagal:
-- LiteSpeed web server tidak bisa akses `/tmp` yang dimiliki root
-- Solusi: gunakan folder user-writable `storage/tmp` dan view compiled path absolut
+Error 500: `tempnam(): file created in the system's temporary directory`
 
 ---
 
-## ✅ Jalankan di Server (Copy-Paste Satu per Satu):
+## ✅ Jalankan di Server:
 
-### Step 1: Download Semua File Terbaru
 ```bash
 cd /home/u77oazzk/public_html/educate
 
+# Step 1: Download index.php terbaru (sudah fix temp dir)
 curl -o public/index.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/public/index.php"
-curl -o config/view.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/config/view.php"
 echo "Step 1 done"
-```
 
-### Step 2: Buat Folder yang Dibutuhkan
-```bash
+# Step 2: Buat folder yang dibutuhkan
 mkdir -p storage/tmp
 chmod 777 storage/tmp
 mkdir -p storage/framework/views
 echo "Step 2 done"
-```
 
-### Step 3: Hapus .htaccess Tambahan (Bersihkan)
-```bash
+# Step 3: Hapus .htaccess tambahan yang tidak perlu
+sed -i '/SetEnv TMPDIR/d' .htaccess
+sed -i '/SetEnv TEMP/d' .htaccess  
+sed -i '/SetEnv TMP/d' .htaccess
 sed -i '/php_value upload_tmp_dir/d' .htaccess
 sed -i '/php_value session.save_path/d' .htaccess
-sed -i '/SetEnv TMPDIR/d' .htaccess
-sed -i '/SetEnv TEMP/d' .htaccess
-sed -i '/SetEnv TMP/d' .htaccess
 rm -f public/storage/.htaccess
 echo "Step 3 done"
-```
 
-### Step 4: Clear SEMUA Cache
-```bash
+# Step 4: Clear SEMUA cache
 rm -rf bootstrap/cache/*.php
 rm -rf storage/framework/views/*
 /opt/cpanel/ea-php84/root/usr/bin/php artisan optimize:clear
 echo "Step 4 done"
-```
 
-### Step 5: Matikan Debug Mode (PENTING!)
-```bash
+# Step 5: MATIKAN DEBUG MODE!
 sed -i 's/APP_DEBUG=true/APP_DEBUG=false/' .env
 grep APP_DEBUG .env
-echo "Step 5 done"
-```
 
-### Step 6: Test
-```bash
+# Step 6: Re-cache dengan debug mati
+/opt/cpanel/ea-php84/root/usr/bin/php artisan config:cache
+/opt/cpanel/ea-php84/root/usr/bin/php artisan route:cache
+/opt/cpanel/ea-php84/root/usr/bin/php artisan view:cache
+echo "Step 6 done"
+
+# Step 7: Test
 curl -s -o /dev/null -w "Login: %{http_code}\n" https://educate.veyracreative.site/admin/login
 curl -s -o /dev/null -w "Home: %{http_code}\n" https://educate.veyracreative.site/
-curl -s -o /dev/null -w "Health: %{http_code}\n" https://educate.veyracreative.site/up
+curl -s -o /dev/null -w "Up: %{http_code}\n" https://educate.veyracreative.site/up
+echo "All tests done!"
 ```
 
-Kirim output dari **Step 6**! 🙏
+Kirim output dari **Step 7**! 🙏
