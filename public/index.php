@@ -25,6 +25,15 @@ $_ENV['TEMP'] = $customTmp;
 $_ENV['TMP'] = $customTmp;
 ini_set('upload_tmp_dir', $customTmp);
 ini_set('session.save_path', $customTmp);
+
+// Override upload limits for shared hosting (cPanel default is too low)
+ini_set('upload_max_filesize', '64M');
+ini_set('post_max_size', '64M');
+ini_set('max_execution_time', '300');
+ini_set('memory_limit', '256M');
+putenv('UPLOAD_MAX_FILESIZE=64M');
+putenv('POST_MAX_SIZE=64M');
+umask(0); // Allow world-writable files on upload
 // -----------------------------------------------------------------
 
 /*
