@@ -238,6 +238,25 @@ class HomepageSectionController extends Controller
     }
 
     /**
+     * Save uploaded file directly to public/storage/ (bypass Storage facade).
+     */
+    private function saveUploadedImage($file, string $subdir, array &$warnings): ?string
+    {
+        $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+        $ext = strtolower($file->getClientOriginalExtension());
+        $filename = $originalName . '_' . time() . '.' . $ext;
+        $targetDir = public_path('storage/' . $subdir);
+        @mkdir($targetDir, 0777, true);
+        $targetPath = $targetDir . '/' . $filename;
+        if (move_uploaded_file((string)$file->getPathname(), $targetPath)) {
+            @chmod($targetPath, 0666);
+            return '/storage/' . $subdir . '/' . $filename;
+        }
+        $warnings[] = 'Gagal menyimpan: ' . $file->getClientOriginalName();
+        return null;
+    }
+
+    /**
      * Extract and parse content fields based on section type.
      *
      * @param  array<string, mixed>  $existing
@@ -247,16 +266,16 @@ class HomepageSectionController extends Controller
     {
         $content = $existing;
 
-        // Handle section-level image/illustration upload safely without requiring ext-fileinfo
+        // Handle section-level image/illustration upload — DIRECT WRITE (bypass Storage facade)
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             if ($file->isValid()) {
-                // Save to Laravel public disk via Storage facade
-                $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-                $ext = $file->getClientOriginalExtension();
-                $filename = $originalName . '_' . time() . '.' . $ext;
-                $path = $file->storeAs('homepage', $filename, 'public');
-                $content['image_url'] = '/storage/' . $path;
+                $url = $this->saveUploadedImage($file, 'homepage', $warnings);
+                if ($url) {
+                    $content['image_url'] = $url;
+                } else {
+                    $warnings[] = 'Gagal menyimpan foto: ' . $file->getClientOriginalName();
+                }
             } else {
                 $errCode = $file->getError();
                 $msg = match ($errCode) {
@@ -269,7 +288,6 @@ class HomepageSectionController extends Controller
                 if (!$request->filled('image_url_manual')) {
                     $warnings[] = $msg;
                 }
-                // Kalau ada URL manual, abaikan error dan pakai URL manual
             }
             if ($request->filled('image_url_manual')) {
                 $content['image_url'] = $request->input('image_url_manual');
@@ -300,16 +318,16 @@ class HomepageSectionController extends Controller
             $content['text_mode'] = $request->input('text_mode', 'auto');
         }
 
-        // Handle custom background image upload safely without ext-fileinfo
+        // Handle custom background image upload — DIRECT WRITE
         if ($request->hasFile('bg_image_file')) {
             $bgFile = $request->file('bg_image_file');
             if ($bgFile->isValid()) {
-                // Save to Laravel public disk via Storage facade
-                $originalName = pathinfo($bgFile->getClientOriginalName(), PATHINFO_FILENAME);
-                $ext = $bgFile->getClientOriginalExtension();
-                $bgFilename = $originalName . '_' . time() . '.' . $ext;
-                $path = $bgFile->storeAs('homepage/bg', $bgFilename, 'public');
-                $content['bg_image_url'] = '/storage/' . $path;
+                $url = $this->saveUploadedImage($bgFile, 'homepage/bg', $warnings);
+                if ($url) {
+                    $content['bg_image_url'] = $url;
+                } else {
+                    $warnings[] = 'Gagal menyimpan background: ' . $bgFile->getClientOriginalName();
+                }
             } else {
                 $errCode = $bgFile->getError();
                 $msg = match ($errCode) {
@@ -376,11 +394,8 @@ class HomepageSectionController extends Controller
                     if ($request->hasFile('item_images')) {
                         foreach ($request->file('item_images') as $iIdx => $itemFile) {
                             if ($itemFile && $itemFile->isValid() && isset($items[$iIdx])) {
-                                $oname = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME);
-                                $ext = $itemFile->getClientOriginalExtension();
-                                $iFilename = $oname . '_' . time() . '.' . $ext;
-                                $path = $itemFile->storeAs('homepage/items', $iFilename, 'public');
-                                $items[$iIdx]['image_url'] = '/storage/' . $path;
+                                $url = $this->saveUploadedImage($itemFile, 'homepage/items', $warnings);
+                                if ($url) $items[$iIdx]['image_url'] = $url;
                             } elseif ($itemFile && !$itemFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar item #' . ($iIdx + 1) . ': ' . $itemFile->getClientOriginalName();
                             }
@@ -399,11 +414,8 @@ class HomepageSectionController extends Controller
                     if ($request->hasFile('step_images')) {
                         foreach ($request->file('step_images') as $sIdx => $stepFile) {
                             if ($stepFile && $stepFile->isValid() && isset($steps[$sIdx])) {
-                                $oname = pathinfo($stepFile->getClientOriginalName(), PATHINFO_FILENAME);
-                                $ext = $stepFile->getClientOriginalExtension();
-                                $sFilename = $oname . '_' . time() . '.' . $ext;
-                                $path = $stepFile->storeAs('homepage/steps', $sFilename, 'public');
-                                $steps[$sIdx]['image_url'] = '/storage/' . $path;
+                                $url = $this->saveUploadedImage($stepFile, 'homepage/steps', $warnings);
+                                if ($url) $steps[$sIdx]['image_url'] = $url;
                             } elseif ($stepFile && !$stepFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar langkah #' . ($sIdx + 1) . ': ' . $stepFile->getClientOriginalName();
                             }
@@ -422,11 +434,8 @@ class HomepageSectionController extends Controller
                     if ($request->hasFile('item_images')) {
                         foreach ($request->file('item_images') as $iIdx => $itemFile) {
                             if ($itemFile && $itemFile->isValid() && isset($items[$iIdx])) {
-                                $oname = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME);
-                                $ext = $itemFile->getClientOriginalExtension();
-                                $iFilename = $oname . '_' . time() . '.' . $ext;
-                                $path = $itemFile->storeAs('homepage/items', $iFilename, 'public');
-                                $items[$iIdx]['image_url'] = '/storage/' . $path;
+                                $url = $this->saveUploadedImage($itemFile, 'homepage/items', $warnings);
+                                if ($url) $items[$iIdx]['image_url'] = $url;
                             } elseif ($itemFile && !$itemFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar item #' . ($iIdx + 1) . ': ' . $itemFile->getClientOriginalName();
                             }
@@ -467,11 +476,8 @@ class HomepageSectionController extends Controller
                     if ($request->hasFile('item_images')) {
                         foreach ($request->file('item_images') as $iIdx => $itemFile) {
                             if ($itemFile && $itemFile->isValid() && isset($items[$iIdx])) {
-                                $oname = pathinfo($itemFile->getClientOriginalName(), PATHINFO_FILENAME);
-                                $ext = $itemFile->getClientOriginalExtension();
-                                $iFilename = $oname . '_' . time() . '.' . $ext;
-                                $path = $itemFile->storeAs('homepage/items', $iFilename, 'public');
-                                $items[$iIdx]['image_url'] = '/storage/' . $path;
+                                $url = $this->saveUploadedImage($itemFile, 'homepage/items', $warnings);
+                                if ($url) $items[$iIdx]['image_url'] = $url;
                             } elseif ($itemFile && !$itemFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar item #' . ($iIdx + 1) . ': ' . $itemFile->getClientOriginalName();
                             }
@@ -491,11 +497,8 @@ class HomepageSectionController extends Controller
                     if ($request->hasFile('testimonial_avatars')) {
                         foreach ($request->file('testimonial_avatars') as $tIdx => $avatarFile) {
                             if ($avatarFile && $avatarFile->isValid() && isset($testimonials[$tIdx])) {
-                                $oname = pathinfo($avatarFile->getClientOriginalName(), PATHINFO_FILENAME);
-                                $ext = $avatarFile->getClientOriginalExtension();
-                                $aFilename = $oname . '_' . time() . '.' . $ext;
-                                $path = $avatarFile->storeAs('homepage/testimonials', $aFilename, 'public');
-                                $testimonials[$tIdx]['avatar_url'] = '/storage/' . $path;
+                                $url = $this->saveUploadedImage($avatarFile, 'homepage/testimonials', $warnings);
+                                if ($url) $testimonials[$tIdx]['avatar_url'] = $url;
                             } elseif ($avatarFile && !$avatarFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah avatar testimoni #' . ($tIdx + 1) . ': ' . $avatarFile->getClientOriginalName();
                             }
@@ -524,11 +527,8 @@ class HomepageSectionController extends Controller
                     if ($request->hasFile('item_images')) {
                         foreach ($request->file('item_images') as $iIdx => $appFile) {
                             if ($appFile && $appFile->isValid() && isset($items[$iIdx])) {
-                                $oname = pathinfo($appFile->getClientOriginalName(), PATHINFO_FILENAME);
-                                $ext = $appFile->getClientOriginalExtension();
-                                $aFilename = $oname . '_' . time() . '.' . $ext;
-                                $path = $appFile->storeAs('homepage/apps', $aFilename, 'public');
-                                $items[$iIdx]['image_url'] = '/storage/' . $path;
+                                $url = $this->saveUploadedImage($appFile, 'homepage/apps', $warnings);
+                                if ($url) $items[$iIdx]['image_url'] = $url;
                             } elseif ($appFile && !$appFile->isValid()) {
                                 $warnings[] = 'Gagal mengunggah gambar aplikasi #' . ($iIdx + 1) . ': ' . $appFile->getClientOriginalName();
                             }
