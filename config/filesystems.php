@@ -39,10 +39,9 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'root' => __DIR__.'/../public/storage',
+            'url' => '/storage',
             'visibility' => 'public',
-            'serve' => true,
             'throw' => false,
             'report' => false,
         ],
