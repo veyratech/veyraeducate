@@ -9,7 +9,7 @@ Upload foto gagal karena:
 
 ## ✅ Solusi Sudah Di-push ke GitHub!
 
-File `public/index.php` sudah ditambah code untuk override setting.
+File `public/index.php` sudah ditambah code untuk override setting upload + umask.
 
 ---
 
