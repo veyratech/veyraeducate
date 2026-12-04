@@ -1,47 +1,70 @@
-# 🔧 Fix tempnam() Error — Panduan Deploy
+# 🔧 Fix Error tempnam() — Panduan Deploy Lengkap
 
 ## Masalah
 Error: `tempnam(): file created in the system's temporary directory`
-Penyebab: Web server (LiteSpeed) tidak bisa menulis ke `/tmp` milik root.
-
-## ✅ Solusi Sudah Diperbaiki di GitHub
-
-File `public/index.php` sudah ditambahkan code untuk override folder temp.
+Penyebab: Web server LiteSpeed di cPanel tidak bisa menulis ke `/tmp` root.
 
 ---
 
-## Langkah Deploy di Server:
+## ✅ Fix Sudah Ada di GitHub!
 
-### 1. Download index.php Terbaru
+File `public/index.php` sudah diperbaiki dengan code override temp dir.
+
+---
+
+## 📋 Langkah-langkah Deploy di Server:
+
+### Step 1: Download File Terbaru
 ```bash
 cd /home/u77oazzk/public_html/educate
+
+# Backup dulu
+cp public/index.php public/index.php.bak-$(date +%s)
+
+# Download versi terbaru dari GitHub
 curl -o public/index.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/public/index.php"
-echo "✅ index.php downloaded"
+
+echo "✅ index.php updated"
 ```
 
-### 2. Buat Folder Temp yang Aman
+### Step 2: Buat Folder Temp
 ```bash
 mkdir -p storage/tmp
 chmod 777 storage/tmp
-echo "✅ Folder storage/tmp dibuat"
+ls -la storage/tmp
+echo "✅ storage/tmp siap"
 ```
 
-### 3. Clear Cache
+### Step 3: Clear Semua Cache
 ```bash
 rm -rf bootstrap/cache/*.php
 /opt/cpanel/ea-php84/root/usr/bin/php artisan optimize:clear
 echo "✅ Cache cleared"
 ```
 
-### 4. Test
+### Step 4: Test
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" https://educate.veyracreative.site/admin/login
+curl -s -o /dev/null -w "%{http_code}\n" https://educate.veyracreative.site/admin/beranda
 ```
 
-Harusnya muncul: `200`
+Harusnya muncul:
+```
+200
+200
+```
 
-### 5. Test Simpan Hero Banner
-Buka browser → Login → Edit Hero Banner → Simpan perubahan
-Seharusnya **TIDAK ADA ERROR** lagi! 🎉
+### Step 5: Test Simpan Hero Banner
+Buka browser Chrome normal → Login → Admin → Homepage → Edit Hero Banner → Simpan perubahan
+Seharusnya **BERHASIL** tanpa error! 🎉
 
-Kirim output dari **Step 4**! 🙏
+---
+
+## ⚠️ Jika Masih Error
+
+Coba cek log terbaru setelah mencoba simpan:
+```bash
+tail -30 storage/logs/laravel.log
+```
+
+Kirim output-nya ke saya! 🙏
