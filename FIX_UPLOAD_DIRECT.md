@@ -1,16 +1,13 @@
 # 🔧 Fix Upload — Simpan Langsung ke Public Folder
 
 ## Masalah
-File upload tersimpan tapi tidak muncul karena:
-1. Symlink `public/storage` bermasalah di shared hosting
-2. File owned by `nobody:nobody` bukan `u77oazzk`
-3. 403 Forbidden saat akses file
+File upload tersimpan tapi tidak muncul karena symlink bermasalah di shared hosting.
 
 ---
 
-## ✅ Solusi: Simpan Langsung ke `public/storage/`
+## ✅ Solusi Sudah Di-push!
 
-File `config/filesystems.php` sudah diubah agar upload langsung ke folder `public/storage/` (bukan symlink).
+`config/filesystems.php` sudah diubah agar upload langsung ke `public/storage/`.
 
 ---
 
@@ -19,7 +16,7 @@ File `config/filesystems.php` sudah diubah agar upload langsung ke folder `publi
 ```bash
 cd /home/u77oazzk/public_html/educate
 
-# 1. Download file terbaru dari GitHub
+# 1. Download config terbaru
 curl -o config/filesystems.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/config/filesystems.php"
 echo "✅ Step 1 done"
 ```
@@ -37,7 +34,7 @@ echo "✅ Step 2 done"
 ```
 
 ```bash
-# 3. Pindahkan file yang sudah ada dari storage lama
+# 3. Pindahkan file yang sudah ada
 cp -r storage/app/public/homepage/* public/storage/homepage/ 2>/dev/null || true
 echo "✅ Step 3 done"
 ```
@@ -56,4 +53,4 @@ curl -s -o /dev/null -w "Login: %{http_code}\n" https://educate.veyracreative.si
 ls -la public/storage/homepage/ | head -5
 ```
 
-Setelah itu coba upload foto lagi! Harusnya langsung muncul karena file disimpan di folder web-accessible langsung. 🚀
+Kirim output **Step 5**! Setelah itu coba upload foto lagi! 🚀
