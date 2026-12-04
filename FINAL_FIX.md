@@ -1,47 +1,67 @@
-# 🔧 Fix Final — View path not found
+# 🔧 Final Fix — Deploy Langkah demi Langkah
 
-## Masalah
-Project tidak punya file `config/view.php` → Laravel tidak tahu di mana menyimpan cache view → error "View path not found"
+## Masalah: Error 500 Saat Simpan Hero Banner
 
-## ✅ Solusi Sudah Diperbaiki di GitHub
+Error aslinya: `tempnam(): file created in the system's temporary directory`
+Penyebab: LiteSpeed web server di cPanel tidak punya akses tulis ke `/tmp`.
 
-### Langkah 1: Download Kedua File Ini ke Server
+---
 
-**File 1 — `config/view.php`:**
+## ✅ Solusi Sudah Di-push ke GitHub!
+
+Silakan jalankan command berikut **satu per satu** di terminal server:
+
+### Step 1: Download index.php Terbaru
 ```bash
 cd /home/u77oazzk/public_html/educate
-curl -o config/view.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/config/view.php"
+curl -o public/index.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/public/index.php"
+echo "Step 1 done"
 ```
 
-**File 2 — `bootstrap/app.php`:**
+### Step 2: Buat Folder Temp yang Aman
 ```bash
-curl -o bootstrap/app.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/bootstrap/app.php"
+mkdir -p storage/tmp
+chmod 777 storage/tmp
+ls -la storage/ | grep tmp
+echo "Step 2 done"
 ```
 
-### Langkah 2: Clear Cache & Re-cache
-
+### Step 3: Clear Cache
 ```bash
-rm -rf storage/framework/views/*
+rm -rf bootstrap/cache/*.php
 /opt/cpanel/ea-php84/root/usr/bin/php artisan optimize:clear
-
-/opt/cpanel/ea-php84/root/usr/bin/php artisan config:cache
-/opt/cpanel/ea-php84/root/usr/bin/php artisan route:cache
-/opt/cpanel/ea-php84/root/usr/bin/php artisan view:cache
+echo "Step 3 done"
 ```
 
-Harusnya muncul: `INFO  Views cached successfully.`
-
-### Langkah 3: Test Website
-
+### Step 4: Test Login Page
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" https://educate.veyracreative.site/admin/login
 ```
 
-Harusnya `200` atau `302`.
+Harusnya outputnya: `200`
+
+### Step 5: Test Homepage
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://educate.veyracreative.site/admin/beranda
+```
+
+Harusnya outputnya: `302` (redirect ke login, itu normal)
+
+### Step 6: Test Simpan Hero Banner
+1. Buka Chrome normal (bukan incognito)
+2. Login → Admin Panel → Pengaturan Homepage
+3. Klik **Edit** pada Hero Banner
+4. Ubah salah satu field (contoh: ubah Title)
+5. Klik **Simpan**
+6. Seharusnya muncul pesan "Berhasil diperbarui!" tanpa error! 🎉
 
 ---
 
-## Penjelasan
-- `config/view.php` itu **wajib ada** di setiap project Laravel — isinya konfigurasi path view dan compiled view
-- Tanpa file ini, Laravel bingung mau simpan cache view di folder mana
-- `withViews()` di `bootstrap/app.php` TIDAK ADA di Laravel versi ini → bikin fatal error, jadi sudah dihapus
+## 📋 Kalau Masih Ada Error
+
+Cek log terbaru:
+```bash
+tail -50 storage/logs/laravel.log | head -30
+```
+
+Kirim output-nya ke saya! 🙏
