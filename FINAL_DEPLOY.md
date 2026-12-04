@@ -28,13 +28,12 @@ echo "Step 2 done"
 
 ### Step 3: Hapus .htaccess Tambahan (Bersihkan)
 ```bash
-# Hapus baris tambahan yang kita tambahkan sebelumnya
 sed -i '/php_value upload_tmp_dir/d' .htaccess
 sed -i '/php_value session.save_path/d' .htaccess
 sed -i '/SetEnv TMPDIR/d' .htaccess
 sed -i '/SetEnv TEMP/d' .htaccess
 sed -i '/SetEnv TMP/d' .htaccess
-sed -i '/Deny from all/d' public/storage/.htaccess 2>/dev/null
+rm -f public/storage/.htaccess
 echo "Step 3 done"
 ```
 
@@ -55,15 +54,9 @@ echo "Step 5 done"
 
 ### Step 6: Test
 ```bash
-curl -s -w "\nHTTP:%{http_code}\n" "https://educate.veyracreative.site/admin/login" | head -5
 curl -s -o /dev/null -w "Login: %{http_code}\n" https://educate.veyracreative.site/admin/login
 curl -s -o /dev/null -w "Home: %{http_code}\n" https://educate.veyracreative.site/
-```
-
-Harusnya:
-```
-Login: 200
-Home: 200
+curl -s -o /dev/null -w "Health: %{http_code}\n" https://educate.veyracreative.site/up
 ```
 
 Kirim output dari **Step 6**! 🙏
