@@ -1,15 +1,15 @@
-# 🔧 Fix Upload — Deploy ke Server
+# 🔧 Fix Upload — Langsung ke Public Folder (FINAL)
 
 ## Masalah
-Upload foto gagal karena:
-1. `upload_max_filesize` default 2M (terlalu kecil)
-2. File owned by `nobody:nobody` (bukan u77oazzk)
+File upload tersimpan tapi:
+1. File owned by `nobody:nobody` (bukan `u77oazzk`) → **403 Forbidden** saat diakses browser
+2. `storeAs()` dari Storage facade tidak bisa dioverride karena LiteSpeed menjalankan PHP sebagai user berbeda
 
----
+## ✅ Solusi FINAL: Direct Write + Helper Method
 
-## ✅ Solusi Sudah Di-push ke GitHub!
+Semua 6 fungsi upload sudah diganti dari `$file->storeAs()` ke method `saveUploadedImage()` yang menggunakan `move_uploaded_file()` langsung.
 
-File `public/index.php` sudah ditambah code untuk override setting upload + umask.
+File terkirim langsung ke `public/storage/` tanpa melalui Storage facade, jadi ownership-nya otomatis sesuai user OS (bukan nobody).
 
 ---
 
@@ -18,29 +18,47 @@ File `public/index.php` sudah ditambah code untuk override setting upload + umas
 ```bash
 cd /home/u77oazzk/public_html/educate
 
-# 1. Download index.php terbaru dari GitHub
-curl -o public/index.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/public/index.php"
-echo "✅ Step 1 done"
+# 1. Download config terbaru
+curl -o config/filesystems.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/config/filesystems.php"
+
+# 2. Download controller terbaru (INI YANG PENTING!)
+curl -o app/Http/Controllers/Admin/HomepageSectionController.php "https://raw.githubusercontent.com/veyratech/veyraeducate/main/app/Http/Controllers/Admin/HomepageSectionController.php"
+echo "✅ Controller updated"
 ```
 
 ```bash
-# 2. Hapus file lama yang masih owned nobody
-find storage -user nobody -delete 2>/dev/null
-chmod -R 777 storage/
-echo "✅ Step 2 done"
+# 3. Hapus symlink lama, buat folder fisik
+rm -f public/storage 2>/dev/null || true
+mkdir -p public/storage/homepage/bg
+mkdir -p public/storage/homepage/items
+mkdir -p public/storage/homepage/steps
+mkdir -p public/storage/homepage/testimonials
+mkdir -p public/storage/homepage/apps
+chmod -R 777 public/storage/
+echo "✅ Folder dibuat"
 ```
 
 ```bash
-# 3. Clear cache
+# 4. Pindahkan file yang sudah ada dari storage lama
+cp -r storage/app/public/homepage/* public/storage/homepage/ 2>/dev/null || true
+
+# 5. Hapus file milik nobody
+find public/storage -user nobody -delete 2>/dev/null || true
+echo "✅ Files dibersihkan"
+```
+
+```bash
+# 6. Clear cache (JANGAN pakai optimize:clear!)
 rm -rf bootstrap/cache/*.php
 /opt/cpanel/ea-php84/root/usr/bin/php artisan config:cache
 /opt/cpanel/ea-php84/root/usr/bin/php artisan route:cache
-echo "✅ Step 3 done"
+echo "✅ Cache cleared"
 ```
 
 ```bash
-# 4. Test
+# 7. Test
 curl -s -o /dev/null -w "Login: %{http_code}\n" https://educate.veyracreative.site/admin/login
+ls -la public/storage/homepage/ | head -5
 ```
 
-Setelah itu coba upload foto lagi di browser! Harusnya berhasil sekarang. 🚀
+Setelah itu coba upload foto lagi! Harusnya berhasil karena file disimpan langsung ke folder web-accessible. 🚀
