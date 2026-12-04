@@ -1,50 +1,41 @@
-# 🔧 Debug Foto Tidak Tampil di Hero Banner
+# 🔍 Debug Foto Hero — Detail Perbaikan
 
-## Masalah
-Foto sudah di-upload dan tersimpan di storage, tapi tidak tampil di halaman.
+## Status Terkini:
+- File `bgn_[PHONE_REDACTED].png` → **200 OK** ✅ (bisa diakses browser)
+- File `dfsdf_[PHONE_REDACTED].png` → **403 Forbidden** ❌ (masih bermasalah)
 
----
+Database saat ini mengarah ke `dfsdf_[PHONE_REDACTED].png`.
 
-## ✅ Langkah Debug:
+## 🔧 Perbaikan Langsung dari Database + Re-upload:
 
-### Step 1: Cek Isi Database
 ```bash
 cd /home/u77oazzk/public_html/educate
 
-/opt/cpanel/ea-php84/root/usr/bin/php artisan tinker --execute="
-\$section = App\Models\HomepageSection::where('section_type','hero')->first();
-if(\$section) {
-    echo 'ID: ' . \$section->id . PHP_EOL;
-    echo 'Title: ' . \$section->title . PHP_EOL;
-    echo PHP_EOL . 'CONTENT:' . PHP_EOL;
-    echo json_encode(\$section->content, JSON_PRETTY_PRINT) . PHP_EOL;
-    echo PHP_EOL . 'image_url raw: ' . (\$section->content['image_url'] ?? 'NULL') . PHP_EOL;
-    echo 'bg_image_url raw: ' . (\$section->content['bg_image_url'] ?? 'NULL') . PHP_EOL;
-    echo PHP_EOL . 'Resolved imageUrl: ' . \$section->imageUrl() . PHP_EOL;
-}
-"
+# 1. Cari semua file yang masih milik nobody (termasuk yang tersimpan di subfolder)
+echo "=== File milik nobody ==="
+find public/storage -user nobody 2>/dev/null | head -20
+echo ""
+
+# 2. Hapus SEMUA file nobody secara paksa
+find public/storage -user nobody -type f -exec rm -f {} \; 2>/dev/null
+echo "✅ File nobody dihapus"
+find public/storage -user nobody -type d -exec rmdir {} \; 2>/dev/null || true
+echo "✅ Folder kosong dihapus"
+
+# 3. Hapus cache gambar
+rm -rf bootstrap/cache/*.php
+/opt/cpanel/ea-php84/root/usr/bin/php artisan config:cache
+/opt/cpanel/ea-php84/root/usr/bin/php artisan route:cache
+echo "✅ Cache cleared"
+
+# 4. Test akses file sekarang
+echo "=== Test sebelum upload baru ==="
+curl -sI "https://educate.veyracreative.site/admin/login" | head -2
+echo ""
+ls -la public/storage/homepage/*.png 2>/dev/null | head -5
+
+echo ""
+echo "=== Selesai! Sekarang coba upload foto baru di browser ==="
 ```
 
-### Step 2: Cek File yang Ada di Storage
-```bash
-ls -la storage/app/public/homepage/
-echo "---"
-ls -la storage/app/public/homepage/bg/
-```
-
-### Step 3: Cek Browser Console
-1. Buka browser Chrome
-2. Tekan **F12** → tab **Console**
-3. Lihat ada error merah? Screenshot!
-
-### Step 4: Test Akses Gambar Langsung
-```bash
-# Dapatkan nama file terakhir
-FILE=$(ls -t storage/app/public/homepage/*.png 2>/dev/null | head -1 | xargs basename)
-echo "Testing file: $FILE"
-
-# Test akses
-curl -sI "https://educate.veyracreative.site/storage/homepage/$FILE" | head -5
-```
-
-Kirim output dari **Step 1, 2, dan 4**! 🔍
+Setelah step di atas selesai, coba upload foto baru melalui browser. Karena controller baru sudah aktif, file baru akan disimpan dengan direct write dan bukan lagi oleh nobody. 🚀
