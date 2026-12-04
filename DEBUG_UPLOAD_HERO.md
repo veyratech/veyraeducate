@@ -9,7 +9,6 @@ Title bisa disimpan, tapi saat upload foto tidak berhasil.
 
 ```bash
 cd /home/u77oazzk/public_html/educate
-
 /opt/cpanel/ea-php84/root/usr/bin/php -i | grep -E "upload|max_exec|memory"
 ```
 
@@ -19,7 +18,7 @@ Kirim output-nya!
 
 ## ✅ Langkah 2: Coba Upload dengan Gambar SANGAT KECIL
 
-Coba gunakan gambar yang **sangat kecil** (< 100KB, format PNG/JPG biasa).
+Coba gunakan gambar yang **sangat kecil** (< 100KB).
 
 1. Buka Chrome normal → Login → Pengaturan Homepage
 2. Edit Hero Banner  
