@@ -16,16 +16,16 @@ rm -rf bootstrap/cache/*.php
 echo "✅ Debug aktif"
 ```
 
-### Step 2: Coba Upload Foto di Browser
+### Step 2: Coba Upload Foto Kecil
 1. Buka Chrome normal → Login → Pengaturan Homepage
 2. Edit Hero Banner
-3. Pilih gambar **kecil** (< 500KB)
+3. Pilih gambar **kecil sekali** (< 200KB, format JPG/PNG biasa)
 4. Klik Simpan
-5. Screenshot pesan error yang muncul
+5. **Screenshot pesan error** yang muncul di halaman!
 
 ### Step 3: Cek Log
 ```bash
-tail -30 storage/logs/laravel.log
+tail -40 storage/logs/laravel.log
 ```
 
-Kirim screenshot error + output log! 🙏
+Kirim screenshot + output log ke saya! 🙏
