@@ -12,10 +12,16 @@
             <form method="POST" action="{{ route('admin.plans.store') }}" x-data="{ isFeatured: true }" :class="{ 'ring-2 ring-gold-400/60 bg-amber-50 dark:bg-amber-950/20 dark:ring-gold-500/40': isFeatured }" class="card-minimal space-y-5 p-6 stagger-in">
                 @csrf
 
+                @if ($errors->any())
+                    <div class="alert-error">
+                        <p class="text-xs font-semibold">{{ $errors->first() }}</p>
+                    </div>
+                @endif
+
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <x-input-label for="code" value="Kode paket" />
-                         <x-text-input id="code" class="mt-1 form-input-minimal" name="code" :value="old('code')" required placeholder="contoh: bulanan" pattern="[a-z0-9\-]+" title="Hanya huruf kecil, angka, dan strip" />
+                        <x-input-label for="code" value="Kode paket (opsional)" />
+                         <x-text-input id="code" class="mt-1 form-input-minimal" name="code" :value="old('code')" placeholder="contoh: bulanan — biarkan kosong untuk dibuat otomatis" pattern="[a-z0-9\-]+" title="Hanya huruf kecil, angka, dan strip" />
                         <x-input-error :messages="$errors->get('code')" class="mt-2" />
                     </div>
 

@@ -101,10 +101,16 @@
                     <form method="POST" action="{{ route('admin.plans.store') }}" class="space-y-4">
                         @csrf
 
+                        @if ($errors->any())
+                            <div class="alert-error">
+                                <p class="text-xs font-semibold">Paket belum tersimpan: {{ $errors->first() }}</p>
+                            </div>
+                        @endif
+
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div class="form-group-minimal">
-                                <x-input-label for="plan_code" value="Kode paket" />
-                                <x-text-input id="plan_code" class="mt-1 form-input-minimal w-full" name="code" :value="old('code')" required placeholder="contoh: bulanan" pattern="[a-z0-9\-]+" title="Hanya huruf kecil, angka, dan strip" />
+                                <x-input-label for="plan_code" value="Kode paket (opsional)" />
+                                <x-text-input id="plan_code" class="mt-1 form-input-minimal w-full" name="code" :value="old('code')" placeholder="contoh: bulanan — kosongkan untuk dibuat otomatis" pattern="[a-z0-9\-]+" title="Hanya huruf kecil, angka, dan strip" />
                                 <x-input-error :messages="$errors->get('code')" class="mt-1" />
                             </div>
 
