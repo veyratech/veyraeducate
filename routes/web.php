@@ -50,6 +50,43 @@ Route::get('storage/{path}', function (string $path) {
     }
 })->where('path', '.*')->name('storage.fallback');
 
+// Media file serving — stream uploaded assets from public/storage through the
+// Laravel front controller. On shared cPanel the Apache static /storage/...
+// path returns 403, so we serve via a /media/... route instead (which Apache
+// does not intercept and therefore forwards to index.php).
+Route::get('/media/{path}', function (string $path) {
+    $cleanPath = str_replace(['..', "\0"], '', $path);
+
+    if ($cleanPath === '') {
+        abort(404, 'Empty media path');
+    }
+
+    $root = realpath(public_path('storage'));
+    if ($root === false) {
+        abort(404, 'Media directory not found');
+    }
+
+    $fullPath = realpath($root . '/' . $cleanPath);
+    if ($fullPath === false || ! str_starts_with($fullPath, $root . \DIRECTORY_SEPARATOR) || ! is_file($fullPath)) {
+        abort(404, 'File not found');
+    }
+
+    $mime = match (strtolower(pathinfo($fullPath, \PATHINFO_EXTENSION))) {
+        'jpg', 'jpeg' => 'image/jpeg',
+        'png' => 'image/png',
+        'webp' => 'image/webp',
+        'gif' => 'image/gif',
+        'svg' => 'image/svg+xml',
+        'pdf' => 'application/pdf',
+        default => 'application/octet-stream',
+    };
+
+    return response()->file($fullPath, [
+        'Content-Type' => $mime,
+        'Cache-Control' => 'public, max-age=31536000, immutable',
+    ]);
+})->where('path', '.+')->name('media.show');
+
 // Allow GET requests to boost browser-logs endpoint (POST-only by default, but some tools probe with GET)
 Route::get('/_boost/browser-logs', function () {
     return response()->json(['status' => 'ok', 'method' => 'GET']);

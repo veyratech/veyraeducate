@@ -250,7 +250,7 @@ class HomepageSectionController extends Controller
         $targetPath = $targetDir . '/' . $filename;
         if (move_uploaded_file((string)$file->getPathname(), $targetPath)) {
             @chmod($targetPath, 0666);
-            return '/storage/' . $subdir . '/' . $filename;
+            return '/media/' . $subdir . '/' . $filename;
         }
         $warnings[] = 'Gagal menyimpan: ' . $file->getClientOriginalName();
         return null;

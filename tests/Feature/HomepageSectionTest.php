@@ -36,7 +36,7 @@ class HomepageSectionTest extends TestCase
 
     public function test_admin_can_view_homepage_sections_index(): void
     {
-        $response = $this->actingAs($this->admin)->get('/admin/homepage');
+        $response = $this->actingAs($this->admin)->get('/admin/beranda');
 
         $response->assertStatus(200);
         $response->assertSee('Kelola Container Homepage');
@@ -46,7 +46,7 @@ class HomepageSectionTest extends TestCase
 
     public function test_admin_can_create_new_custom_banner(): void
     {
-        $response = $this->actingAs($this->admin)->post('/admin/homepage', [
+        $response = $this->actingAs($this->admin)->post('/admin/beranda', [
             'title' => 'Banner Promo Spesial',
             'section_type' => 'custom_banner',
             'order_position' => 2,
@@ -59,7 +59,7 @@ class HomepageSectionTest extends TestCase
             'btn_url' => '/register',
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
         $this->assertDatabaseHas('homepage_sections', [
             'title' => 'Banner Promo Spesial',
             'section_type' => 'custom_banner',
@@ -77,8 +77,8 @@ class HomepageSectionTest extends TestCase
         $this->assertTrue($hero->is_active);
 
         // Toggle off
-        $response = $this->actingAs($this->admin)->patch("/admin/homepage/{$hero->id}/toggle");
-        $response->assertRedirect('/admin/homepage');
+        $response = $this->actingAs($this->admin)->patch("/admin/beranda/{$hero->id}/toggle");
+        $response->assertRedirect('/admin/beranda');
 
         $hero->refresh();
         $this->assertFalse($hero->is_active);
@@ -92,7 +92,7 @@ class HomepageSectionTest extends TestCase
     {
         $hero = HomepageSection::query()->where('key', 'hero')->firstOrFail();
 
-        $response = $this->actingAs($this->admin)->put("/admin/homepage/{$hero->id}", [
+        $response = $this->actingAs($this->admin)->put("/admin/beranda/{$hero->id}", [
             'title' => 'Hero Banner Diperbarui',
             'order_position' => 1,
             'is_active' => '1',
@@ -106,7 +106,7 @@ class HomepageSectionTest extends TestCase
             'secondary_btn_url' => '/demo',
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
 
         $hero->refresh();
         $this->assertEquals('Hero Banner Diperbarui', $hero->title);
@@ -126,10 +126,10 @@ class HomepageSectionTest extends TestCase
         $this->assertEquals(2, $trust->order_position);
 
         // Move hero down
-        $response = $this->actingAs($this->admin)->post("/admin/homepage/{$hero->id}/move", [
+        $response = $this->actingAs($this->admin)->post("/admin/beranda/{$hero->id}/move", [
             'direction' => 'down',
         ]);
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
 
         $hero->refresh();
         $trust->refresh();
@@ -148,8 +148,8 @@ class HomepageSectionTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->actingAs($this->admin)->delete("/admin/homepage/{$custom->id}");
-        $response->assertRedirect('/admin/homepage');
+        $response = $this->actingAs($this->admin)->delete("/admin/beranda/{$custom->id}");
+        $response->assertRedirect('/admin/beranda');
 
         $this->assertDatabaseMissing('homepage_sections', [
             'id' => $custom->id,
@@ -161,8 +161,8 @@ class HomepageSectionTest extends TestCase
         HomepageSection::query()->delete();
         $this->assertDatabaseCount('homepage_sections', 0);
 
-        $response = $this->actingAs($this->admin)->post('/admin/homepage/reset-default');
-        $response->assertRedirect('/admin/homepage');
+        $response = $this->actingAs($this->admin)->post('/admin/beranda/reset-default');
+        $response->assertRedirect('/admin/beranda');
 
         $this->assertDatabaseCount('homepage_sections', 10);
     }
@@ -171,7 +171,7 @@ class HomepageSectionTest extends TestCase
     {
         $hero = HomepageSection::query()->where('key', 'hero')->firstOrFail();
 
-        $response = $this->actingAs($this->admin)->put("/admin/homepage/{$hero->id}", [
+        $response = $this->actingAs($this->admin)->put("/admin/beranda/{$hero->id}", [
             'title' => 'Hero Banner Custom Background',
             'order_position' => 1,
             'is_active' => '1',
@@ -183,7 +183,7 @@ class HomepageSectionTest extends TestCase
             'tail' => 'Sekolah Anda',
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
 
         $hero->refresh();
         $this->assertEquals('custom_color', $hero->getBgType());
@@ -200,7 +200,7 @@ class HomepageSectionTest extends TestCase
     {
         $features = HomepageSection::query()->where('key', 'features')->firstOrFail();
 
-        $response = $this->actingAs($this->admin)->put("/admin/homepage/{$features->id}", [
+        $response = $this->actingAs($this->admin)->put("/admin/beranda/{$features->id}", [
             'title' => 'Fitur Utama Wadah',
             'order_position' => 3,
             'is_active' => '1',
@@ -210,7 +210,7 @@ class HomepageSectionTest extends TestCase
             'badge' => 'Fitur Unggulan',
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
 
         $features->refresh();
         $this->assertEquals('custom_image', $features->getBgType());
@@ -227,7 +227,7 @@ class HomepageSectionTest extends TestCase
     {
         $features = HomepageSection::query()->where('key', 'features')->firstOrFail();
 
-        $response = $this->actingAs($this->admin)->put("/admin/homepage/{$features->id}", [
+        $response = $this->actingAs($this->admin)->put("/admin/beranda/{$features->id}", [
             'title' => 'Fitur Unggulan dengan Foto',
             'order_position' => 3,
             'is_active' => '1',
@@ -248,7 +248,7 @@ class HomepageSectionTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
 
         $features->refresh();
         $items = $features->field('items', []);
@@ -267,7 +267,7 @@ class HomepageSectionTest extends TestCase
     {
         $cta = HomepageSection::query()->where('key', 'cta')->firstOrFail();
 
-        $response = $this->actingAs($this->admin)->put("/admin/homepage/{$cta->id}", [
+        $response = $this->actingAs($this->admin)->put("/admin/beranda/{$cta->id}", [
             'title' => 'Bergabung Bersama Kami Sekarang',
             'order_position' => 7,
             'is_active' => '1',
@@ -280,7 +280,7 @@ class HomepageSectionTest extends TestCase
             'wa_url' => 'https://wa.me/62812345678',
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
 
         $cta->refresh();
         $this->assertEquals('https://images.unsplash.com/photo-model-school.jpg', $cta->field('image_url'));
@@ -305,7 +305,7 @@ class HomepageSectionTest extends TestCase
 
     public function test_admin_can_create_testimonials_section(): void
     {
-        $response = $this->actingAs($this->admin)->post('/admin/homepage', [
+        $response = $this->actingAs($this->admin)->post('/admin/beranda', [
             'title' => 'Ulasan Pimpinan Sekolah',
             'section_type' => 'testimonials',
             'order_position' => 3,
@@ -324,7 +324,7 @@ class HomepageSectionTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
         $this->assertDatabaseHas('homepage_sections', [
             'title' => 'Ulasan Pimpinan Sekolah',
             'section_type' => 'testimonials',
@@ -340,7 +340,7 @@ class HomepageSectionTest extends TestCase
     {
         $testimonial = HomepageSection::query()->where('section_type', 'testimonials')->firstOrFail();
 
-        $response = $this->actingAs($this->admin)->put("/admin/homepage/{$testimonial->id}", [
+        $response = $this->actingAs($this->admin)->put("/admin/beranda/{$testimonial->id}", [
             'title' => 'Ulasan Diperbarui',
             'order_position' => $testimonial->order_position,
             'is_active' => '1',
@@ -357,7 +357,7 @@ class HomepageSectionTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
 
         $testimonial->refresh();
         $this->assertEquals('Ulasan Diperbarui', $testimonial->title);
@@ -385,7 +385,7 @@ class HomepageSectionTest extends TestCase
 
     public function test_admin_can_create_app_showcase_section(): void
     {
-        $response = $this->actingAs($this->admin)->post('/admin/homepage', [
+        $response = $this->actingAs($this->admin)->post('/admin/beranda', [
             'title' => 'Koleksi Aplikasi Sekolah Baru',
             'section_type' => 'app_showcase',
             'order_position' => 4,
@@ -406,7 +406,7 @@ class HomepageSectionTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
         $this->assertDatabaseHas('homepage_sections', [
             'title' => 'Koleksi Aplikasi Sekolah Baru',
             'section_type' => 'app_showcase',
@@ -422,7 +422,7 @@ class HomepageSectionTest extends TestCase
     {
         $showcase = HomepageSection::query()->where('section_type', 'app_showcase')->firstOrFail();
 
-        $response = $this->actingAs($this->admin)->put("/admin/homepage/{$showcase->id}", [
+        $response = $this->actingAs($this->admin)->put("/admin/beranda/{$showcase->id}", [
             'title' => 'Showcase Aplikasi Diperbarui',
             'order_position' => $showcase->order_position,
             'is_active' => '1',
@@ -442,7 +442,7 @@ class HomepageSectionTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect('/admin/homepage');
+        $response->assertRedirect('/admin/beranda');
 
         $showcase->refresh();
         $this->assertEquals('Showcase Aplikasi Diperbarui', $showcase->title);

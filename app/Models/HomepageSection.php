@@ -171,7 +171,13 @@ class HomepageSection extends Model
             return $url;
         }
 
-        return asset(ltrim($url, '/'));
+        $rel = ltrim($url, '/');
+        // Legacy URLs point at the Apache-served /storage/... path which returns
+        // 403 on shared cPanel. Reroute them through the /media/ front-controller
+        // route (new uploads already store /media/...).
+        $rel = preg_replace('#^storage/#', 'media/', $rel);
+
+        return asset($rel);
     }
 
     /**
