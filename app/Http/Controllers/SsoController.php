@@ -108,12 +108,19 @@ class SsoController extends Controller
             }
             // Hanya tambahkan callback untuk aplikasi SSO-native (CBT, raport, dll).
             // Untuk aplikasi eksternal murni, lewati URL apa adanya.
-            if (
-                str_contains($targetUrl, 'sso/callback')
+            $isSsoNative = str_contains($targetUrl, 'sso/callback')
                 || str_contains($targetUrl, '/sso')
                 || str_contains($targetUrl, 'sso_callback')
                 || str_contains($targetUrl, 'cbt')
-            ) {
+                || str_contains($targetUrl, 'rapor')
+                || str_contains($targetUrl, 'raport');
+
+            if ($isSsoNative) {
+                // Rapor expects /sso/login as the SSO entrypoint.
+                if ((str_contains($targetUrl, 'rapor') || str_contains($targetUrl, 'raport')) && ! str_contains($targetUrl, '/sso')) {
+                    $targetUrl = rtrim($targetUrl, '/').'/sso/login';
+                }
+
                 $sep = str_contains($targetUrl, '?') ? '&' : '?';
                 $destination = $targetUrl.$sep.'token='.urlencode($token);
 
